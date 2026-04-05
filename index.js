@@ -1,8 +1,14 @@
-import { registerRootComponent } from 'expo';
+/**
+ * 📱 Point d'entrée de l'application ShopApp
+ * Ce fichier est le point d'entrée principal de l'application React Native
+ * Il enregistre le composant racine auprès d'Expo
+ */
 
+import { registerRootComponent } from 'expo';
 import App from './App';
 
-// registerRootComponent calls AppRegistry.registerComponent('main', () => App);
-// It also ensures that whether you load the app in Expo Go or in a native build,
-// the environment is set up appropriately
+// Enregistrer le composant racine
+// registerRootComponent appelle AppRegistry.registerComponent('main', () => App)
+// Cela garantit que l'environnement est correctement configuré
+// que ce soit dans Expo Go ou dans un build natif
 registerRootComponent(App);
