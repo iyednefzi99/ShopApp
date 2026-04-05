@@ -8,159 +8,29 @@
 
 </div>
 
-## 📌 Vue d'ensemble
-
-Application mobile e-commerce **production-ready** et **fully-featured** construite avec React Native et Expo. Boutique en ligne complète avec panier persistant, système de favoris, historique des commandes, gestion des paiements/adresses, mode sombre/clair, et notifications intelligentes.
-
 **Version**: 3.0.0 | **Status**: ✅ **Production-Ready** | **Date**: Avril 2026
 
 ---
 
-## 🎯 Fonctionnalités Principales
+## 🎯 Résumé
 
-### 🏪 Boutique & Produits Complets
-- ✅ **15+ produits** affichés en grille responsive
-- ✅ **Recherche temps réel** avec filtrage instantané
-- ✅ **3 catégories** (Électronique, Vêtements, Accessoires)
-- ✅ **Détails produit** complets avec images optimisées
-- ✅ **Gestion images robuste** - Fallback emoji 📦 si erreur
-- ✅ **Logo ShopApp** visible sur tous les headers
-
-### ❤️ Système Favoris Avancé (NOUVEAU)
-- ✅ **Toggle favoris** (❤️/🤍) sur HomeScreen et CategoriesScreen
-- ✅ **FavoritesScreen** dédié dans section "Mes Données"
-- ✅ **Persistance AsyncStorage** des favoris
-- ✅ **Actions directes**: Voir détails, Ajouter au panier, Retirer
-- ✅ **Compteur dynamique** en ProfileScreen
-
-### 🛒 Panier Intelligent avec Persistance
-- ✅ **Ajouter/supprimer** produits avec notifications
-- ✅ **Modificateur quantité** (+/- buttons intuitifs)
-- ✅ **Calcul total TTC** automatique (taxes 20%)
-- ✅ **Badge dynamique** sur l'onglet Panier
-- ✅ **Persistance AsyncStorage** - Panier survit au reload ✨
-- ✅ **Confirmation suppression** pour éviter erreurs
-
-### 📦 Commandes Persistantes (NOUVEAU)
-- ✅ **Création automatique** de commandes au checkout
-- ✅ **Génération numéro** (#ORD-001, #ORD-002, etc.)
-- ✅ **Persistance historique** en AsyncStorage
-- ✅ **Statuts suivables** (En préparation, En transit, Livré)
-- ✅ **Dates et totaux** sauvegardés
-- ✅ **Accès via "Mes commandes"** dans ProfileScreen
-
-### 💳 Paiement & Livraison Intégrés
-- ✅ **Résumé commande** détaillé au checkout
-- ✅ **Affichage moyen de paiement** sélectionné
-- ✅ **Affichage adresse de livraison** sélectionnée
-- ✅ **Gestion cartes paiement** (listing + ajout)
-- ✅ **Gestion adresses** (listing + édition)
-- ✅ **Fallback buttons** si pas de paiement/adresse
-
-### 👤 Profil Utilisateur Complet
-- 📊 **Statistiques en temps réel**: Commandes, Favoris, Points
-- ✏️ **Modification profil** avec validation complète
-- 📦 **Accès rapide** aux commandes
-- ❤️ **Accès rapide** aux favoris
-- 💳 **Gestion paiements** et adresses
-- ⚙️ **Paramètres** avec persistence
-
-### 🌗 Mode Sombre/Clair (NOUVEAU - Persistant)
-- ✅ **2 thèmes complets** (Clair + Sombre)
-- ✅ **Application globale** via ThemeContext
-- ✅ **Persistance AsyncStorage** du choix
-- ✅ **Update instantané** sur tous les écrans
-- ✅ **Couleurs optimisées** pour chaque mode
-
-### 🔔 Notifications Intelligentes (Contrôlées)
-- ✅ **4 types de toasts**: Succès ✅, Erreur ❌, Avertissement ⚠️, Info ℹ️
-- ✅ **Contrôle via paramètres** - Toasts masqués si notifications OFF
-- ✅ **Durées intelligentes** (2.5s-3s selon type)
-- ✅ **Design ultra-compact** (5px spacing, top-center)
+Application mobile e-commerce **fully-featured** construite avec React Native et Expo. Boutique en ligne complète avec panier persistant, système de favoris, historique des commandes, gestion des paiements/adresses, mode sombre/clair, et notifications intelligentes.
 
 ---
 
-## 🏗️ Architecture Système
+## ✨ Fonctionnalités Principales
 
-### 📂 Structure Complète
-```
-ShopApp/
-├── 🔌 App.js                              # Point d'entrée + Configuration providers
-├── 📦 package.json                        # AsyncStorage maintenant inclus ✨
-├── 📚 README.md                           # Documentation (ce fichier)
-├── 📋 COMPTE_RENDU.md                     # Rapport projet complet
-├── 🛠️ INSTALLATION_DEPANNAGE.md           # Guide dépannage détaillé
-├── 🔍 VERIFICATION_CONFIG.md              # Checklist vérification
-│
-├── 🎯 context/ (4 contextes - État global)
-│   ├── CartContext.js       🛒 Panier (add/remove/update + persistence)
-│   ├── ThemeContext.js      🎨 Thème (dark/light + persistence ✨)
-│   ├── ToastContext.js      🔔 Notifications (4 types + gates vers settings)
-│   └── UserContext.js       👤 Utilisateur + Favoris + Commandes + Paiements (persistence)
-│
-├── 📱 screens/ (13 écrans)
-│   ├── HomeScreen.js                  # 🏠 Accueil + Logo + Recherche
-│   ├── ProductDetailsScreen.js        # 📄 Détails produit
-│   ├── CartScreen.js                  # 🛒 Panier avec +/- quantité
-│   ├── CheckoutScreen.js              # 💳 Paiement + Création commandes
-│   ├── CategoriesScreen.js            # 📂 Liste catégories
-│   ├── CategoryProductsScreen.js      # 📂 Produits filtrés + Favoris toggle
-│   ├── ProfileScreen.js               # 👤 Profil + Stats + "Mes Données"
-│   ├── FavoritesScreen.js             # ❤️ Liste complète favoris (NOUVEAU)
-│   ├── SettingsScreen.js              # ⚙️ Paramètres + Mode sombre toggle
-│   ├── EditProfileScreen.js           # ✏️ Édition profil + Validation
-│   ├── OrdersScreen.js                # 📦 Historique commandes réel
-│   ├── PaymentScreen.js               # 💰 Gestion cartes
-│   └── AddressesScreen.js             # 📍 Gestion adresses
-│
-├── 🧩 components/
-│   ├── ToastContainer.js              # 🔔 Affichage notifications
-│   └── LogoComponent.js               # 🏪 Composants logo réutilisables
-│
-├── 📊 data/
-│   └── products.js                    # 15+ produits mock (3 catégories)
-│
-├── 🎨 constants/
-│   └── theme.js                       # Design system complet
-│
-└── 📁 assets/                         # Images et ressources
-    ├── icon.png                       # Logo shopping cart
-    ├── adaptive-icon.png
-    └── splash-icon.png
-```
+| Fonctionnalité | Description |
+|---|---|
+| 🏪 **Boutique** | 15+ produits en grille, 3 catégories, recherche temps réel |
+| ❤️ **Favoris** | Toggle favoris, écran dédié, persistance AsyncStorage |
+| 🛒 **Panier** | Add/remove/update quantité, calcul TTC, badge dynamique |
+| 📦 **Commandes** | Historique persistant, numéros auto-générés, statuts |
+| 💳 **Paiement** | Résumé commande, gestion cartes, gestion adresses |
+| 👤 **Profil** | Stats temps réel, édition avec validation, "Mes Données" |
+| 🌗 **Dark Mode** | 2 thèmes complets, persistance AsyncStorage, update instantané |
+| 🔔 **Notifications** | 4 types de toasts (succès/erreur/avertissement/info), contrôlable
 
-### 🔄 Architecture Contextes (Provider Stack)
-```
-App.js
-│
-└─ ThemeProvider 🎨 (Dark/Light mode + Persistance ✨)
-   │
-   └─ CartProvider 🛒 (Panier + AsyncStorage)
-      │
-      └─ UserProvider 👤 (Utilisateur + Favoris + Commandes + AsyncStorage)
-         │
-         └─ ToastProvider 🔔 (Notifications - contrôlées par settings)
-            │
-            └─ Navigation 📱 (4 Onglets + 13 Screens)
-```
-
-**⚠️ ORDRE CRITIQUE**: L'ordre des providers est essentiel!
-- UserProvider **DOIT** être avant ToastProvider (ToastContext accède à settings.notifications)
-- ThemeProvider **DOIT** être premier (couleurs globales)
-
----
-
-## 🛠️ Tech Stack
-
-| Composant | Technologie | Version |
-|-----------|-------------|---------|
-| **Framework** | React Native | 0.81.5 |
-| **Builder** | Expo | 54.0.33 |
-| **Navigation** | React Navigation | 7.x |
-| **État** | React Context API | 19.1.0 |
-| **Stockage** | AsyncStorage | **2.2.0** ✨ |
-| **UI Effets** | expo-linear-gradient | 15.0.8 |
-| **Icônes** | @expo/vector-icons | Built-in |
 
 ---
 
@@ -171,7 +41,6 @@ App.js
 ✓ Node.js ≥ 16
 ✓ npm ≥ 8
 ✓ Expo CLI: npm install -g expo-cli
-✓ AsyncStorage installé ✨ (inclus dans package.json)
 ```
 
 ### Installation (3 étapes)
@@ -179,7 +48,7 @@ App.js
 # 1. Entrer dossier
 cd ShopApp
 
-# 2. Installer dépendances (AsyncStorage inclus!)
+# 2. Installer dépendances
 npm install
 
 # 3. Démarrer app
@@ -194,114 +63,149 @@ npm run ios           # iOS simulator (macOS)
 npm run web           # Web browser
 ```
 
-### Scanner sur téléphone
+**Scanner sur téléphone:**
 1. Installer app **"Expo Go"** (PlayStore/AppStore)
-2. Scaner le **QR code** affiché en terminal
-3. App démarre sur téléphone en ~10 secondes
+2. Scanner le **QR code** en terminal
+3. App démarre en ~10 secondes
 
 ---
 
-## ⚙️ Configuration Complète
+## 🏗️ Architecture & Structure
 
-### ✅ Vérifications Essentielles
-
-#### 1. Package.json a AsyncStorage
-```json
-{
-  "dependencies": {
-    "@react-native-async-storage/async-storage": "^2.2.0" ← ✅ PRÉSENT
-  }
-}
+### 📂 Structure Dossiers
+```
+ShopApp/
+├── App.js                    # Point d'entrée + Providers
+├── package.json              # Dépendances
+├── README.md                 # Documentation
+│
+├── context/                  # Gestion d'état (4 contextes)
+│   ├── CartContext.js        # 🛒 Panier
+│   ├── ThemeContext.js       # 🎨 Thème (dark/light)
+│   ├── ToastContext.js       # 🔔 Notifications
+│   └── UserContext.js        # 👤 Utilisateur + Favoris + Commandes
+│
+├── screens/                  # 13 Écrans
+│   ├── HomeScreen.js                 # 🏠 Accueil + Recherche
+│   ├── ProductDetailsScreen.js       # 📄 Détails produit
+│   ├── CartScreen.js                 # 🛒 Panier avec +/- qty
+│   ├── CheckoutScreen.js             # 💳 Paiement + Commandes
+│   ├── CategoriesScreen.js           # 📂 Catégories
+│   ├── CategoryProductsScreen.js     # 📂 Produits filtrés
+│   ├── ProfileScreen.js              # 👤 Profil + Stats
+│   ├── FavoritesScreen.js            # ❤️ Favoris
+│   ├── SettingsScreen.js             # ⚙️ Paramètres
+│   ├── EditProfileScreen.js          # ✏️ Édition profil
+│   ├── OrdersScreen.js               # 📦 Commandes
+│   ├── PaymentScreen.js              # 💰 Paiements
+│   └── AddressesScreen.js            # 📍 Adresses
+│
+├── components/               # Composants réutilisables
+│   ├── ToastContainer.js     # 🔔 Notifications
+│   └── LogoComponent.js      # 🏪 Logo
+│
+├── data/                     # Données
+│   └── products.js           # 15+ produits mock
+│
+├── constants/                # Constantes
+│   └── theme.js              # Design system
+│
+└── assets/                   # Images et ressources
 ```
 
-#### 2. App.js Ordre des Providers
+### 🔄 Stack Contextes & Providers
+```
+App.js
+│
+└─ ThemeProvider 🎨
+   └─ CartProvider 🛒
+      └─ UserProvider 👤
+         └─ ToastProvider 🔔
+            └─ Navigation (4 Onglets)
+```
+
+**⚠️ Ordre critique**: ThemeProvider d'abord, UserProvider avant ToastProvider
+
+
+---
+
+## 🛠️ Tech Stack
+
+| Composant | Technologie | Version |
+|-----------|------------|---------|
+| **Framework** | React Native | 0.81.5 |
+| **Build** | Expo | 54.0.33 |
+| **Navigation** | React Navigation | 7.x |
+| **État** | Context API | Built-in |
+| **Stockage** | AsyncStorage | 2.2.0 |
+| **UI Effets** | expo-linear-gradient | 15.0.8 |
+| **Icônes** | @expo/vector-icons | Built-in |
+
+---
+
+## 📊 Gestion d'État (Context API)
+
+### 🛒 CartContext
+Gère le panier utilisateur:
 ```javascript
-export default function App() {
-  return (
-    <ThemeProvider>          // 1️⃣ PREMIER
-      <CartProvider>         // 2️⃣ DEUXIÈME  
-        <UserProvider>       // 3️⃣ TROISIÈME (avant ToastProvider!)
-          <ToastProvider>    // 4️⃣ QUATRIÈME
-            <AppContent />
-          </ToastProvider>
-        </UserProvider>
-      </CartProvider>
-    </ThemeProvider>
-  );
-}
+const { cartItems, addToCart, removeFromCart, updateQuantity, 
+        getTotal, getTotalItems, clearCart, loading } = useCart();
 ```
 
-## 🎯 Fonctionnalités en Détail
+### 🎨 ThemeContext
+Gère le thème (clair/sombre):
+```javascript
+const { isDarkMode, toggleTheme, currentTheme } = useTheme();
+```
+
+### 🔔 ToastContext
+Affiche notifications compactes:
+```javascript
+const { showSuccess, showError, showWarning, showInfo, 
+        toasts, removeToast } = useToastNotification();
+```
+
+### 👤 UserContext
+Utilisateur + Favoris + Commandes + Paiements:
+```javascript
+const { user, updateUser, favorites, addToFavorites, 
+        removeFromFavorites, orders, addOrder, 
+        paymentMethods, addresses, settings } = useUser();
+```
+
+---
+
+## 🎯 Fonctionnalités Détaillées
 
 ### 🛒 Panier Persistant
-**Comment ça marche:**
-```
-1. Ajouter article → CartContext.addToCart()
-2. Calcul total TTC (HT × 1.20)
-3. Sauvegarde panier en AsyncStorage
-4. Reload app → Panier toujours là ✨
-```
-
-**Résultat:**
-```
-✅ Produits persistent
-✅ Quantités persistent
-✅ Total calculé correctement
-```
+- Ajouter/supprimer/modifier quantité
+- Calcul TTC automatique (taxes 20%)
+- Badge dynamique sur onglet
+- Persistance AsyncStorage
 
 ### ❤️ Favoris Persistants
-**Comportement:**
-```
-1. Cliquer ❤️ → Toggle addToFavorites()
-2. Icon change (❤️/🤍)
-3. Toast "Ajouté aux favoris"
-4. Sauvegarde en AsyncStorage
-5. Profil → "Mes favoris" affiche liste
-6. Reload app → Favoris persistent ✨
-```
-
-### 🌗 Dark Mode Persistant
-**Comportement:**
-```
-1. Profil → ⚙️ Paramètres
-2. Toggle "Mode sombre"
-3. TOUS les écrans deviennent sombres
-4. Sauvegarde choix en AsyncStorage
-5. Reload app → Reste en dark mode ✨
-```
+- Toggle favorite (❤️/🤍)
+- Écran "Mes Favoris" dédié
+- Compteur dynamique en profil
+- Actions directes (panier, détails, retirer)
 
 ### 📦 Commandes Persistantes
-**Flux complet:**
-```
-1. Ajouter articles → Panier
-2. Checkout → Voir résumé + Paiement + Adresse
-3. Click "Confirmer commande"
-4. Création objet Order avec:
-   - ID unique (timestamp)
-   - Numéro (#ORD-001, #ORD-002, etc.)
-   - Date + Heure
-   - Total TTC
-   - Statut (En préparation)
-   - Liste articles
-5. Sauvegarde en AsyncStorage
-6. Profil → "Mes commandes" → Voir ordre
-7. Reload app → Commande toujours visible ✨
-```
+- Création automatique au checkout
+- Numéro auto-généré (#ORD-001, #ORD-002, etc.)
+- Statuts suivables (En préparation, En transit, Livré)
+- Accès via "Mes Commandes"
+
+### 🌗 Mode Sombre
+- 2 thèmes complets (Clair/Sombre)
+- Application globale via ThemeContext
+- Persistance du choix
+- Update instantané tous écrans
 
 ### 🔔 Notifications Intelligentes
-**Actions disponibles:**
-```javascript
-showSuccess("Article ajouté au panier")     // ✅ Vert, 2.5s
-showError("Validation échouée")             // ❌ Rouge, 3s
-showWarning("Confirmez l'action")           // ⚠️ Orange, 2.5s
-showInfo("Mode sombre activé")              // ℹ️ Bleu, 2.5s
-```
-
-**Contrôle par settings:**
-```
-Si notifications ACTIVÉES → Toasts normaux
-Si notifications DÉSACTIVÉES → Aucun toast visible
-```
+- 4 types: ✅ Succès, ❌ Erreur, ⚠️ Avertissement, ℹ️ Info
+- Contrôlable via paramètres
+- Durées variables (2.5s-3s)
+- Design compact (top-center)
 
 ---
 
