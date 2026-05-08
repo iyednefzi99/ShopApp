@@ -1,11 +1,165 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
+import { View, Image, Text } from 'react-native';
+
+import { CartProvider, useCart } from './context/CartContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { ToastProvider, useToastNotification } from './context/ToastContext';
+
+import ToastContainer from './components/ToastContainer';
+
+import HomeScreen from './screens/HomeScreen';
+import ProductDetailsScreen from './screens/ProductDetailsScreen';
+import CheckoutScreen from './screens/CheckoutScreen';
+
+import CategoriesScreen from './screens/CategoriesScreen';
+import CategoryProductsScreen from './screens/CategoryProductsScreen';
+
+import CartScreen from './screens/CartScreen';
+
+import ProfileScreen from './screens/ProfileScreen';
+import SettingsScreen from './screens/SettingsScreen';
+import EditProfileScreen from './screens/EditProfileScreen';
+import OrdersScreen from './screens/OrdersScreen';
+import FavoritesScreen from './screens/FavoritesScreen';
+import PaymentScreen from './screens/PaymentScreen';
+import AddressesScreen from './screens/AddressesScreen';
+import { UserProvider } from './context/UserContext';
+
+const Stack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
+
+const defaultStackOptions = {
+  headerStyle: { backgroundColor: '#1A73E8' },
+  headerTintColor: '#fff',
+  headerTitleAlign: 'center',
+};
+
+const HeaderWithLogo = ({ title }) => (
+  <View style={{
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 12
+  }}>
+    <Image
+      source={require('./assets/icon.png')}
+      style={{ width: 28, height: 28, resizeMode: 'contain', marginRight: 8 }}
+    />
+    <Text style={{
+      fontSize: 18,
+      fontWeight: '700',
+      color: '#fff',
+      letterSpacing: 0.3
+    }}>
+      {title || 'ShopApp'}
+    </Text>
+  </View>
+);
+
+function HomeStack() {
+  return (
+    <Stack.Navigator screenOptions={defaultStackOptions}>
+      <Stack.Screen
+        name='Home'
+        component={HomeScreen}
+        options={{ headerTitle: () => <HeaderWithLogo title="ShopApp" /> }}
+      />
+      <Stack.Screen name='HomeProductDetails' component={ProductDetailsScreen} options={{ title: 'Détail produit' }} />
+      <Stack.Screen name='HomeCheckout' component={CheckoutScreen} options={{ title: 'Paiement' }} />
+    </Stack.Navigator>
+  );
+}
+
+function CategoriesStack() {
+  return (
+    <Stack.Navigator screenOptions={defaultStackOptions}>
+      <Stack.Screen name='Categories' component={CategoriesScreen} options={{ title: 'Catégories' }} />
+      <Stack.Screen name='CategoryProducts' component={CategoryProductsScreen} options={({ route }) => ({ title: route.params?.categorie })} />
+      <Stack.Screen name='CategoryProductDetails' component={ProductDetailsScreen} options={{ title: 'Détail produit' }} />
+    </Stack.Navigator>
+  );
+}
+
+function CartStack() {
+  return (
+    <Stack.Navigator screenOptions={defaultStackOptions}>
+      <Stack.Screen name='Cart' component={CartScreen} options={{ title: 'Mon Panier' }} />
+      <Stack.Screen name='CartCheckout' component={CheckoutScreen} options={{ title: 'Paiement' }} />
+    </Stack.Navigator>
+  );
+}
+
+function ProfileStack() {
+  return (
+    <Stack.Navigator screenOptions={defaultStackOptions}>
+      <Stack.Screen name='Profile' component={ProfileScreen} options={{ title: 'Mon Profil' }} />
+      <Stack.Screen name='Settings' component={SettingsScreen} options={{ title: 'Paramètres' }} />
+      <Stack.Screen name='EditProfile' component={EditProfileScreen} options={{ title: 'Modifier le profil' }} />
+      <Stack.Screen name='Orders' component={OrdersScreen} options={{ title: 'Mes commandes' }} />
+      <Stack.Screen name='Favorites' component={FavoritesScreen} options={{ title: 'Mes favoris' }} />
+      <Stack.Screen name='Payment' component={PaymentScreen} options={{ title: 'Moyens de paiement' }} />
+      <Stack.Screen name='Addresses' component={AddressesScreen} options={{ title: 'Adresses de livraison' }} />
+    </Stack.Navigator>
+  );
+}
+
+function MainTabs() {
+  const { getTotalItems } = useCart();
+  const cartCount = getTotalItems();
+
+  return (
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        headerShown: false,
+        tabBarActiveTintColor: '#1A73E8',
+        tabBarInactiveTintColor: 'gray',
+        tabBarIcon: ({ focused, color, size }) => {
+          const icons = {
+            Accueil: focused ? 'home' : 'home-outline',
+            Categories: focused ? 'grid' : 'grid-outline',
+            Panier: focused ? 'cart' : 'cart-outline',
+            Profil: focused ? 'person' : 'person-outline',
+          };
+          return <Ionicons name={icons[route.name]} size={size} color={color} />;
+        },
+      })}
+    >
+      <Tab.Screen name='Accueil' component={HomeStack} />
+      <Tab.Screen name='Categories' component={CategoriesStack} />
+      <Tab.Screen name='Panier' component={CartStack}
+        options={{ tabBarBadge: cartCount > 0 ? cartCount : undefined }} />
+      <Tab.Screen name='Profil' component={ProfileStack} />
+    </Tab.Navigator>
+  );
+}
+
+function AppContent() {
+  const { toasts } = useToastNotification();
+
+  return (
+    <>
+      <NavigationContainer>
+        <MainTabs />
+      </NavigationContainer>
+      <ToastContainer toasts={toasts} />
+    </>
+  );
+}
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <ThemeProvider>
+      <CartProvider>
+        <UserProvider>
+          <ToastProvider>
+            <AppContent />
+          </ToastProvider>
+        </UserProvider>
+      </CartProvider>
+    </ThemeProvider>
   );
 }

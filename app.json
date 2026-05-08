@@ -1,29 +1,31 @@
 {
+  // 📱 Configuration Expo pour ShopApp
+  // Définit les paramètres de l'application mobile
   "expo": {
-    "name": "ShopApp",
-    "slug": "ShopApp",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "newArchEnabled": true,
+    "name": "ShopApp",                    // Nom de l'application
+    "slug": "ShopApp",                    // Identifiant unique
+    "version": "1.0.0",                   // Version de l'app
+    "orientation": "portrait",            // Orientation portrait uniquement
+    "icon": "./assets/icon.png",          // Icône de l'application
+    "userInterfaceStyle": "light",        // Style d'interface par défaut
+    "newArchEnabled": true,               // Nouvelle architecture React Native
     "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "image": "./assets/splash-icon.png", // Écran de démarrage
+      "resizeMode": "contain",             // Mode de redimensionnement
+      "backgroundColor": "#ffffff"         // Fond blanc
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true               // Support iPad
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/adaptive-icon.png", // Icône adaptative
+        "backgroundColor": "#ffffff"       // Fond blanc
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true            // Interface edge-to-edge
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png"    // Icône pour le web
     }
   }
 }
