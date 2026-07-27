@@ -1,11 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useToastNotification } from '../context/ToastContext';
+import { useTheme } from '../context/ThemeContext';
 import { useUser } from '../context/UserContext';
-import { COLORS, SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS } from '../constants/theme';
 
 export default function EditProfileScreen({ navigation }) {
     const { user, updateUser } = useUser();
+    const { currentTheme } = useTheme();
+    const styles = getStyles(currentTheme);
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -81,53 +85,103 @@ export default function EditProfileScreen({ navigation }) {
     return (
         <ScrollView style={styles.container}>
             <View style={styles.card}>
-                <Text style={styles.label}>Nom</Text>
+                <Text style={styles.label} nativeID="labelNom">Nom</Text>
                 <TextInput
                     style={[styles.input, errors.name && styles.inputError]}
                     value={formData.name}
                     onChangeText={(text) => setFormData({ ...formData, name: text })}
                     placeholder="Votre nom"
+                    accessibilityLabel="Nom"
+                    accessibilityLabelledBy="labelNom"
+                    accessibilityHint={errors.name || undefined}
                 />
-                {errors.name && <Text style={styles.errorText}>{errors.name}</Text>}
+                {errors.name && (
+                    <Text
+                        style={styles.errorText}
+                        accessibilityRole="alert"
+                        accessibilityLiveRegion="polite"
+                    >
+                        {errors.name}
+                    </Text>
+                )}
 
-                <Text style={styles.label}>Email</Text>
+                <Text style={styles.label} nativeID="labelEmail">Email</Text>
                 <TextInput
                     style={[styles.input, errors.email && styles.inputError]}
                     value={formData.email}
                     onChangeText={(text) => setFormData({ ...formData, email: text })}
                     placeholder="Votre email"
                     keyboardType="email-address"
+                    accessibilityLabel="Email"
+                    accessibilityLabelledBy="labelEmail"
+                    accessibilityHint={errors.email || undefined}
                 />
-                {errors.email && <Text style={styles.errorText}>{errors.email}</Text>}
+                {errors.email && (
+                    <Text
+                        style={styles.errorText}
+                        accessibilityRole="alert"
+                        accessibilityLiveRegion="polite"
+                    >
+                        {errors.email}
+                    </Text>
+                )}
 
-                <Text style={styles.label}>Téléphone</Text>
+                <Text style={styles.label} nativeID="labelTelephone">Téléphone</Text>
                 <TextInput
                     style={[styles.input, errors.phone && styles.inputError]}
                     value={formData.phone}
                     onChangeText={(text) => setFormData({ ...formData, phone: text })}
                     placeholder="Votre téléphone"
                     keyboardType="phone-pad"
+                    accessibilityLabel="Téléphone"
+                    accessibilityLabelledBy="labelTelephone"
+                    accessibilityHint={errors.phone || undefined}
                 />
-                {errors.phone && <Text style={styles.errorText}>{errors.phone}</Text>}
+                {errors.phone && (
+                    <Text
+                        style={styles.errorText}
+                        accessibilityRole="alert"
+                        accessibilityLiveRegion="polite"
+                    >
+                        {errors.phone}
+                    </Text>
+                )}
 
-                <Text style={styles.label}>Ville</Text>
+                <Text style={styles.label} nativeID="labelVille">Ville</Text>
                 <TextInput
                     style={[styles.input, errors.ville && styles.inputError]}
                     value={formData.ville}
                     onChangeText={(text) => setFormData({ ...formData, ville: text })}
                     placeholder="Votre ville"
+                    accessibilityLabel="Ville"
+                    accessibilityLabelledBy="labelVille"
+                    accessibilityHint={errors.ville || undefined}
                 />
-                {errors.ville && <Text style={styles.errorText}>{errors.ville}</Text>}
+                {errors.ville && (
+                    <Text
+                        style={styles.errorText}
+                        accessibilityRole="alert"
+                        accessibilityLiveRegion="polite"
+                    >
+                        {errors.ville}
+                    </Text>
+                )}
 
                 <TouchableOpacity
                     style={[styles.saveButton, loading && { opacity: 0.6 }]}
                     onPress={handleSave}
                     disabled={loading}
+                    accessibilityRole="button"
+                    accessibilityLabel="Enregistrer"
+                    accessibilityState={{ disabled: loading, busy: loading }}
                 >
                     {loading ? (
                         <ActivityIndicator size="small" color="#fff" />
                     ) : (
-                        <Text style={styles.saveButtonText}>💾 Enregistrer</Text>
+                        <View style={styles.saveButtonContent}>
+                            <Ionicons name="checkmark-outline" size={18} color="#fff" />
+                            <Text style={styles.saveButtonText}>Enregistrer</Text>
+                        </View>
                     )}
                 </TouchableOpacity>
             </View>
@@ -135,14 +189,14 @@ export default function EditProfileScreen({ navigation }) {
     );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme) => StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: COLORS.background,
+        backgroundColor: theme.background,
         padding: 16,
     },
     card: {
-        backgroundColor: COLORS.surface,
+        backgroundColor: theme.surface,
         borderRadius: RADIUS.xl,
         padding: 20,
         marginTop: 16,
@@ -151,35 +205,41 @@ const styles = StyleSheet.create({
     label: {
         fontSize: SIZES.md,
         fontWeight: '600',
-        color: COLORS.text,
+        color: theme.text,
         marginBottom: 8,
         marginTop: 16,
     },
     input: {
         borderWidth: 1,
-        borderColor: COLORS.border,
+        borderColor: theme.border,
         borderRadius: RADIUS.lg,
         paddingHorizontal: 12,
         paddingVertical: 10,
         fontSize: SIZES.md,
-        color: COLORS.text,
+        color: theme.text,
     },
     inputError: {
-        borderColor: '#E74C3C',
-        backgroundColor: '#FADBD8',
+        borderColor: theme.error,
+        backgroundColor: (theme.error) + '10',
     },
     errorText: {
-        color: '#E74C3C',
+        color: theme.error,
         fontSize: SIZES.sm,
         marginTop: 4,
         fontWeight: '500',
     },
     saveButton: {
-        backgroundColor: COLORS.primary,
+        backgroundColor: theme.primary,
         borderRadius: RADIUS.lg,
         paddingVertical: 14,
         alignItems: 'center',
         marginTop: 24,
+    },
+    saveButtonContent: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 8,
     },
     saveButtonText: {
         fontSize: SIZES.md,

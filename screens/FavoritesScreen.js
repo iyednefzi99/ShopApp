@@ -8,7 +8,9 @@ import {
     TouchableOpacity,
     Image,
 } from 'react-native';
-import { COLORS, SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { Ionicons } from '@expo/vector-icons';
+import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import { useUser } from '../context/UserContext';
 import { useCart } from '../context/CartContext';
 import { useToastNotification } from '../context/ToastContext';
@@ -17,6 +19,8 @@ export default function FavoritesScreen({ navigation }) {
     const { favorites, removeFromFavorites, isFavorite } = useUser();
     const { addToCart } = useCart();
     const { showSuccess, showWarning } = useToastNotification();
+    const { currentTheme } = useTheme();
+    const styles = getStyles(currentTheme);
 
     const handleAddToCart = (product) => {
         addToCart(product);
@@ -35,12 +39,17 @@ export default function FavoritesScreen({ navigation }) {
     const renderFavoriteItem = ({ item }) => (
         <View style={styles.productCard}>
             <View style={styles.imageContainer}>
-                <Image source={item.image} style={styles.image} />
+                <Image
+                    source={typeof item.image === 'string' ? { uri: item.image } : item.image}
+                    style={styles.image}
+                />
                 <TouchableOpacity
                     style={styles.favoriteButton}
                     onPress={() => handleRemoveFavorite(item)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Retirer ${item.nom} des favoris`}
                 >
-                    <Text style={styles.favoriteIcon}>❤️</Text>
+                    <Ionicons name="heart" size={20} color={currentTheme.secondary} />
                 </TouchableOpacity>
             </View>
 
@@ -54,10 +63,12 @@ export default function FavoritesScreen({ navigation }) {
                 </Text>
 
                 <View style={styles.footer}>
-                    <Text style={styles.price}>{item.prix.toFixed(2)} TND</Text>
+                    <Text style={styles.price}>{item.prix.toFixed(2)} €</Text>
                     <TouchableOpacity
                         style={styles.detailsButton}
                         onPress={() => handleViewDetails(item)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Voir les détails de ${item.nom}`}
                     >
                         <Text style={styles.detailsButtonText}>Voir détails</Text>
                     </TouchableOpacity>
@@ -66,8 +77,10 @@ export default function FavoritesScreen({ navigation }) {
                 <TouchableOpacity
                     style={styles.addToCartButton}
                     onPress={() => handleAddToCart(item)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Ajouter ${item.nom} au panier`}
                 >
-                    <Text style={styles.addToCartIcon}>🛒</Text>
+                    <Ionicons name="cart-outline" size={18} color="#fff" />
                     <Text style={styles.addToCartText}>Ajouter au panier</Text>
                 </TouchableOpacity>
             </View>
@@ -79,8 +92,13 @@ export default function FavoritesScreen({ navigation }) {
             {favorites.length === 0 ? (
                 <ScrollView style={styles.emptyContainer} contentContainerStyle={{ flex: 1 }}>
                     <View style={styles.emptyContent}>
-                        <Text style={styles.emptyIcon}>💔</Text>
-                        <Text style={styles.emptyTitle}>Pas de favoris</Text>
+                        <Ionicons
+                            name="heart-dislike-outline"
+                            size={56}
+                            color={currentTheme.textMuted}
+                            style={styles.emptyIcon}
+                        />
+                        <Text style={styles.emptyTitle} accessibilityRole="header">Pas de favoris</Text>
                         <Text style={styles.emptyDescription}>
                             Ajoutez des produits à vos favoris pour les retrouver ici
                         </Text>
@@ -95,7 +113,7 @@ export default function FavoritesScreen({ navigation }) {
                     contentContainerStyle={styles.listContent}
                     ListHeaderComponent={
                         <View style={styles.header}>
-                            <Text style={styles.title}>Mes Favoris</Text>
+                            <Text style={styles.title} accessibilityRole="header">Mes Favoris</Text>
                             <Text style={styles.count}>
                                 {favorites.length} produit{favorites.length > 1 ? 's' : ''}
                             </Text>
@@ -108,14 +126,14 @@ export default function FavoritesScreen({ navigation }) {
     );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme) => StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: COLORS.background,
+        backgroundColor: theme.background,
     },
     emptyContainer: {
         flex: 1,
-        backgroundColor: COLORS.background,
+        backgroundColor: theme.background,
     },
     emptyContent: {
         flex: 1,
@@ -124,19 +142,18 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
     },
     emptyIcon: {
-        fontSize: 60,
         marginBottom: 16,
     },
     emptyTitle: {
         fontSize: SIZES.xl,
         fontWeight: '700',
-        color: COLORS.text,
+        color: theme.text,
         marginBottom: 8,
         textAlign: 'center',
     },
     emptyDescription: {
         fontSize: SIZES.md,
-        color: COLORS.textSecondary,
+        color: theme.textSecondary,
         textAlign: 'center',
     },
     header: {
@@ -147,19 +164,19 @@ const styles = StyleSheet.create({
     title: {
         fontSize: SIZES.xl,
         fontWeight: '700',
-        color: COLORS.text,
+        color: theme.text,
         marginBottom: 4,
     },
     count: {
         fontSize: SIZES.sm,
-        color: COLORS.textSecondary,
+        color: theme.textSecondary,
     },
     listContent: {
         paddingHorizontal: 16,
         paddingBottom: 16,
     },
     productCard: {
-        backgroundColor: COLORS.surface,
+        backgroundColor: theme.surface,
         borderRadius: RADIUS.lg,
         marginBottom: 16,
         overflow: 'hidden',
@@ -169,7 +186,7 @@ const styles = StyleSheet.create({
         position: 'relative',
         width: '100%',
         height: 200,
-        backgroundColor: COLORS.background,
+        backgroundColor: theme.background,
     },
     image: {
         width: '100%',
@@ -188,27 +205,24 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         ...SHADOWS.small,
     },
-    favoriteIcon: {
-        fontSize: SIZES.xl,
-    },
     content: {
         padding: 16,
     },
     productName: {
         fontSize: SIZES.md,
         fontWeight: '700',
-        color: COLORS.text,
+        color: theme.text,
         marginBottom: 4,
     },
     category: {
         fontSize: SIZES.xs,
-        color: COLORS.primary,
+        color: theme.primary,
         fontWeight: '600',
         marginBottom: 8,
     },
     description: {
         fontSize: SIZES.sm,
-        color: COLORS.textSecondary,
+        color: theme.textSecondary,
         marginBottom: 12,
         lineHeight: 18,
     },
@@ -219,22 +233,24 @@ const styles = StyleSheet.create({
         marginBottom: 12,
         paddingBottom: 12,
         borderBottomWidth: 1,
-        borderBottomColor: COLORS.border,
+        borderBottomColor: theme.border,
     },
     price: {
         fontSize: SIZES.lg,
         fontWeight: '700',
-        color: COLORS.primary,
+        color: theme.primary,
     },
     detailsButton: {
         paddingHorizontal: 12,
         paddingVertical: 6,
+        minHeight: TOUCH_TARGET,
+        justifyContent: 'center',
         borderRadius: RADIUS.md,
         borderWidth: 1,
-        borderColor: COLORS.primary,
+        borderColor: theme.primary,
     },
     detailsButtonText: {
-        color: COLORS.primary,
+        color: theme.primary,
         fontSize: SIZES.xs,
         fontWeight: '600',
     },
@@ -242,13 +258,11 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: COLORS.primary,
+        backgroundColor: theme.primary,
         borderRadius: RADIUS.md,
         paddingVertical: 12,
+        minHeight: TOUCH_TARGET,
         gap: 8,
-    },
-    addToCartIcon: {
-        fontSize: SIZES.md,
     },
     addToCartText: {
         color: 'white',

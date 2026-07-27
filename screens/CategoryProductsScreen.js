@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Image, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import { products } from '../data/products';
-import { COLORS, SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, hitSlopFor } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import { useToastNotification } from '../context/ToastContext';
 import { useUser } from '../context/UserContext';
 
@@ -10,6 +12,8 @@ const { width } = Dimensions.get('window');
 
 export default function CategoryProductsScreen({ route, navigation }) {
   const { categorie } = route.params;
+  const { currentTheme } = useTheme();
+  const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
   const [sortBy, setSortBy] = useState('name'); // 'name', 'price-low', 'price-high'
   const [failedImages, setFailedImages] = useState({});
 
@@ -48,11 +52,25 @@ export default function CategoryProductsScreen({ route, navigation }) {
       style={styles.card}
       onPress={() => navigation.navigate('CategoryProductDetails', { product: item })}
       activeOpacity={0.9}
+      accessibilityRole="button"
+      accessibilityLabel={`${item.nom}, ${item.prix} euros`}
+      accessibilityHint="Ouvre la fiche du produit"
+      // Card is one accessibility element, so the nested favorite button is not
+      // individually focusable on iOS. Expose it as a custom action.
+      accessibilityActions={[
+        {
+          name: 'toggleFavorite',
+          label: isFavorite(item.id) ? 'Retirer des favoris' : 'Ajouter aux favoris',
+        },
+      ]}
+      onAccessibilityAction={({ nativeEvent: { actionName } }) => {
+        if (actionName === 'toggleFavorite') handleToggleFavorite(item);
+      }}
     >
       <View style={styles.imageContainer}>
         {failedImages[item.id] ? (
           <View style={[styles.productImage, styles.placeholderImage]}>
-            <Text style={styles.placeholderText}>📦</Text>
+            <Ionicons name="image-outline" size={40} color={currentTheme.textMuted} />
           </View>
         ) : (
           <Image
@@ -71,10 +89,20 @@ export default function CategoryProductsScreen({ route, navigation }) {
             e.stopPropagation();
             handleToggleFavorite(item);
           }}
+          hitSlop={hitSlopFor(32)}
+          accessibilityRole="button"
+          accessibilityLabel={
+            isFavorite(item.id)
+              ? `Retirer ${item.nom} des favoris`
+              : `Ajouter ${item.nom} aux favoris`
+          }
+          accessibilityState={{ selected: isFavorite(item.id) }}
         >
-          <Text style={styles.favoriteIcon}>
-            {isFavorite(item.id) ? '❤️' : '🤍'}
-          </Text>
+          <Ionicons
+            name={isFavorite(item.id) ? 'heart' : 'heart-outline'}
+            size={18}
+            color={isFavorite(item.id) ? currentTheme.secondary : currentTheme.text}
+          />
         </TouchableOpacity>
       </View>
 
@@ -88,9 +116,11 @@ export default function CategoryProductsScreen({ route, navigation }) {
             e.stopPropagation();
             navigation.navigate('CategoryProductDetails', { product: item });
           }}
+          accessibilityRole="button"
+          accessibilityLabel={`Voir les détails de ${item.nom}`}
         >
           <LinearGradient
-            colors={COLORS.gradientPrimary}
+            colors={currentTheme.gradientPrimary}
             style={styles.viewBtnGradient}
           >
             <Text style={styles.viewBtnText}>Voir détails</Text>
@@ -102,33 +132,19 @@ export default function CategoryProductsScreen({ route, navigation }) {
 
   return (
     <View style={styles.container}>
-      {/* Header */}
-      <LinearGradient
-        colors={COLORS.gradientPrimary}
-        style={styles.header}
-      >
-        <TouchableOpacity
-          style={styles.backBtn}
-          onPress={() => navigation.goBack()}
-        >
-          <Text style={styles.backBtnText}>←</Text>
-        </TouchableOpacity>
-        <View style={styles.headerContent}>
-          <Text style={styles.categoryTitle}>{categorie}</Text>
+      {/* Sort Options */}
+      <View style={styles.sortContainer}>
+        <View style={styles.sortHeader}>
+          <Text style={styles.sortLabel}>Trier par</Text>
           <Text style={styles.productCount}>
             {filtered.length} produit{filtered.length > 1 ? 's' : ''}
           </Text>
         </View>
-      </LinearGradient>
-
-      {/* Sort Options */}
-      <View style={styles.sortContainer}>
-        <Text style={styles.sortLabel}>Trier par:</Text>
         <View style={styles.sortOptions}>
           {[
-            { key: 'name', label: 'Nom' },
-            { key: 'price-low', label: 'Prix ↑' },
-            { key: 'price-high', label: 'Prix ↓' }
+            { key: 'name', label: 'Nom', a11yLabel: 'Trier par nom' },
+            { key: 'price-low', label: 'Prix ↑', a11yLabel: 'Trier par prix croissant' },
+            { key: 'price-high', label: 'Prix ↓', a11yLabel: 'Trier par prix décroissant' }
           ].map(option => (
             <TouchableOpacity
               key={option.key}
@@ -137,6 +153,9 @@ export default function CategoryProductsScreen({ route, navigation }) {
                 sortBy === option.key && styles.sortChipActive
               ]}
               onPress={() => setSortBy(option.key)}
+              accessibilityRole="button"
+              accessibilityLabel={option.a11yLabel}
+              accessibilityState={{ selected: sortBy === option.key }}
             >
               <Text style={[
                 styles.sortChipText,
@@ -160,7 +179,7 @@ export default function CategoryProductsScreen({ route, navigation }) {
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
-            <Text style={styles.emptyIcon}>📦</Text>
+            <Ionicons name="cube-outline" size={56} color={currentTheme.textMuted} style={styles.emptyIcon} />
             <Text style={styles.emptyText}>Aucun produit trouvé</Text>
             <Text style={styles.emptySubtext}>Cette catégorie est vide pour le moment</Text>
           </View>
@@ -170,62 +189,35 @@ export default function CategoryProductsScreen({ route, navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: theme.background,
   },
 
-  // Header
-  header: {
-    paddingTop: 50,
-    paddingBottom: 20,
-    paddingHorizontal: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: RADIUS.round,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 16,
-  },
-  backBtnText: {
-    fontSize: SIZES.lg,
-    color: COLORS.surface,
-    fontWeight: 'bold',
-  },
-  headerContent: {
-    flex: 1,
-  },
-  categoryTitle: {
-    fontSize: SIZES.xxxl,
-    fontWeight: 'bold',
-    color: COLORS.surface,
-    marginBottom: 4,
-  },
   productCount: {
     fontSize: SIZES.sm,
-    color: COLORS.surface,
-    opacity: 0.9,
+    color: theme.textSecondary,
   },
 
   // Sort Options
   sortContainer: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     paddingHorizontal: 20,
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: theme.border,
+  },
+  sortHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
   },
   sortLabel: {
     fontSize: SIZES.md,
     fontWeight: '600',
-    color: COLORS.text,
-    marginBottom: 12,
+    color: theme.text,
   },
   sortOptions: {
     flexDirection: 'row',
@@ -234,22 +226,24 @@ const styles = StyleSheet.create({
   sortChip: {
     paddingHorizontal: 16,
     paddingVertical: 8,
+    minHeight: TOUCH_TARGET,
+    justifyContent: 'center',
     borderRadius: RADIUS.lg,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.surface,
+    borderColor: theme.border,
+    backgroundColor: theme.surface,
   },
   sortChipActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: theme.primary,
+    borderColor: theme.primary,
   },
   sortChipText: {
     fontSize: SIZES.sm,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     fontWeight: '500',
   },
   sortChipTextActive: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontWeight: '600',
   },
 
@@ -263,7 +257,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   card: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
     ...SHADOWS.medium,
     flex: 1,
@@ -286,9 +280,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  placeholderText: {
-    fontSize: 48,
-  },
   imageOverlay: {
     position: 'absolute',
     top: 0,
@@ -303,7 +294,7 @@ const styles = StyleSheet.create({
   productName: {
     fontSize: SIZES.md,
     fontWeight: '600',
-    color: COLORS.text,
+    color: theme.text,
     textAlign: 'center',
     marginBottom: 8,
     lineHeight: 20,
@@ -311,7 +302,7 @@ const styles = StyleSheet.create({
   productPrice: {
     fontSize: SIZES.lg,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: theme.primary,
     marginBottom: 12,
   },
   viewBtn: {
@@ -321,10 +312,12 @@ const styles = StyleSheet.create({
   },
   viewBtnGradient: {
     paddingVertical: 10,
+    minHeight: TOUCH_TARGET,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   viewBtnText: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontSize: SIZES.sm,
     fontWeight: '600',
   },
@@ -338,19 +331,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 40,
   },
   emptyIcon: {
-    fontSize: 64,
     marginBottom: 16,
   },
   emptyText: {
     fontSize: SIZES.lg,
     fontWeight: '600',
-    color: COLORS.text,
+    color: theme.text,
     textAlign: 'center',
     marginBottom: 8,
   },
   emptySubtext: {
     fontSize: SIZES.md,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     textAlign: 'center',
   },
 

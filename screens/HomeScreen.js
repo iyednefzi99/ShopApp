@@ -10,12 +10,14 @@ import {
   Dimensions,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import { products, categories } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { useToastNotification } from '../context/ToastContext';
 import { useUser } from '../context/UserContext';
 import { useTheme } from '../context/ThemeContext';
-import { COLORS, SIZES, SHADOWS, RADIUS, FONTS } from '../constants/theme';
+import HeroSection from '../components/HeroSection';
+import { SIZES, SHADOWS, RADIUS, FONTS, TOUCH_TARGET, hitSlopFor } from '../constants/theme';
 
 const { width } = Dimensions.get('window');
 
@@ -27,6 +29,7 @@ export default function HomeScreen({ navigation }) {
   const { addToCart } = useCart();
   const { addToFavorites, removeFromFavorites, isFavorite } = useUser();
   const { currentTheme } = useTheme();
+  const styles = getStyles(currentTheme);
   const { showSuccess } = useToastNotification();
 
   const handleAddToCart = (product) => {
@@ -61,6 +64,9 @@ export default function HomeScreen({ navigation }) {
         selectedCategory === item && styles.categoryChipActive,
       ]}
       onPress={() => setSelectedCategory(item)}
+      accessibilityRole="button"
+      accessibilityLabel={`Catégorie ${item}`}
+      accessibilityState={{ selected: selectedCategory === item }}
     >
       <Text
         style={[
@@ -77,11 +83,28 @@ export default function HomeScreen({ navigation }) {
     <TouchableOpacity
       style={styles.productCard}
       onPress={() => navigation.navigate('HomeProductDetails', { product: item })}
+      accessibilityRole="button"
+      accessibilityLabel={`${item.nom}, ${item.prix} euros, ${item.categorie}`}
+      accessibilityHint="Ouvre la fiche du produit"
+      // The card is a single accessibility element, so the nested favorite and
+      // add-to-cart buttons are not individually focusable on iOS. Expose them
+      // as custom actions instead.
+      accessibilityActions={[
+        { name: 'addToCart', label: 'Ajouter au panier' },
+        {
+          name: 'toggleFavorite',
+          label: isFavorite(item.id) ? 'Retirer des favoris' : 'Ajouter aux favoris',
+        },
+      ]}
+      onAccessibilityAction={({ nativeEvent: { actionName } }) => {
+        if (actionName === 'addToCart') handleAddToCart(item);
+        if (actionName === 'toggleFavorite') handleToggleFavorite(item);
+      }}
     >
       <View style={styles.productImageContainer}>
         {failedImages[item.id] ? (
           <View style={[styles.productImage, styles.placeholderImage]}>
-            <Text style={styles.placeholderText}>📦</Text>
+            <Ionicons name="image-outline" size={40} color={currentTheme.textMuted} />
           </View>
         ) : (
           <Image
@@ -100,10 +123,20 @@ export default function HomeScreen({ navigation }) {
         <TouchableOpacity
           style={styles.favoriteBtn}
           onPress={() => handleToggleFavorite(item)}
+          hitSlop={hitSlopFor(32)}
+          accessibilityRole="button"
+          accessibilityLabel={
+            isFavorite(item.id)
+              ? `Retirer ${item.nom} des favoris`
+              : `Ajouter ${item.nom} aux favoris`
+          }
+          accessibilityState={{ selected: isFavorite(item.id) }}
         >
-          <Text style={styles.favoriteIcon}>
-            {isFavorite(item.id) ? '❤️' : '🤍'}
-          </Text>
+          <Ionicons
+            name={isFavorite(item.id) ? 'heart' : 'heart-outline'}
+            size={18}
+            color={isFavorite(item.id) ? currentTheme.secondary : currentTheme.text}
+          />
         </TouchableOpacity>
       </View>
 
@@ -113,9 +146,14 @@ export default function HomeScreen({ navigation }) {
         </Text>
         <Text style={styles.productPrice}>{item.prix} €</Text>
 
-        <TouchableOpacity style={styles.addToCartBtn} onPress={() => handleAddToCart(item)}>
+        <TouchableOpacity
+          style={styles.addToCartBtn}
+          onPress={() => handleAddToCart(item)}
+          accessibilityRole="button"
+          accessibilityLabel={`Ajouter ${item.nom} au panier`}
+        >
           <LinearGradient
-            colors={COLORS.gradientPrimary}
+            colors={currentTheme.gradientPrimary}
             style={styles.addToCartGradient}
           >
             <Text style={styles.addToCartText}>Ajouter</Text>
@@ -131,13 +169,21 @@ export default function HomeScreen({ navigation }) {
         <TextInput
           style={styles.searchInput}
           placeholder="Rechercher un produit..."
-          placeholderTextColor={COLORS.textMuted}
+          placeholderTextColor={currentTheme.textMuted}
           value={searchQuery}
           onChangeText={setSearchQuery}
+          accessibilityLabel="Rechercher un produit"
+          accessibilityHint="La liste se filtre au fur et à mesure de la saisie"
         />
-        <TouchableOpacity style={styles.searchBtn}>
-          <Text style={styles.searchIcon}>🔍</Text>
-        </TouchableOpacity>
+        {/* Decorative: filtering happens live in onChangeText, so this is not a
+            control. Kept as a View so it is not announced as a button. */}
+        <View
+          style={styles.searchBtn}
+          importantForAccessibility="no-hide-descendants"
+          accessibilityElementsHidden
+        >
+          <Ionicons name="search" size={20} color={currentTheme.textMuted} />
+        </View>
       </View>
 
       <FlatList
@@ -150,8 +196,13 @@ export default function HomeScreen({ navigation }) {
         columnWrapperStyle={styles.productRow}
         ListHeaderComponent={
           <>
+            <HeroSection
+              onExplore={() => navigation.navigate('Categories')}
+              onFavorites={() => navigation.navigate('Profil', { screen: 'Favorites' })}
+            />
+
             <View style={styles.categoriesSection}>
-              <Text style={styles.sectionTitle}>Catégories</Text>
+              <Text style={styles.sectionTitle} accessibilityRole="header">Catégories</Text>
               <FlatList
                 data={['Tous', ...categories]}
                 keyExtractor={(item) => item}
@@ -164,7 +215,7 @@ export default function HomeScreen({ navigation }) {
 
             <View style={styles.productsSection}>
               <View style={styles.productsHeader}>
-                <Text style={styles.sectionTitle}>
+                <Text style={styles.sectionTitle} accessibilityRole="header">
                   {selectedCategory === 'Tous' ? 'Tous les produits' : selectedCategory}
                 </Text>
                 <Text style={styles.productsCount}>
@@ -179,10 +230,10 @@ export default function HomeScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: theme.background,
   },
   logoContainer: {
     flexDirection: 'row',
@@ -191,8 +242,8 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     paddingHorizontal: 20,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    backgroundColor: COLORS.surface,
+    borderBottomColor: theme.border,
+    backgroundColor: theme.surface,
     ...SHADOWS.small,
   },
   logo: {
@@ -204,7 +255,7 @@ const styles = StyleSheet.create({
   appName: {
     fontSize: SIZES.xxl,
     fontWeight: '700',
-    color: COLORS.primary,
+    color: theme.primary,
     letterSpacing: 0.5,
   },
   header: {
@@ -223,11 +274,11 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: SIZES.xxxl,
     fontWeight: 'bold',
-    color: COLORS.surface,
+    color: theme.textPrimary,
   },
   headerSubtitle: {
     fontSize: SIZES.sm,
-    color: COLORS.surface,
+    color: theme.textPrimary,
     opacity: 0.9,
   },
   cartBtn: {
@@ -241,7 +292,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     right: 0,
-    backgroundColor: COLORS.accent,
+    backgroundColor: theme.accent,
     borderRadius: RADIUS.round,
     minWidth: 18,
     height: 18,
@@ -249,7 +300,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cartBadgeText: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontSize: SIZES.xs,
     fontWeight: 'bold',
   },
@@ -262,17 +313,17 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
     paddingHorizontal: 20,
     paddingVertical: 14,
     fontSize: SIZES.md,
-    color: COLORS.text,
+    color: theme.text,
     marginRight: 16,
     ...SHADOWS.light,
   },
   searchBtn: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
     padding: 14,
     ...SHADOWS.light,
@@ -288,8 +339,8 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: SIZES.xl,
     fontWeight: 'bold',
-    color: COLORS.text,
-    marginBottom: 5,
+    color: theme.text,
+    marginBottom: 8,
   },
   pageHeader: {
     paddingTop: 20,
@@ -301,23 +352,25 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   categoryChip: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
     paddingHorizontal: 20,
     paddingVertical: 10,
     marginRight: 12,
+    minHeight: TOUCH_TARGET,
+    justifyContent: 'center',
     ...SHADOWS.light,
   },
   categoryChipActive: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: theme.primary,
   },
   categoryChipText: {
     fontSize: SIZES.sm,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     fontWeight: '500',
   },
   categoryChipTextActive: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
   },
   banner: {
     marginHorizontal: 20,
@@ -332,40 +385,40 @@ const styles = StyleSheet.create({
   bannerTitle: {
     fontSize: SIZES.xl,
     fontWeight: 'bold',
-    color: COLORS.surface,
+    color: theme.textPrimary,
     marginBottom: 8,
   },
   bannerSubtitle: {
     fontSize: SIZES.md,
-    color: COLORS.surface,
+    color: theme.textPrimary,
     textAlign: 'center',
     marginBottom: 16,
     opacity: 0.9,
   },
   bannerBtn: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
     paddingHorizontal: 20,
     paddingVertical: 10,
   },
   bannerBtnText: {
-    color: COLORS.secondary,
+    color: theme.secondary,
     fontSize: SIZES.md,
     fontWeight: 'bold',
   },
   productsSection: {
-    paddingHorizontal: 5,
-    paddingBottom: 5,
+    paddingHorizontal: 20,
+    paddingBottom: 8,
   },
   productsHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 5,
+    marginBottom: 8,
   },
   productsCount: {
     fontSize: SIZES.sm,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
   },
   flatListContent: {
     paddingBottom: 20,
@@ -374,11 +427,14 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
   },
   productRow: {
+    // The card width assumes 20px screen gutters; without this padding the
+    // space-between row pushes cards flush against the screen edges.
+    paddingHorizontal: 20,
     justifyContent: 'space-between',
     marginBottom: 16,
   },
   productCard: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
     width: (width - 40 - 16) / 2,
     ...SHADOWS.medium,
@@ -416,7 +472,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   categoryBadgeText: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontSize: SIZES.xs,
     fontWeight: 'bold',
   },
@@ -440,13 +496,13 @@ const styles = StyleSheet.create({
   productName: {
     fontSize: SIZES.md,
     fontWeight: '600',
-    color: COLORS.text,
+    color: theme.text,
     marginBottom: 6,
   },
   productPrice: {
     fontSize: SIZES.lg,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: theme.primary,
     marginBottom: 12,
   },
   addToCartBtn: {
@@ -455,10 +511,12 @@ const styles = StyleSheet.create({
   },
   addToCartGradient: {
     paddingVertical: 8,
+    minHeight: TOUCH_TARGET,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   addToCartText: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontSize: SIZES.sm,
     fontWeight: 'bold',
   },

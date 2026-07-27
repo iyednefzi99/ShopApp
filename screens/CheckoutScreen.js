@@ -1,17 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Image, ActivityIndicator } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useCart } from '../context/CartContext';
+import { useTheme } from '../context/ThemeContext';
 import { useToastNotification } from '../context/ToastContext';
 import { useUser } from '../context/UserContext';
 
-import { COLORS, SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, hitSlopFor } from '../constants/theme';
 
 export default function CheckoutScreen({ navigation }) {
   const { cartItems, getTotal, clearCart, removeFromCart } = useCart();
   const { showSuccess, showWarning } = useToastNotification();
   const { addOrder, orders, getDefaultPaymentMethod, getDefaultAddress } = useUser();
+  const { currentTheme } = useTheme();
+  const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
   const [loading, setLoading] = useState(false);
   const subtotal = getTotal();
   const taxAmount = +(subtotal * 0.2).toFixed(2);
@@ -66,15 +69,15 @@ export default function CheckoutScreen({ navigation }) {
       <View style={styles.header}>
         <View style={styles.headerRow}>
           <View>
-            <Text style={styles.title}>Récapitulatif de commande</Text>
+            <Text style={styles.title} accessibilityRole="header">Récapitulatif de commande</Text>
             <Text style={styles.subtitle}>{cartItems.length} article{cartItems.length > 1 ? 's' : ''} dans votre panier</Text>
           </View>
           <View style={styles.headerIconBox}>
-            <Ionicons name="receipt-outline" size={24} color={COLORS.surface} />
+            <Ionicons name="receipt-outline" size={24} color={currentTheme.surface} />
           </View>
         </View>
         <View style={styles.headerTag}>
-          <Ionicons name="shield-checkmark-outline" size={16} color={COLORS.primary} />
+          <Ionicons name="shield-checkmark-outline" size={16} color={currentTheme.primary} />
           <Text style={styles.headerTagText}>Paiement sécurisé</Text>
         </View>
       </View>
@@ -99,16 +102,24 @@ export default function CheckoutScreen({ navigation }) {
             <TouchableOpacity
               style={styles.removeItemBtn}
               onPress={() => removeFromCart(item.id)}
+              hitSlop={hitSlopFor(34)}
+              accessibilityRole="button"
+              accessibilityLabel={`Retirer ${item.nom} de la commande`}
             >
-              <Ionicons name="trash-outline" size={18} color={COLORS.error} />
+              <Ionicons name="trash-outline" size={18} color={currentTheme.error} />
             </TouchableOpacity>
           </View>
         )) : (
           <View style={styles.emptyBox}>
-            <Ionicons name="cart-outline" size={48} color={COLORS.primary} />
+            <Ionicons name="cart-outline" size={48} color={currentTheme.primary} />
             <Text style={styles.emptyMessage}>Aucun article dans votre panier</Text>
-            <TouchableOpacity style={styles.continueBtn} onPress={() => navigation.getParent?.()?.navigate('Accueil') || navigation.navigate('Accueil')}>
-              <LinearGradient colors={COLORS.gradientPrimary} style={styles.continueBtnGradient}>
+            <TouchableOpacity
+              style={styles.continueBtn}
+              onPress={() => navigation.getParent?.()?.navigate('Accueil') || navigation.navigate('Accueil')}
+              accessibilityRole="button"
+              accessibilityLabel="Continuer les achats"
+            >
+              <LinearGradient colors={currentTheme.gradientPrimary} style={styles.continueBtnGradient}>
                 <Text style={styles.continueBtnText}>Continuer les achats</Text>
               </LinearGradient>
             </TouchableOpacity>
@@ -119,7 +130,10 @@ export default function CheckoutScreen({ navigation }) {
       {/* Payment Method */}
       <View style={styles.section}>
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>💳 Moyen de paiement</Text>
+          <View style={styles.sectionTitleRow}>
+            <Ionicons name="card-outline" size={20} color={currentTheme.primary} />
+            <Text style={[styles.sectionTitle, styles.sectionTitleInRow]} accessibilityRole="header">Moyen de paiement</Text>
+          </View>
         </View>
         {defaultPayment ? (
           <View style={styles.paymentCard}>
@@ -136,8 +150,12 @@ export default function CheckoutScreen({ navigation }) {
             </View>
           </View>
         ) : (
-          <TouchableOpacity style={styles.addPaymentBtn}>
-            <Ionicons name="add-circle-outline" size={24} color={COLORS.primary} />
+          <TouchableOpacity
+            style={styles.addPaymentBtn}
+            accessibilityRole="button"
+            accessibilityLabel="Ajouter un moyen de paiement"
+          >
+            <Ionicons name="add-circle-outline" size={24} color={currentTheme.primary} />
             <Text style={styles.addPaymentText}>Ajouter un moyen de paiement</Text>
           </TouchableOpacity>
         )}
@@ -146,7 +164,10 @@ export default function CheckoutScreen({ navigation }) {
       {/* Delivery Address */}
       <View style={styles.section}>
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>📍 Adresse de livraison</Text>
+          <View style={styles.sectionTitleRow}>
+            <Ionicons name="location-outline" size={20} color={currentTheme.primary} />
+            <Text style={[styles.sectionTitle, styles.sectionTitleInRow]} accessibilityRole="header">Adresse de livraison</Text>
+          </View>
         </View>
         {defaultAddress ? (
           <View style={styles.addressCard}>
@@ -160,8 +181,12 @@ export default function CheckoutScreen({ navigation }) {
             <Text style={styles.addressPhone}>{defaultAddress.phone}</Text>
           </View>
         ) : (
-          <TouchableOpacity style={styles.addAddressBtn}>
-            <Ionicons name="add-circle-outline" size={24} color={COLORS.primary} />
+          <TouchableOpacity
+            style={styles.addAddressBtn}
+            accessibilityRole="button"
+            accessibilityLabel="Ajouter une adresse"
+          >
+            <Ionicons name="add-circle-outline" size={24} color={currentTheme.primary} />
             <Text style={styles.addAddressText}>Ajouter une adresse</Text>
           </TouchableOpacity>
         )}
@@ -196,15 +221,21 @@ export default function CheckoutScreen({ navigation }) {
           style={[styles.confirmBtn, loading && { opacity: 0.6 }]}
           onPress={handleConfirm}
           disabled={loading}
+          accessibilityRole="button"
+          accessibilityLabel={`Confirmer la commande, total ${totalAmount.toFixed(2)} euros`}
+          accessibilityState={{ disabled: loading, busy: loading }}
         >
           <LinearGradient
-            colors={COLORS.gradientPrimary}
+            colors={currentTheme.gradientPrimary}
             style={styles.confirmBtnGradient}
           >
             {loading ? (
-              <ActivityIndicator size="small" color={COLORS.surface} />
+              <ActivityIndicator size="small" color={currentTheme.surface} />
             ) : (
-              <Text style={styles.confirmBtnText}>✅ Confirmer la commande</Text>
+              <View style={styles.confirmBtnContent}>
+                <Ionicons name="checkmark-circle-outline" size={20} color={currentTheme.surface} />
+                <Text style={styles.confirmBtnText}>Confirmer la commande</Text>
+              </View>
             )}
           </LinearGradient>
         </TouchableOpacity>
@@ -213,10 +244,10 @@ export default function CheckoutScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: theme.background,
   },
 
   // Header
@@ -227,12 +258,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: SIZES.xxxl,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: theme.text,
     marginBottom: 8,
   },
   subtitle: {
     fontSize: SIZES.md,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
   },
 
   // Items Section
@@ -243,13 +274,13 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: SIZES.xl,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: theme.text,
     marginBottom: 16,
   },
   itemCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     padding: 16,
     borderRadius: RADIUS.lg,
     marginBottom: 12,
@@ -260,7 +291,7 @@ const styles = StyleSheet.create({
     height: 64,
     borderRadius: RADIUS.lg,
     marginRight: 12,
-    backgroundColor: COLORS.background,
+    backgroundColor: theme.background,
   },
   itemInfo: {
     flex: 1,
@@ -268,19 +299,19 @@ const styles = StyleSheet.create({
   itemName: {
     fontSize: SIZES.md,
     fontWeight: '600',
-    color: COLORS.text,
+    color: theme.text,
     marginBottom: 4,
   },
   itemCategory: {
     fontSize: SIZES.sm,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
   },
   itemDetails: {
     alignItems: 'flex-end',
   },
   itemQuantity: {
     fontSize: SIZES.sm,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     marginBottom: 4,
   },
   removeItemBtn: {
@@ -288,14 +319,14 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: RADIUS.round,
-    backgroundColor: COLORS.error + '15',
+    backgroundColor: theme.error + '15',
     justifyContent: 'center',
     alignItems: 'center',
   },
   itemPrice: {
     fontSize: SIZES.lg,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: theme.primary,
   },
 
   // Summary Section
@@ -304,7 +335,7 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
   summaryCard: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
     padding: 20,
     ...SHADOWS.medium,
@@ -321,12 +352,20 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: 16,
   },
+  sectionTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  sectionTitleInRow: {
+    marginBottom: 0,
+  },
   sectionBadge: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: theme.primary,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: RADIUS.xl,
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontSize: SIZES.sm,
     fontWeight: '700',
     overflow: 'hidden',
@@ -342,14 +381,14 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.xl,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: COLORS.primary,
+    backgroundColor: theme.primary,
   },
   headerTag: {
     marginTop: 18,
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: RADIUS.xl,
@@ -357,12 +396,12 @@ const styles = StyleSheet.create({
   },
   headerTagText: {
     marginLeft: 8,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     fontSize: SIZES.sm,
     fontWeight: '500',
   },
   emptyBox: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
     padding: 24,
     alignItems: 'center',
@@ -372,7 +411,7 @@ const styles = StyleSheet.create({
   emptyMessage: {
     marginTop: 12,
     fontSize: SIZES.md,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     textAlign: 'center',
   },
   continueBtn: {
@@ -386,22 +425,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   continueBtnText: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontSize: SIZES.md,
     fontWeight: '700',
   },
   summaryLabel: {
     fontSize: SIZES.md,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
   },
   summaryValue: {
     fontSize: SIZES.md,
-    color: COLORS.text,
+    color: theme.text,
     fontWeight: '500',
   },
   totalRow: {
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: theme.border,
     paddingTop: 16,
     marginTop: 8,
     marginBottom: 0,
@@ -409,12 +448,12 @@ const styles = StyleSheet.create({
   totalLabel: {
     fontSize: SIZES.lg,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: theme.text,
   },
   totalValue: {
     fontSize: SIZES.xl,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: theme.primary,
   },
 
   // Actions Section
@@ -431,15 +470,21 @@ const styles = StyleSheet.create({
     padding: 18,
     alignItems: 'center',
   },
+  confirmBtnContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+  },
   confirmBtnText: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontSize: SIZES.lg,
     fontWeight: '600',
   },
 
   // Payment Method Section
   paymentCard: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
     padding: 16,
     ...SHADOWS.light,
@@ -453,12 +498,12 @@ const styles = StyleSheet.create({
   paymentType: {
     fontSize: SIZES.md,
     fontWeight: '600',
-    color: COLORS.text,
+    color: theme.text,
   },
   cardNumber: {
     fontSize: SIZES.lg,
     fontWeight: '500',
-    color: COLORS.text,
+    color: theme.text,
     letterSpacing: 1,
     marginBottom: 12,
   },
@@ -468,11 +513,11 @@ const styles = StyleSheet.create({
   },
   paymentHolder: {
     fontSize: SIZES.sm,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
   },
   paymentExpiry: {
     fontSize: SIZES.sm,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
   },
   addPaymentBtn: {
     flexDirection: 'row',
@@ -480,19 +525,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 20,
     borderWidth: 2,
-    borderColor: COLORS.border,
+    borderColor: theme.border,
     borderRadius: RADIUS.lg,
     borderStyle: 'dashed',
   },
   addPaymentText: {
     fontSize: SIZES.md,
-    color: COLORS.primary,
+    color: theme.primary,
     marginLeft: 8,
   },
 
   // Address Section
   addressCard: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
     padding: 16,
     ...SHADOWS.light,
@@ -506,17 +551,17 @@ const styles = StyleSheet.create({
   addressLabel: {
     fontSize: SIZES.md,
     fontWeight: '600',
-    color: COLORS.text,
+    color: theme.text,
   },
   addressText: {
     fontSize: SIZES.md,
-    color: COLORS.text,
+    color: theme.text,
     marginBottom: 8,
     lineHeight: 20,
   },
   addressPhone: {
     fontSize: SIZES.sm,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
   },
   addAddressBtn: {
     flexDirection: 'row',
@@ -524,26 +569,26 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 20,
     borderWidth: 2,
-    borderColor: COLORS.border,
+    borderColor: theme.border,
     borderRadius: RADIUS.lg,
     borderStyle: 'dashed',
   },
   addAddressText: {
     fontSize: SIZES.md,
-    color: COLORS.primary,
+    color: theme.primary,
     marginLeft: 8,
   },
 
   // Default Badge
   defaultBadge: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: theme.primary,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: RADIUS.sm,
   },
   defaultBadgeText: {
     fontSize: SIZES.xs,
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontWeight: '600',
   },
 });

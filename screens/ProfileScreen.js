@@ -6,11 +6,54 @@ import {
   StyleSheet,
   ScrollView,
 } from 'react-native';
-import { COLORS, SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { Ionicons } from '@expo/vector-icons';
+import { SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import { useUser } from '../context/UserContext';
 
 export default function ProfileScreen({ navigation }) {
   const { user, orders, favorites } = useUser();
+  const { currentTheme } = useTheme();
+  const styles = getStyles(currentTheme);
+
+  const actions = [
+    {
+      icon: 'create-outline',
+      title: 'Modifier le profil',
+      desc: 'Mettre à jour vos informations',
+      screen: 'EditProfile',
+      a11y: 'Modifier le profil, mettre à jour vos informations',
+    },
+    {
+      icon: 'cube-outline',
+      title: 'Mes commandes',
+      desc: "Voir l'historique",
+      screen: 'Orders',
+      a11y: "Mes commandes, voir l'historique",
+    },
+    {
+      icon: 'heart-outline',
+      title: 'Mes favoris',
+      desc: `${favorites.length} produit${favorites.length > 1 ? 's' : ''}`,
+      screen: 'Favorites',
+      a11y: `Mes favoris, ${favorites.length} produit${favorites.length > 1 ? 's' : ''}`,
+    },
+    {
+      icon: 'card-outline',
+      title: 'Moyens de paiement',
+      desc: 'Gérer vos cartes',
+      screen: 'Payment',
+      a11y: 'Moyens de paiement, gérer vos cartes',
+    },
+    {
+      icon: 'location-outline',
+      title: 'Adresses de livraison',
+      desc: 'Gérer vos adresses',
+      screen: 'Addresses',
+      a11y: 'Adresses de livraison, gérer vos adresses',
+    },
+  ];
+
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       {/* Header Card */}
@@ -20,11 +63,15 @@ export default function ProfileScreen({ navigation }) {
         </View>
         <Text style={styles.name}>{user.name}</Text>
         {user.member && (
-          <View style={styles.memberBadge}>
-            <Text style={styles.memberBadgeText}>⭐ Membre Premium</Text>
+          <View style={styles.memberBadge} accessible accessibilityLabel="Membre Premium">
+            <Ionicons name="star" size={13} color={currentTheme.primary} />
+            <Text style={styles.memberBadgeText}>Membre Premium</Text>
           </View>
         )}
-        <Text style={styles.meta}>📍 {user.ville}</Text>
+        <View style={styles.metaRow} accessible accessibilityLabel={`Ville : ${user.ville}`}>
+          <Ionicons name="location-outline" size={15} color={currentTheme.textSecondary} />
+          <Text style={styles.meta}>{user.ville}</Text>
+        </View>
         <Text style={styles.email}>{user.email}</Text>
         <Text style={styles.email}>{user.phone}</Text>
         <Text style={styles.joinDate}>Membre depuis {user.joinDate}</Text>
@@ -32,15 +79,15 @@ export default function ProfileScreen({ navigation }) {
 
       {/* Stats */}
       <View style={styles.statsContainer}>
-        <View style={styles.statCard}>
+        <View style={styles.statCard} accessible accessibilityLabel={`${orders.length} commandes`}>
           <Text style={styles.statNumber}>{orders.length}</Text>
           <Text style={styles.statLabel}>Commandes</Text>
         </View>
-        <View style={styles.statCard}>
+        <View style={styles.statCard} accessible accessibilityLabel={`${favorites.length} favoris`}>
           <Text style={styles.statNumber}>{favorites.length}</Text>
           <Text style={styles.statLabel}>Favoris</Text>
         </View>
-        <View style={styles.statCard}>
+        <View style={styles.statCard} accessible accessibilityLabel="0 point">
           <Text style={styles.statNumber}>0</Text>
           <Text style={styles.statLabel}>Points</Text>
         </View>
@@ -48,47 +95,25 @@ export default function ProfileScreen({ navigation }) {
 
       {/* Quick Actions */}
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Mes Données</Text>
-        <TouchableOpacity style={styles.actionButton} onPress={() => navigation.navigate('EditProfile')}>
-          <Text style={styles.actionIcon}>✏️</Text>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.actionTitle}>Modifier le profil</Text>
-            <Text style={styles.actionDesc}>Mettre à jour vos informations</Text>
-          </View>
-          <Text style={styles.chevron}>›</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.actionButton} onPress={() => navigation.navigate('Orders')}>
-          <Text style={styles.actionIcon}>📦</Text>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.actionTitle}>Mes commandes</Text>
-            <Text style={styles.actionDesc}>Voir l'historique</Text>
-          </View>
-          <Text style={styles.chevron}>›</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.actionButton} onPress={() => navigation.navigate('Favorites')}>
-          <Text style={styles.actionIcon}>❤️</Text>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.actionTitle}>Mes favoris</Text>
-            <Text style={styles.actionDesc}>{favorites.length} produit{favorites.length > 1 ? 's' : ''}</Text>
-          </View>
-          <Text style={styles.chevron}>›</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.actionButton} onPress={() => navigation.navigate('Payment')}>
-          <Text style={styles.actionIcon}>💳</Text>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.actionTitle}>Moyens de paiement</Text>
-            <Text style={styles.actionDesc}>Gérer vos cartes</Text>
-          </View>
-          <Text style={styles.chevron}>›</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={[styles.actionButton, styles.actionButtonLast]} onPress={() => navigation.navigate('Addresses')}>
-          <Text style={styles.actionIcon}>🎁</Text>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.actionTitle}>Adresses de livraison</Text>
-            <Text style={styles.actionDesc}>Gérer vos adresses</Text>
-          </View>
-          <Text style={styles.chevron}>›</Text>
-        </TouchableOpacity>
+        <Text style={styles.sectionTitle} accessibilityRole="header">Mes Données</Text>
+        {actions.map((action, index) => (
+          <TouchableOpacity
+            key={action.screen}
+            style={[styles.actionButton, index === actions.length - 1 && styles.actionButtonLast]}
+            onPress={() => navigation.navigate(action.screen)}
+            accessibilityRole="button"
+            accessibilityLabel={action.a11y}
+          >
+            <View style={styles.actionIconCircle}>
+              <Ionicons name={action.icon} size={18} color={currentTheme.primary} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.actionTitle}>{action.title}</Text>
+              <Text style={styles.actionDesc}>{action.desc}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={currentTheme.textSecondary} />
+          </TouchableOpacity>
+        ))}
       </View>
 
       {/* Settings Link */}
@@ -96,8 +121,10 @@ export default function ProfileScreen({ navigation }) {
         <TouchableOpacity
           style={styles.settingsButton}
           onPress={() => navigation.navigate('Settings')}
+          accessibilityRole="button"
+          accessibilityLabel="Paramètres"
         >
-          <Text style={styles.settingsIcon}>⚙️</Text>
+          <Ionicons name="settings-outline" size={18} color={currentTheme.primary} style={styles.settingsIcon} />
           <Text style={styles.settingsText}>Paramètres</Text>
         </TouchableOpacity>
       </View>
@@ -107,15 +134,15 @@ export default function ProfileScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: theme.background,
     paddingHorizontal: 16,
     paddingTop: 12,
   },
   headerCard: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
     padding: 24,
     alignItems: 'center',
@@ -126,7 +153,7 @@ const styles = StyleSheet.create({
     width: 100,
     height: 100,
     borderRadius: 50,
-    backgroundColor: COLORS.primary,
+    backgroundColor: theme.primary,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 16,
@@ -139,11 +166,14 @@ const styles = StyleSheet.create({
   name: {
     fontSize: SIZES.xxl,
     fontWeight: '700',
-    color: COLORS.text,
+    color: theme.text,
     marginBottom: 8,
   },
   memberBadge: {
-    backgroundColor: `${COLORS.primary}15`,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: `${theme.primary}15`,
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: RADIUS.lg,
@@ -151,22 +181,27 @@ const styles = StyleSheet.create({
   },
   memberBadgeText: {
     fontSize: SIZES.sm,
-    color: COLORS.primary,
+    color: theme.primary,
     fontWeight: '600',
+  },
+  metaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginBottom: 6,
   },
   meta: {
     fontSize: SIZES.md,
-    color: COLORS.text,
-    marginBottom: 6,
+    color: theme.text,
   },
   email: {
     fontSize: SIZES.sm,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     marginBottom: 4,
   },
   joinDate: {
     fontSize: SIZES.xs,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     marginTop: 8,
     fontStyle: 'italic',
   },
@@ -178,7 +213,7 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
     padding: 16,
     alignItems: 'center',
@@ -187,12 +222,12 @@ const styles = StyleSheet.create({
   statNumber: {
     fontSize: SIZES.xxl,
     fontWeight: '700',
-    color: COLORS.primary,
+    color: theme.primary,
     marginBottom: 4,
   },
   statLabel: {
     fontSize: SIZES.xs,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     textAlign: 'center',
   },
   section: {
@@ -201,14 +236,14 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: SIZES.lg,
     fontWeight: '700',
-    color: COLORS.text,
+    color: theme.text,
     marginBottom: 12,
     marginLeft: 4,
   },
   actionButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
     padding: 16,
     marginBottom: 8,
@@ -217,42 +252,41 @@ const styles = StyleSheet.create({
   actionButtonLast: {
     marginBottom: 0,
   },
-  actionIcon: {
-    fontSize: SIZES.xl,
+  actionIconCircle: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: `${theme.primary}15`,
+    justifyContent: 'center',
+    alignItems: 'center',
     marginRight: 12,
   },
   actionTitle: {
     fontSize: SIZES.md,
     fontWeight: '600',
-    color: COLORS.text,
+    color: theme.text,
     marginBottom: 2,
   },
   actionDesc: {
     fontSize: SIZES.xs,
-    color: COLORS.textSecondary,
-  },
-  chevron: {
-    fontSize: SIZES.lg,
-    color: COLORS.textSecondary,
-    marginLeft: 12,
+    color: theme.textSecondary,
   },
   settingsButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: `${COLORS.primary}15`,
+    backgroundColor: `${theme.primary}15`,
     borderRadius: RADIUS.lg,
     paddingVertical: 14,
     marginBottom: 12,
   },
   settingsIcon: {
-    fontSize: SIZES.lg,
     marginRight: 8,
   },
   settingsText: {
     fontSize: SIZES.md,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: theme.primary,
   },
   spacer: {
     height: 20,

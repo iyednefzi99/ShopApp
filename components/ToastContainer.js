@@ -1,8 +1,7 @@
 import React from 'react';
-import { View, Text, StyleSheet, Animated, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, Animated } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { getToastStyles, getToastIcon } from '../utils/Toast';
-
-const { height } = Dimensions.get('window');
 
 export default function ToastContainer({ toasts, removeToast }) {
     if (!toasts || toasts.length === 0) {
@@ -10,7 +9,7 @@ export default function ToastContainer({ toasts, removeToast }) {
     }
 
     return (
-        <View style={styles.container}>
+        <View style={styles.container} pointerEvents="box-none">
             {toasts.map((toast, index) => (
                 <Animated.View
                     key={toast.id}
@@ -18,8 +17,19 @@ export default function ToastContainer({ toasts, removeToast }) {
                         getToastStyles(toast.type),
                         { marginTop: index * 5 },
                     ]}
+                    // Toasts appear without focus moving to them, so they have to
+                    // announce themselves. The label omits the decorative icon.
+                    accessible
+                    accessibilityRole="alert"
+                    accessibilityLiveRegion="assertive"
+                    accessibilityLabel={toast.message}
                 >
-                    <Text style={styles.icon}>{getToastIcon(toast.type)}</Text>
+                    <Ionicons
+                        name={getToastIcon(toast.type)}
+                        size={20}
+                        color="#fff"
+                        style={styles.icon}
+                    />
                     <Text style={styles.message}>{toast.message}</Text>
                 </Animated.View>
             ))}
@@ -27,22 +37,23 @@ export default function ToastContainer({ toasts, removeToast }) {
     );
 }
 
+// No theme tokens here: toast colours come from getToastStyles(type).
 const styles = StyleSheet.create({
     container: {
         position: 'absolute',
-        top: 40,
-        left: 12,
-        right: 12,
+        top: 56,
+        left: 16,
+        right: 16,
         zIndex: 9999,
     },
     icon: {
-        marginRight: 6,
-        fontSize: 16,
+        marginRight: 10,
     },
     message: {
         flex: 1,
         color: '#fff',
-        fontSize: 12,
+        fontSize: 14,
         fontWeight: '500',
+        lineHeight: 19,
     },
 });

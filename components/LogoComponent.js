@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, Image, Text, StyleSheet } from 'react-native';
-import { COLORS, SIZES } from '../constants/theme';
+import { SIZES } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 
 export const LogoSmall = ({ size = 'small' }) => {
+    const { currentTheme } = useTheme();
+    const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
     const logoSize = size === 'small' ? 28 : size === 'medium' ? 40 : 56;
 
     return (
@@ -10,31 +13,45 @@ export const LogoSmall = ({ size = 'small' }) => {
             <Image
                 source={require('../assets/icon.png')}
                 style={[styles.logo, { width: logoSize, height: logoSize }]}
+                accessibilityRole="image"
+                accessibilityLabel="Logo ShopApp"
             />
         </View>
     );
 };
 
-export const LogoHeader = ({ showText = true, color = COLORS.primary }) => {
+export const LogoHeader = ({ showText = true, color }) => {
+    const { currentTheme } = useTheme();
+    const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
+
     return (
         <View style={styles.headerContainer}>
             <Image
                 source={require('../assets/icon.png')}
                 style={styles.headerLogo}
+                accessibilityElementsHidden
+                importantForAccessibility="no"
             />
             {showText && (
-                <Text style={[styles.appName, { color }]}>ShopApp</Text>
+                <Text style={[styles.appName, { color: color ?? currentTheme.primary }]}>
+                    ShopApp
+                </Text>
             )}
         </View>
     );
 };
 
 export const LogoLarge = () => {
+    const { currentTheme } = useTheme();
+    const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
+
     return (
         <View style={styles.largeContainer}>
             <Image
                 source={require('../assets/icon.png')}
                 style={styles.largeLogo}
+                accessibilityElementsHidden
+                importantForAccessibility="no"
             />
             <Text style={styles.largeAppName}>ShopApp</Text>
             <Text style={styles.tagline}>Votre boutique en ligne préférée</Text>
@@ -42,7 +59,7 @@ export const LogoLarge = () => {
     );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (theme) => StyleSheet.create({
     smallContainer: {
         justifyContent: 'center',
         alignItems: 'center',
@@ -81,13 +98,13 @@ const styles = StyleSheet.create({
     largeAppName: {
         fontSize: SIZES.xxxl,
         fontWeight: '700',
-        color: COLORS.primary,
+        color: theme.primary,
         marginBottom: 8,
         letterSpacing: 0.5,
     },
     tagline: {
         fontSize: SIZES.md,
-        color: COLORS.textSecondary,
+        color: theme.textSecondary,
         fontStyle: 'italic',
     },
 });

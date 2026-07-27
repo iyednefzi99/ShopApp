@@ -27,13 +27,17 @@ export const useToast = () => {
 
 export const getToastStyles = (type) => {
     const baseStyle = {
-        padding: 8,
-        borderRadius: 6,
-        marginVertical: 2,
+        borderRadius: 12,
+        marginVertical: 4,
         flexDirection: 'row',
         alignItems: 'center',
-        paddingHorizontal: 10,
-        paddingVertical: 8,
+        paddingHorizontal: 14,
+        paddingVertical: 12,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.2,
+        shadowRadius: 8,
+        elevation: 6,
     };
 
     const styles = {
@@ -66,12 +70,13 @@ export const getToastStyles = (type) => {
     return styles[type] || styles.info;
 };
 
+// Ionicons name per toast type — rendered by ToastContainer.
 export const getToastIcon = (type) => {
     const icons = {
-        success: '✅',
-        error: '❌',
-        warning: '⚠️',
-        info: 'ℹ️',
+        success: 'checkmark-circle',
+        error: 'close-circle',
+        warning: 'warning',
+        info: 'information-circle',
     };
     return icons[type] || icons.info;
 };

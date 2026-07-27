@@ -17,3 +17,6 @@ yarn-debug.*
 yarn-error.*
 .pnp/
 .pnp.js
+
+# Screenshots from .claude/skills/run-shopapp/driver.mjs
+screenshots/

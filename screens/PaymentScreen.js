@@ -1,10 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
-import { COLORS, SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { Ionicons } from '@expo/vector-icons';
+import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET } from '../constants/theme';
 import { useUser } from '../context/UserContext';
+import { useTheme } from '../context/ThemeContext';
 
 export default function PaymentScreen() {
     const { paymentMethods } = useUser();
+    const { currentTheme } = useTheme();
+    const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
     const [cards, setCards] = useState(paymentMethods);
     const defaultCard = cards.find(card => card.default)?.id || 1;
 
@@ -21,11 +25,26 @@ export default function PaymentScreen() {
 
     return (
         <ScrollView style={styles.container}>
-            <Text style={styles.title}>💳 Mes Moyens de Paiement</Text>
+            <View style={styles.titleRow}>
+                <Ionicons name="card-outline" size={22} color={currentTheme.primary} />
+                <Text style={styles.title} accessibilityRole="header">Mes Moyens de Paiement</Text>
+            </View>
 
             {cards.map((card) => (
                 <View key={card.id} style={styles.cardContainer}>
-                    <View style={[styles.card, defaultCard === card.id && styles.defaultCard]}>
+                    {/* Grouped: the masked number (•••• •••• •••• 4242) is read
+                        bullet-by-bullet if each Text is its own element. */}
+                    <View
+                        style={[styles.card, defaultCard === card.id && styles.defaultCard]}
+                        accessible
+                        accessibilityLabel={[
+                            card.type,
+                            `se terminant par ${card.number.slice(-4)}`,
+                            `titulaire ${card.holder}`,
+                            `expire le ${card.expiry}`,
+                            defaultCard === card.id ? 'carte par défaut' : null,
+                        ].filter(Boolean).join(', ')}
+                    >
                         <View style={styles.cardHeader}>
                             <Text style={styles.cardType}>{card.type}</Text>
                             {defaultCard === card.id && (
@@ -49,14 +68,22 @@ export default function PaymentScreen() {
                     <TouchableOpacity
                         style={styles.deleteButton}
                         onPress={() => handleDelete(card.id)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Supprimer la carte ${card.type} se terminant par ${card.number.slice(-4)}`}
                     >
-                        <Text style={styles.deleteText}>🗑️ Supprimer</Text>
+                        <Ionicons name="trash-outline" size={16} color={currentTheme.error} />
+                        <Text style={styles.deleteText}>Supprimer</Text>
                     </TouchableOpacity>
                 </View>
             ))}
 
-            <TouchableOpacity style={styles.addButton}>
-                <Text style={styles.addButtonText}>➕ Ajouter une carte</Text>
+            <TouchableOpacity
+                style={styles.addButton}
+                accessibilityRole="button"
+                accessibilityLabel="Ajouter une carte"
+            >
+                <Ionicons name="add-outline" size={20} color={currentTheme.primary} />
+                <Text style={styles.addButtonText}>Ajouter une carte</Text>
             </TouchableOpacity>
 
             <View style={styles.spacer} />
@@ -64,32 +91,37 @@ export default function PaymentScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme) => StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: COLORS.background,
+        backgroundColor: theme.background,
         paddingHorizontal: 16,
         paddingTop: 16,
+    },
+    titleRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+        marginBottom: 16,
     },
     title: {
         fontSize: SIZES.xl,
         fontWeight: '700',
-        color: COLORS.text,
-        marginBottom: 16,
+        color: theme.text,
     },
     cardContainer: {
         marginBottom: 16,
     },
     card: {
-        backgroundColor: COLORS.surface,
+        backgroundColor: theme.surface,
         borderRadius: RADIUS.lg,
         padding: 20,
         ...SHADOWS.small,
         borderLeftWidth: 4,
-        borderLeftColor: COLORS.primary,
+        borderLeftColor: theme.primary,
     },
     defaultCard: {
-        backgroundColor: `${COLORS.primary}10`,
+        backgroundColor: `${theme.primary}10`,
     },
     cardHeader: {
         flexDirection: 'row',
@@ -100,23 +132,23 @@ const styles = StyleSheet.create({
     cardType: {
         fontSize: SIZES.lg,
         fontWeight: '700',
-        color: COLORS.text,
+        color: theme.text,
     },
     defaultBadge: {
-        backgroundColor: `${COLORS.primary}30`,
+        backgroundColor: `${theme.primary}30`,
         paddingVertical: 4,
         paddingHorizontal: 8,
         borderRadius: RADIUS.md,
     },
     defaultBadgeText: {
         fontSize: SIZES.xs,
-        color: COLORS.primary,
+        color: theme.primary,
         fontWeight: '600',
     },
     cardNumber: {
         fontSize: SIZES.lg,
         fontWeight: '600',
-        color: COLORS.text,
+        color: theme.text,
         letterSpacing: 2,
         marginBottom: 16,
     },
@@ -126,42 +158,50 @@ const styles = StyleSheet.create({
     },
     label: {
         fontSize: SIZES.xs,
-        color: COLORS.textSecondary,
+        color: theme.textSecondary,
         marginBottom: 4,
     },
     cardHolder: {
         fontSize: SIZES.sm,
         fontWeight: '600',
-        color: COLORS.text,
+        color: theme.text,
     },
     expiry: {
         fontSize: SIZES.sm,
         fontWeight: '600',
-        color: COLORS.text,
+        color: theme.text,
     },
     deleteButton: {
-        backgroundColor: '#EF444415',
+        flexDirection: 'row',
+        gap: 6,
+        backgroundColor: `${theme.error}15`,
         borderRadius: RADIUS.lg,
         paddingVertical: 10,
+        minHeight: TOUCH_TARGET,
         alignItems: 'center',
+        justifyContent: 'center',
         marginTop: 8,
     },
     deleteText: {
         fontSize: SIZES.sm,
         fontWeight: '600',
-        color: '#EF4444',
+        color: theme.error,
     },
     addButton: {
-        backgroundColor: `${COLORS.primary}15`,
+        flexDirection: 'row',
+        gap: 6,
+        backgroundColor: `${theme.primary}15`,
         borderRadius: RADIUS.lg,
         paddingVertical: 14,
+        minHeight: TOUCH_TARGET,
         alignItems: 'center',
+        justifyContent: 'center',
         marginBottom: 20,
     },
     addButtonText: {
         fontSize: SIZES.md,
         fontWeight: '600',
-        color: COLORS.primary,
+        color: theme.primary,
     },
     spacer: {
         height: 20,

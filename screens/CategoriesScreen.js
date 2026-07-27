@@ -1,31 +1,36 @@
 import React, { useState } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { categories } from '../data/products';
-import { COLORS, SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET } from '../constants/theme';
 
 const { width } = Dimensions.get('window');
 
+// Ionicons name per category.
 const ICONS = {
-  'Électronique': '📱',
-  'Vêtements': '👕',
-  'Accessoires': '⌚',
-  'Maison': '🏠',
-  'Sport': '⚽',
-  'Livres': '📚',
-  'Beauté': '💄',
-  'Alimentation': '🍎',
-  'Jardinage': '🌱',
-  'Animaux': '🐾',
-  'Bricolage': '🔧',
-  'Auto-Moto': '🚗',
-  'Enfants': '🧸',
-  'Voyage': '✈️'
+  'Électronique': 'phone-portrait-outline',
+  'Vêtements': 'shirt-outline',
+  'Accessoires': 'watch-outline',
+  'Maison': 'home-outline',
+  'Sport': 'football-outline',
+  'Livres': 'book-outline',
+  'Beauté': 'rose-outline',
+  'Alimentation': 'nutrition-outline',
+  'Jardinage': 'leaf-outline',
+  'Animaux': 'paw-outline',
+  'Bricolage': 'hammer-outline',
+  'Auto-Moto': 'car-sport-outline',
+  'Enfants': 'happy-outline',
+  'Voyage': 'airplane-outline',
 };
 
 const FILTERS = ['Tous', 'Électronique', 'Mode', 'Maison', 'Sport & Loisirs', 'Nouveau'];
 
 export default function CategoriesScreen({ navigation }) {
   const [selectedFilter, setSelectedFilter] = useState('Tous');
+  const { currentTheme } = useTheme();
+  const styles = getStyles(currentTheme);
 
   const filteredCategories = selectedFilter === 'Tous'
     ? categories
@@ -58,6 +63,9 @@ export default function CategoriesScreen({ navigation }) {
                 selectedFilter === item && styles.filterChipActive
               ]}
               onPress={() => setSelectedFilter(item)}
+              accessibilityRole="button"
+              accessibilityLabel={`Filtre ${item}`}
+              accessibilityState={{ selected: selectedFilter === item }}
             >
               <Text style={[
                 styles.filterText,
@@ -81,13 +89,20 @@ export default function CategoriesScreen({ navigation }) {
             style={styles.card}
             onPress={() => navigation.navigate('CategoryProducts', { categorie: item })}
             activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel={`Catégorie ${item}`}
+            accessibilityHint="Affiche les produits de cette catégorie"
           >
             <View style={styles.iconContainer}>
-              <Text style={styles.icon}>{ICONS[item] || '🏷️'}</Text>
+              <Ionicons
+                name={ICONS[item] || 'pricetag-outline'}
+                size={28}
+                color={currentTheme.primary || currentTheme.primary}
+              />
             </View>
             <Text style={styles.name} numberOfLines={2}>{item}</Text>
             <View style={styles.arrow}>
-              <Text style={styles.arrowText}>→</Text>
+              <Ionicons name="arrow-forward" size={14} color="#fff" />
             </View>
           </TouchableOpacity>
         )}
@@ -96,7 +111,12 @@ export default function CategoriesScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
-            <Text style={styles.emptyIcon}>🔍</Text>
+            <Ionicons
+              name="search-outline"
+              size={56}
+              color={currentTheme.textMuted || currentTheme.textMuted}
+              style={styles.emptyIcon}
+            />
             <Text style={styles.emptyText}>Aucune catégorie trouvée</Text>
             <Text style={styles.emptySubtext}>Essayez un autre filtre</Text>
           </View>
@@ -106,10 +126,10 @@ export default function CategoriesScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: theme.background,
   },
 
   // Header
@@ -121,7 +141,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: SIZES.xxxl,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: theme.text,
   },
 
   // Filters
@@ -132,25 +152,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   filterChip: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
     paddingHorizontal: 16,
     paddingVertical: 8,
     marginRight: 12,
+    minHeight: TOUCH_TARGET,
+    justifyContent: 'center',
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: theme.border,
   },
   filterChipActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: theme.primary,
+    borderColor: theme.primary,
   },
   filterText: {
     fontSize: SIZES.md,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     fontWeight: '500',
   },
   filterTextActive: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontWeight: '600',
   },
 
@@ -167,7 +189,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
     padding: 24,
     ...SHADOWS.medium,
@@ -181,18 +203,15 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: RADIUS.round,
-    backgroundColor: COLORS.primary + '20',
+    backgroundColor: theme.primary + '20',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 12,
   },
-  icon: {
-    fontSize: SIZES.xxxl,
-  },
   name: {
     fontSize: SIZES.md,
     fontWeight: '600',
-    color: COLORS.text,
+    color: theme.text,
     textAlign: 'center',
     marginBottom: 8,
   },
@@ -200,17 +219,12 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 12,
     right: 12,
-    backgroundColor: COLORS.primary,
+    backgroundColor: theme.primary,
     width: 24,
     height: 24,
     borderRadius: RADIUS.round,
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  arrowText: {
-    color: COLORS.surface,
-    fontSize: SIZES.sm,
-    fontWeight: 'bold',
   },
 
   // Empty State
@@ -222,19 +236,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 40,
   },
   emptyIcon: {
-    fontSize: 64,
     marginBottom: 16,
   },
   emptyText: {
     fontSize: SIZES.lg,
     fontWeight: '600',
-    color: COLORS.text,
+    color: theme.text,
     textAlign: 'center',
     marginBottom: 8,
   },
   emptySubtext: {
     fontSize: SIZES.md,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     textAlign: 'center',
   },
 });

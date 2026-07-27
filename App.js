@@ -5,6 +5,8 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { View, Image, Text } from 'react-native';
 
+import { COLORS } from './constants/theme';
+
 import { CartProvider, useCart } from './context/CartContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { ToastProvider, useToastNotification } from './context/ToastContext';
@@ -33,7 +35,7 @@ const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
 const defaultStackOptions = {
-  headerStyle: { backgroundColor: '#1A73E8' },
+  headerStyle: { backgroundColor: COLORS.primary },
   headerTintColor: '#fff',
   headerTitleAlign: 'center',
 };
@@ -115,8 +117,8 @@ function MainTabs() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarActiveTintColor: '#1A73E8',
-        tabBarInactiveTintColor: 'gray',
+        tabBarActiveTintColor: COLORS.primary,
+        tabBarInactiveTintColor: COLORS.textSecondary,
         tabBarIcon: ({ focused, color, size }) => {
           const icons = {
             Accueil: focused ? 'home' : 'home-outline',
@@ -131,7 +133,13 @@ function MainTabs() {
       <Tab.Screen name='Accueil' component={HomeStack} />
       <Tab.Screen name='Categories' component={CategoriesStack} />
       <Tab.Screen name='Panier' component={CartStack}
-        options={{ tabBarBadge: cartCount > 0 ? cartCount : undefined }} />
+        options={{
+          tabBarBadge: cartCount > 0 ? cartCount : undefined,
+          // The badge is not announced on its own, so fold the count into the tab label.
+          tabBarAccessibilityLabel: cartCount > 0
+            ? `Panier, ${cartCount} article${cartCount > 1 ? 's' : ''}`
+            : 'Panier, vide',
+        }} />
       <Tab.Screen name='Profil' component={ProfileStack} />
     </Tab.Navigator>
   );

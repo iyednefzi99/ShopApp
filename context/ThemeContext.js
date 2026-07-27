@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { LIGHT_COLORS, DARK_COLORS } from '../constants/theme';
 
 let AsyncStorage = null;
 try {
@@ -27,37 +28,9 @@ export function ThemeProvider({ children }) {
     const [isDarkMode, setIsDarkMode] = useState(false);
     const [loading, setLoading] = useState(true);
 
-    const lightTheme = {
-        background: '#F5F5F5',
-        surface: '#FFFFFF',
-        primary: '#6366F1',
-        accent: '#EC4899',
-        success: '#10B981',
-        error: '#EF4444',
-        warning: '#F59E0B',
-        text: '#1F2937',
-        textMuted: '#6B7280',
-        border: '#E5E7EB',
-        gradientPrimary: ['#6366F1', '#8B5CF6'],
-        shadowColor: '#000000',
-    };
-
-    const darkTheme = {
-        background: '#0F172A',
-        surface: '#1E293B',
-        primary: '#818CF8',
-        accent: '#F472B6',
-        success: '#34D399',
-        error: '#F87171',
-        warning: '#FBBF24',
-        text: '#F1F5F9',
-        textMuted: '#94A3B8',
-        border: '#334155',
-        gradientPrimary: ['#818CF8', '#A78BFA'],
-        shadowColor: '#000000',
-    };
-
-    const currentTheme = isDarkMode ? darkTheme : lightTheme;
+    // Palettes live in constants/theme.js so light and dark are guaranteed to
+    // expose the same token names.
+    const currentTheme = isDarkMode ? DARK_COLORS : LIGHT_COLORS;
 
     useEffect(() => {
         loadThemePreference();

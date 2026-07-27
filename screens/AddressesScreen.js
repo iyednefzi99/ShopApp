@@ -1,10 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
-import { COLORS, SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { Ionicons } from '@expo/vector-icons';
+import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET } from '../constants/theme';
 import { useUser } from '../context/UserContext';
+import { useTheme } from '../context/ThemeContext';
 
 export default function AddressesScreen() {
     const { addresses } = useUser();
+    const { currentTheme } = useTheme();
+    const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
     const [addressesList, setAddressesList] = useState(addresses);
 
     const handleDelete = (id) => {
@@ -20,7 +24,10 @@ export default function AddressesScreen() {
 
     return (
         <ScrollView style={styles.container}>
-            <Text style={styles.title}>📍 Mes Adresses</Text>
+            <View style={styles.titleRow}>
+                <Ionicons name="location-outline" size={22} color={currentTheme.primary} />
+                <Text style={styles.title} accessibilityRole="header">Mes Adresses</Text>
+            </View>
 
             {addressesList.map((addr) => (
                 <View key={addr.id} style={styles.addressCard}>
@@ -33,28 +40,48 @@ export default function AddressesScreen() {
                                 </View>
                             )}
                         </View>
-                        <Text style={styles.chevron}>›</Text>
+                        <Ionicons name="chevron-forward" size={18} color={currentTheme.textSecondary} />
                     </View>
 
                     <Text style={styles.addressText}>{addr.address}</Text>
-                    <Text style={styles.phoneText}>📞 {addr.phone}</Text>
+                    <View
+                        style={styles.phoneRow}
+                        accessible
+                        accessibilityLabel={`Téléphone : ${addr.phone}`}
+                    >
+                        <Ionicons name="call-outline" size={14} color={currentTheme.textSecondary} />
+                        <Text style={styles.phoneText}>{addr.phone}</Text>
+                    </View>
 
                     <View style={styles.actionButtons}>
-                        <TouchableOpacity style={styles.editButton}>
-                            <Text style={styles.editButtonText}>✏️ Modifier</Text>
+                        <TouchableOpacity
+                            style={styles.editButton}
+                            accessibilityRole="button"
+                            accessibilityLabel={`Modifier l'adresse ${addr.label}`}
+                        >
+                            <Ionicons name="pencil-outline" size={16} color={currentTheme.primary} />
+                            <Text style={styles.editButtonText}>Modifier</Text>
                         </TouchableOpacity>
                         <TouchableOpacity
                             style={styles.deleteButton}
                             onPress={() => handleDelete(addr.id)}
+                            accessibilityRole="button"
+                            accessibilityLabel={`Supprimer l'adresse ${addr.label}`}
                         >
-                            <Text style={styles.deleteButtonText}>🗑️ Supprimer</Text>
+                            <Ionicons name="trash-outline" size={16} color={currentTheme.error} />
+                            <Text style={styles.deleteButtonText}>Supprimer</Text>
                         </TouchableOpacity>
                     </View>
                 </View>
             ))}
 
-            <TouchableOpacity style={styles.addButton}>
-                <Text style={styles.addButtonText}>➕ Ajouter une adresse</Text>
+            <TouchableOpacity
+                style={styles.addButton}
+                accessibilityRole="button"
+                accessibilityLabel="Ajouter une adresse"
+            >
+                <Ionicons name="add-outline" size={20} color={currentTheme.primary} />
+                <Text style={styles.addButtonText}>Ajouter une adresse</Text>
             </TouchableOpacity>
 
             <View style={styles.spacer} />
@@ -62,21 +89,26 @@ export default function AddressesScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme) => StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: COLORS.background,
+        backgroundColor: theme.background,
         paddingHorizontal: 16,
         paddingTop: 16,
+    },
+    titleRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+        marginBottom: 16,
     },
     title: {
         fontSize: SIZES.xl,
         fontWeight: '700',
-        color: COLORS.text,
-        marginBottom: 16,
+        color: theme.text,
     },
     addressCard: {
-        backgroundColor: COLORS.surface,
+        backgroundColor: theme.surface,
         borderRadius: RADIUS.lg,
         padding: 16,
         marginBottom: 12,
@@ -91,34 +123,39 @@ const styles = StyleSheet.create({
     label: {
         fontSize: SIZES.lg,
         fontWeight: '700',
-        color: COLORS.text,
+        color: theme.text,
         marginBottom: 6,
     },
     defaultBadge: {
-        backgroundColor: `${COLORS.primary}20`,
+        backgroundColor: `${theme.primary}20`,
         paddingVertical: 4,
         paddingHorizontal: 8,
         borderRadius: RADIUS.md,
     },
     defaultBadgeText: {
         fontSize: SIZES.xs,
-        color: COLORS.primary,
+        color: theme.primary,
         fontWeight: '600',
     },
     chevron: {
         fontSize: SIZES.lg,
-        color: COLORS.textSecondary,
+        color: theme.textSecondary,
     },
     addressText: {
         fontSize: SIZES.md,
-        color: COLORS.text,
+        color: theme.text,
         marginBottom: 6,
         lineHeight: 20,
     },
+    phoneRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        marginBottom: 12,
+    },
     phoneText: {
         fontSize: SIZES.sm,
-        color: COLORS.textSecondary,
-        marginBottom: 12,
+        color: theme.textSecondary,
     },
     actionButtons: {
         flexDirection: 'row',
@@ -126,43 +163,55 @@ const styles = StyleSheet.create({
         marginTop: 12,
         paddingTop: 12,
         borderTopWidth: 1,
-        borderTopColor: COLORS.border,
+        borderTopColor: theme.border,
     },
     editButton: {
         flex: 1,
-        backgroundColor: `${COLORS.primary}15`,
+        flexDirection: 'row',
+        gap: 6,
+        backgroundColor: `${theme.primary}15`,
         borderRadius: RADIUS.lg,
         paddingVertical: 10,
+        minHeight: TOUCH_TARGET,
         alignItems: 'center',
+        justifyContent: 'center',
     },
     editButtonText: {
         fontSize: SIZES.sm,
         fontWeight: '600',
-        color: COLORS.primary,
+        color: theme.primary,
     },
     deleteButton: {
         flex: 1,
-        backgroundColor: '#EF444415',
+        flexDirection: 'row',
+        gap: 6,
+        backgroundColor: `${theme.error}15`,
         borderRadius: RADIUS.lg,
         paddingVertical: 10,
+        minHeight: TOUCH_TARGET,
         alignItems: 'center',
+        justifyContent: 'center',
     },
     deleteButtonText: {
         fontSize: SIZES.sm,
         fontWeight: '600',
-        color: '#EF4444',
+        color: theme.error,
     },
     addButton: {
-        backgroundColor: `${COLORS.primary}15`,
+        flexDirection: 'row',
+        gap: 6,
+        backgroundColor: `${theme.primary}15`,
         borderRadius: RADIUS.lg,
         paddingVertical: 14,
+        minHeight: TOUCH_TARGET,
         alignItems: 'center',
+        justifyContent: 'center',
         marginTop: 12,
     },
     addButtonText: {
         fontSize: SIZES.md,
         fontWeight: '600',
-        color: COLORS.primary,
+        color: theme.primary,
     },
     spacer: {
         height: 20,

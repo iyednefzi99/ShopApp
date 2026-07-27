@@ -8,7 +8,8 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
-import { COLORS, SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { Ionicons } from '@expo/vector-icons';
+import { SIZES, SHADOWS, RADIUS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 
 export default function SettingsScreen() {
@@ -41,54 +42,73 @@ export default function SettingsScreen() {
     );
   };
 
+  // The visible text is hidden from assistive tech and the same wording is put on
+  // the control itself, so the row is announced once ("Notifications, activé").
   const SettingRow = ({ icon, label, control }) => (
     <View style={styles.settingRow}>
-      <Text style={styles.settingLabel}>{icon} {label}</Text>
+      <View
+        style={styles.rowLabelGroup}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      >
+        <Ionicons name={icon} size={20} color={currentTheme.textSecondary} />
+        <Text style={styles.settingLabel}>{label}</Text>
+      </View>
       {control}
     </View>
   );
 
   const ActionLink = ({ icon, title, subtitle, onPress }) => (
-    <TouchableOpacity style={styles.actionLink} onPress={onPress}>
-      <View>
-        <Text style={styles.actionLinkTitle}>{icon} {title}</Text>
-        {subtitle && <Text style={styles.actionLinkSubtitle}>{subtitle}</Text>}
+    <TouchableOpacity
+      style={styles.actionLink}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}
+    >
+      <View style={styles.rowLabelGroup}>
+        <Ionicons name={icon} size={20} color={currentTheme.textSecondary} />
+        <View>
+          <Text style={styles.actionLinkTitle}>{title}</Text>
+          {subtitle && <Text style={styles.actionLinkSubtitle}>{subtitle}</Text>}
+        </View>
       </View>
-      <Text style={styles.chevron}>›</Text>
+      <Ionicons name="chevron-forward" size={18} color={currentTheme.textMuted} />
     </TouchableOpacity>
   );
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: currentTheme.background }]} showsVerticalScrollIndicator={false}>
       <View style={styles.header}>
-        <Text style={styles.title}>Paramètres</Text>
+        <Text style={styles.title} accessibilityRole="header">Paramètres</Text>
         <Text style={styles.subtitle}>Personnalisez votre expérience ShopApp</Text>
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>⚙️ Préférences</Text>
+        <Text style={styles.sectionTitle} accessibilityRole="header">Préférences</Text>
         <View style={styles.card}>
           <SettingRow
-            icon="🔔"
+            icon="notifications-outline"
             label="Notifications"
             control={
               <Switch
-                trackColor={{ false: COLORS.border, true: COLORS.primary }}
-                thumbColor={settings.notifications ? COLORS.surface : COLORS.background}
+                trackColor={{ false: currentTheme.border, true: currentTheme.primary }}
+                thumbColor={settings.notifications ? currentTheme.surface : currentTheme.background}
                 value={settings.notifications}
                 onValueChange={(value) => handleToggle('notifications', value)}
+                accessibilityLabel="Notifications"
               />
             }
           />
           <SettingRow
-            icon="🌙"
+            icon="moon-outline"
             label="Mode sombre"
             control={
               <Switch
-                trackColor={{ false: COLORS.border, true: COLORS.primary }}
-                thumbColor={isDarkMode ? COLORS.surface : COLORS.background}
+                trackColor={{ false: currentTheme.border, true: currentTheme.primary }}
+                thumbColor={isDarkMode ? currentTheme.surface : currentTheme.background}
                 value={isDarkMode}
                 onValueChange={toggleTheme}
+                accessibilityLabel="Mode sombre"
               />
             }
           />
@@ -96,22 +116,22 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>ℹ️ À propos</Text>
+        <Text style={styles.sectionTitle} accessibilityRole="header">À propos</Text>
         <View style={styles.card}>
           <ActionLink
-            icon="📱"
+            icon="phone-portrait-outline"
             title="Version de l'application"
             subtitle="v2.1.0"
             onPress={() => Alert.alert('À propos', 'Version 2.1.0 - Dernière')}
           />
           <ActionLink
-            icon="🌐"
+            icon="globe-outline"
             title="Langue"
             subtitle="Français"
             onPress={() => Alert.alert('Langue', 'Sélectionner une langue')}
           />
           <ActionLink
-            icon="⭐"
+            icon="star-outline"
             title="Évaluer l'application"
             subtitle="Nous aider à nous améliorer"
             onPress={() => Alert.alert('Évaluation', 'Merci! Évaluez sur l\'App Store')}
@@ -120,28 +140,28 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>📞 Support</Text>
+        <Text style={styles.sectionTitle} accessibilityRole="header">Support</Text>
         <View style={styles.card}>
           <ActionLink
-            icon="💬"
+            icon="chatbubble-ellipses-outline"
             title="Support client"
             subtitle="Nous contacter"
             onPress={() => Alert.alert('Support', 'Chat avec notre équipe')}
           />
           <ActionLink
-            icon="❓"
+            icon="help-circle-outline"
             title="FAQ"
             subtitle="Questions fréquentes"
             onPress={() => Alert.alert('FAQ', 'Accès aux questions fréquentes')}
           />
           <ActionLink
-            icon="📧"
+            icon="mail-outline"
             title="Nous envoyer un email"
             subtitle="support@shopapp.tn"
             onPress={() => Alert.alert('Email', 'support@shopapp.tn')}
           />
           <ActionLink
-            icon="🐛"
+            icon="bug-outline"
             title="Signaler un problème"
             subtitle="Feedback et bugs"
             onPress={() => Alert.alert('Feedback', 'Formulaire de rapport de bug')}
@@ -150,22 +170,22 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>⚖️ Légal</Text>
+        <Text style={styles.sectionTitle} accessibilityRole="header">Légal</Text>
         <View style={styles.card}>
           <ActionLink
-            icon="📄"
+            icon="document-text-outline"
             title="Conditions d'utilisation"
             subtitle="Nos termes et conditions"
             onPress={() => Alert.alert('Conditions', 'Affichage des conditions d\'utilisation')}
           />
           <ActionLink
-            icon="🔐"
+            icon="lock-closed-outline"
             title="Politique de confidentialité"
             subtitle="Comment nous protégeons vos données"
             onPress={() => Alert.alert('Confidentialité', 'Politique de confidentialité')}
           />
           <ActionLink
-            icon="🍪"
+            icon="browsers-outline"
             title="Politique des cookies"
             subtitle="Gestion des cookies"
             onPress={() => Alert.alert('Cookies', 'Gestion des cookies et traceurs')}
@@ -173,8 +193,16 @@ export default function SettingsScreen() {
         </View>
       </View>
 
-      <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
-        <Text style={styles.logoutText}>⏏️ Déconnexion</Text>
+      <TouchableOpacity
+        style={styles.logoutButton}
+        onPress={handleLogout}
+        accessibilityRole="button"
+        accessibilityLabel="Déconnexion"
+      >
+        <View style={styles.logoutContent}>
+          <Ionicons name="log-out-outline" size={18} color={currentTheme.error || currentTheme.error} />
+          <Text style={styles.logoutText}>Déconnexion</Text>
+        </View>
       </TouchableOpacity>
 
       <Text style={styles.footer}>ShopApp © 2024 • Tous droits réservés</Text>
@@ -230,6 +258,12 @@ const getStyles = (currentTheme) => StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: currentTheme.border,
   },
+  rowLabelGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    flexShrink: 1,
+  },
   settingLabel: {
     fontSize: SIZES.md,
     color: currentTheme.text,
@@ -267,6 +301,12 @@ const getStyles = (currentTheme) => StyleSheet.create({
     paddingVertical: 14,
     alignItems: 'center',
     marginBottom: 12,
+  },
+  logoutContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
   },
   logoutText: {
     fontSize: SIZES.md,

@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Image, ScrollView, Dimensions, ActivityIndicator } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useCart } from '../context/CartContext';
+import { useTheme } from '../context/ThemeContext';
 import { useToastNotification } from '../context/ToastContext';
-import { COLORS, SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS } from '../constants/theme';
 
 const { width } = Dimensions.get('window');
 
@@ -12,6 +13,8 @@ export default function ProductDetailsScreen({ route, navigation }) {
   const { product } = route.params;
   const { addToCart } = useCart();
   const { showSuccess } = useToastNotification();
+  const { currentTheme } = useTheme();
+  const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
 
   const [quantity, setQuantity] = useState(1);
   const [imageError, setImageError] = useState(false);
@@ -64,13 +67,16 @@ export default function ProductDetailsScreen({ route, navigation }) {
       <View style={styles.imageContainer}>
         {imageError ? (
           <View style={[styles.productImage, styles.placeholderImage]}>
-            <Text style={styles.placeholderText}>📦</Text>
+            <Ionicons name="image-outline" size={64} color={currentTheme.textMuted} />
           </View>
         ) : (
           <Image
             source={{ uri: product.image }}
             style={styles.productImage}
             onError={() => setImageError(true)}
+            accessible
+            accessibilityRole="image"
+            accessibilityLabel={`Photo du produit ${product.nom}`}
           />
         )}
         <LinearGradient
@@ -80,9 +86,6 @@ export default function ProductDetailsScreen({ route, navigation }) {
         <View style={styles.categoryBadge}>
           <Text style={styles.categoryBadgeText}>{product.categorie}</Text>
         </View>
-        <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
-          <Text style={styles.backIcon}>←</Text>
-        </TouchableOpacity>
         <View style={styles.priceTag}>
           <Text style={styles.priceTagText}>{product.prix} €</Text>
         </View>
@@ -91,16 +94,20 @@ export default function ProductDetailsScreen({ route, navigation }) {
       <View style={styles.content}>
         <View style={styles.productHeader}>
           <View style={styles.header}>
-            <Text style={styles.name}>{product.nom}</Text>
-            <View style={styles.ratingRow}>
-              <Ionicons name="star" size={18} color={COLORS.primary} />
+            <Text style={styles.name} accessibilityRole="header">{product.nom}</Text>
+            <View
+              style={styles.ratingRow}
+              accessible
+              accessibilityLabel="Note 4,8 sur 5, 120 avis"
+            >
+              <Ionicons name="star" size={18} color={currentTheme.primary} />
               <Text style={styles.ratingText}>4.8 • 120 avis</Text>
             </View>
           </View>
 
           <View style={styles.categoryContainer}>
             <View style={styles.categoryRow}>
-              <Ionicons name="pricetag-outline" size={16} color={COLORS.primary} />
+              <Ionicons name="pricetag-outline" size={16} color={currentTheme.primary} />
               <Text style={styles.categoryLabel}>Catégorie</Text>
             </View>
             <Text style={styles.category}>{product.categorie}</Text>
@@ -117,15 +124,15 @@ export default function ProductDetailsScreen({ route, navigation }) {
             <Text style={styles.featuresTitle}>Caractéristiques</Text>
             <View style={styles.featuresList}>
               <View style={styles.feature}>
-                <Ionicons name="checkmark-circle" size={18} color={COLORS.success} />
+                <Ionicons name="checkmark-circle" size={18} color={currentTheme.success} />
                 <Text style={styles.featureText}>Produit de qualité</Text>
               </View>
               <View style={styles.feature}>
-                <Ionicons name="checkmark-circle" size={18} color={COLORS.success} />
+                <Ionicons name="checkmark-circle" size={18} color={currentTheme.success} />
                 <Text style={styles.featureText}>Livraison rapide</Text>
               </View>
               <View style={styles.feature}>
-                <Ionicons name="checkmark-circle" size={18} color={COLORS.success} />
+                <Ionicons name="checkmark-circle" size={18} color={currentTheme.success} />
                 <Text style={styles.featureText}>Satisfait ou remboursé</Text>
               </View>
             </View>
@@ -139,15 +146,25 @@ export default function ProductDetailsScreen({ route, navigation }) {
               <TouchableOpacity
                 style={styles.quantityBtn}
                 onPress={() => updateQuantity(-1)}
+                accessibilityRole="button"
+                accessibilityLabel="Diminuer la quantité"
+                accessibilityState={{ disabled: quantity <= 1 }}
               >
                 <Text style={styles.quantityBtnText}>-</Text>
               </TouchableOpacity>
-              <View style={styles.quantityDisplay}>
+              <View
+                style={styles.quantityDisplay}
+                accessible
+                accessibilityLabel={`Quantité : ${quantity}`}
+              >
                 <Text style={styles.quantity}>{quantity}</Text>
               </View>
               <TouchableOpacity
                 style={styles.quantityBtn}
                 onPress={() => updateQuantity(1)}
+                accessibilityRole="button"
+                accessibilityLabel="Augmenter la quantité"
+                accessibilityState={{ disabled: quantity >= 99 }}
               >
                 <Text style={styles.quantityBtnText}>+</Text>
               </TouchableOpacity>
@@ -162,17 +179,20 @@ export default function ProductDetailsScreen({ route, navigation }) {
             style={[styles.btnCart, loadingCart && styles.btnDisabled]}
             onPress={handleAddToCart}
             disabled={loadingCart}
+            accessibilityRole="button"
+            accessibilityLabel={`Ajouter ${quantity} ${product.nom} au panier`}
+            accessibilityState={{ disabled: loadingCart, busy: loadingCart }}
           >
             <LinearGradient
-              colors={COLORS.gradientPrimary}
+              colors={currentTheme.gradientPrimary}
               style={styles.btnGradient}
             >
               <View style={styles.btnContent}>
                 {loadingCart ? (
-                  <ActivityIndicator size="small" color={COLORS.surface} />
+                  <ActivityIndicator size="small" color={currentTheme.surface} />
                 ) : (
                   <>
-                    <Ionicons name="cart" size={20} color={COLORS.surface} />
+                    <Ionicons name="cart" size={20} color={currentTheme.surface} />
                     <Text style={styles.btnText}>Ajouter au panier</Text>
                   </>
                 )}
@@ -186,17 +206,20 @@ export default function ProductDetailsScreen({ route, navigation }) {
             style={[styles.btnOrder, loadingOrder && styles.btnDisabled]}
             onPress={handleOrderNow}
             disabled={loadingOrder}
+            accessibilityRole="button"
+            accessibilityLabel="Commander maintenant"
+            accessibilityState={{ disabled: loadingOrder, busy: loadingOrder }}
           >
             <LinearGradient
-              colors={COLORS.gradientSecondary}
+              colors={currentTheme.gradientSecondary}
               style={styles.btnGradient}
             >
               <View style={styles.btnContent}>
                 {loadingOrder ? (
-                  <ActivityIndicator size="small" color={COLORS.surface} />
+                  <ActivityIndicator size="small" color={currentTheme.surface} />
                 ) : (
                   <>
-                    <Ionicons name="flash" size={20} color={COLORS.surface} />
+                    <Ionicons name="flash" size={20} color={currentTheme.surface} />
                     <Text style={styles.btnText}>Commander maintenant</Text>
                   </>
                 )}
@@ -209,14 +232,14 @@ export default function ProductDetailsScreen({ route, navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: theme.background,
   },
   imageContainer: {
     position: 'relative',
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
   },
   productImage: {
     width: '100%',
@@ -227,9 +250,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#E8E6F0',
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  placeholderText: {
-    fontSize: 80,
   },
   imageOverlay: {
     position: 'absolute',
@@ -248,39 +268,22 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.xl,
   },
   categoryBadgeText: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontSize: SIZES.sm,
     fontWeight: '600',
-  },
-  backBtn: {
-    position: 'absolute',
-    top: 16,
-    left: 16,
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    width: 44,
-    height: 44,
-    borderRadius: RADIUS.round,
-    justifyContent: 'center',
-    alignItems: 'center',
-    ...SHADOWS.medium,
-  },
-  backIcon: {
-    fontSize: SIZES.xl,
-    color: COLORS.text,
-    fontWeight: 'bold',
   },
   priceTag: {
     position: 'absolute',
     bottom: 20,
     right: 20,
-    backgroundColor: COLORS.primary,
+    backgroundColor: theme.primary,
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: RADIUS.xl,
     ...SHADOWS.medium,
   },
   priceTagText: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontSize: SIZES.lg,
     fontWeight: 'bold',
   },
@@ -296,7 +299,7 @@ const styles = StyleSheet.create({
   name: {
     fontSize: SIZES.xxxl,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: theme.text,
     marginBottom: 8,
     lineHeight: 32,
   },
@@ -310,7 +313,7 @@ const styles = StyleSheet.create({
   },
   ratingText: {
     fontSize: SIZES.sm,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     fontWeight: '500',
   },
   categoryRow: {
@@ -323,7 +326,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   quantitySection: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     padding: 20,
     borderRadius: RADIUS.xl,
     marginBottom: 16,
@@ -331,7 +334,7 @@ const styles = StyleSheet.create({
   },
   quantityLabel: {
     fontSize: SIZES.sm,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     fontWeight: '600',
     marginBottom: 12,
     textTransform: 'uppercase',
@@ -346,14 +349,14 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: RADIUS.round,
-    backgroundColor: COLORS.primary + '15',
+    backgroundColor: theme.primary + '15',
     justifyContent: 'center',
     alignItems: 'center',
     ...SHADOWS.light,
   },
   quantityBtnText: {
     fontSize: SIZES.xl,
-    color: COLORS.primary,
+    color: theme.primary,
     fontWeight: 'bold',
   },
   quantityDisplay: {
@@ -364,7 +367,7 @@ const styles = StyleSheet.create({
   quantity: {
     fontSize: SIZES.xl,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: theme.text,
   },
   totalPrice: {
     flexDirection: 'row',
@@ -372,41 +375,41 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: theme.border,
   },
   totalLabel: {
     fontSize: SIZES.lg,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     fontWeight: '500',
   },
   totalValue: {
     fontSize: SIZES.xl,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: theme.primary,
   },
   detailsSection: {
     marginBottom: 30,
   },
   categoryContainer: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     padding: 16,
     borderRadius: RADIUS.lg,
     ...SHADOWS.light,
   },
   categoryLabel: {
     fontSize: SIZES.xs,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     textTransform: 'uppercase',
     fontWeight: '600',
     marginBottom: 4,
   },
   category: {
     fontSize: SIZES.md,
-    color: COLORS.text,
+    color: theme.text,
     fontWeight: '500',
   },
   descriptionContainer: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     padding: 16,
     borderRadius: RADIUS.lg,
     marginBottom: 16,
@@ -415,16 +418,16 @@ const styles = StyleSheet.create({
   descriptionTitle: {
     fontSize: SIZES.xl,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: theme.text,
     marginBottom: 12,
   },
   description: {
     fontSize: SIZES.md,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     lineHeight: 24,
   },
   featuresContainer: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     padding: 16,
     borderRadius: RADIUS.lg,
     ...SHADOWS.light,
@@ -432,7 +435,7 @@ const styles = StyleSheet.create({
   featuresTitle: {
     fontSize: SIZES.xl,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: theme.text,
     marginBottom: 16,
   },
   featuresList: {
@@ -445,12 +448,12 @@ const styles = StyleSheet.create({
   },
   featureIcon: {
     fontSize: SIZES.md,
-    color: COLORS.success,
+    color: theme.success,
     fontWeight: 'bold',
   },
   featureText: {
     fontSize: SIZES.md,
-    color: COLORS.text,
+    color: theme.text,
     fontWeight: '500',
   },
   actionsSection: {
@@ -480,7 +483,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   btnText: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontSize: SIZES.lg,
     fontWeight: '600',
   },

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   View, Text, FlatList, TouchableOpacity, Image,
   StyleSheet, Alert, Dimensions
@@ -7,13 +7,16 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useCart } from '../context/CartContext';
 import { useToastNotification } from '../context/ToastContext';
-import { COLORS, SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, hitSlopFor } from '../constants/theme';
 
 const { width } = Dimensions.get('window');
 
 export default function CartScreen({ navigation }) {
   const { cartItems, removeFromCart, updateQuantity, clearCart, getTotal } = useCart();
   const { showSuccess, showWarning } = useToastNotification();
+  const { currentTheme } = useTheme();
+  const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
   const [failedImages, setFailedImages] = useState({});
 
   const handleQuantityChange = (itemId, newQuantity) => {
@@ -30,7 +33,7 @@ export default function CartScreen({ navigation }) {
 
   const handleRemoveItem = (itemId, itemName) => {
     Alert.alert(
-      '⚠️ Confirmer la suppression',
+      'Confirmer la suppression',
       `Êtes-vous sûr de vouloir supprimer "${itemName}" du panier ?`,
       [
         {
@@ -62,40 +65,23 @@ export default function CartScreen({ navigation }) {
   if (cartItems.length === 0) {
     return (
       <View style={styles.container}>
-        <LinearGradient
-          colors={COLORS.gradientPrimary}
-          style={styles.header}
-        >
-          <TouchableOpacity
-            style={styles.backBtn}
-            onPress={() => navigation.goBack()}
-          >
-            <Ionicons name="chevron-back" size={22} color={COLORS.surface} />
-          </TouchableOpacity>
-          <View style={styles.headerContentRow}>
-            <Text style={styles.headerTitle}>Mon Panier</Text>
-            <View style={styles.headerBadge}>
-              <Ionicons name="cart-outline" size={16} color={COLORS.surface} />
-              <Text style={styles.headerBadgeText}>{cartItems.length}</Text>
-            </View>
-          </View>
-        </LinearGradient>
-
         <View style={styles.empty}>
           <View style={styles.emptyAnimation}>
-            <View style={styles.emptyIconWrapper}>
-              <Ionicons name="cart-outline" size={72} color={COLORS.primary} />
-            </View>
             <View style={styles.emptyIconGlow} />
+            <View style={styles.emptyIconWrapper}>
+              <Ionicons name="cart-outline" size={72} color={currentTheme.primary} />
+            </View>
           </View>
           <Text style={styles.emptyTitle}>Votre panier est vide</Text>
           <Text style={styles.emptySubtitle}>Découvrez nos produits et commencez vos achats</Text>
           <TouchableOpacity
             style={styles.shopBtn}
             onPress={handleExploreProducts}
+            accessibilityRole="button"
+            accessibilityLabel="Explorer les produits"
           >
             <LinearGradient
-              colors={COLORS.gradientPrimary}
+              colors={currentTheme.gradientPrimary}
               style={styles.shopBtnGradient}
             >
               <Text style={styles.shopBtnText}>Explorer les produits</Text>
@@ -110,7 +96,7 @@ export default function CartScreen({ navigation }) {
     <View style={styles.card}>
       {failedImages[item.id] ? (
         <View style={[styles.productImage, styles.placeholderImage]}>
-          <Text style={styles.placeholderText}>📦</Text>
+          <Ionicons name="image-outline" size={28} color={currentTheme.textMuted} />
         </View>
       ) : (
         <Image
@@ -131,17 +117,27 @@ export default function CartScreen({ navigation }) {
           <TouchableOpacity
             style={styles.quantityBtn}
             onPress={() => handleQuantityChange(item.id, item.quantity - 1)}
+            hitSlop={hitSlopFor(32)}
+            accessibilityRole="button"
+            accessibilityLabel={`Diminuer la quantité de ${item.nom}`}
           >
             <Text style={styles.quantityBtnText}>−</Text>
           </TouchableOpacity>
 
-          <View style={styles.quantityDisplay}>
+          <View
+            style={styles.quantityDisplay}
+            accessible
+            accessibilityLabel={`Quantité : ${item.quantity}`}
+          >
             <Text style={styles.quantity}>{item.quantity}</Text>
           </View>
 
           <TouchableOpacity
             style={styles.quantityBtn}
             onPress={() => handleQuantityChange(item.id, item.quantity + 1)}
+            hitSlop={hitSlopFor(32)}
+            accessibilityRole="button"
+            accessibilityLabel={`Augmenter la quantité de ${item.nom}`}
           >
             <Text style={styles.quantityBtnText}>+</Text>
           </TouchableOpacity>
@@ -153,31 +149,20 @@ export default function CartScreen({ navigation }) {
       <TouchableOpacity
         style={styles.removeBtn}
         onPress={() => handleRemoveItem(item.id, item.nom)}
+        hitSlop={hitSlopFor(36)}
+        accessibilityRole="button"
+        accessibilityLabel={`Supprimer ${item.nom} du panier`}
       >
-        <Ionicons name="trash-outline" size={18} color={COLORS.error} />
+        <Ionicons name="trash-outline" size={18} color={currentTheme.error} />
       </TouchableOpacity>
     </View>
   );
 
   return (
     <View style={styles.container}>
-      <LinearGradient
-        colors={COLORS.gradientPrimary}
-        style={styles.header}
-      >
-        <TouchableOpacity
-          style={styles.backBtn}
-          onPress={() => navigation.goBack()}
-        >
-          <Text style={styles.backBtnText}>←</Text>
-        </TouchableOpacity>
-        <View style={styles.headerContent}>
-          <Text style={styles.headerTitle}>Mon Panier</Text>
-          <Text style={styles.headerSubtitle}>
-            {cartItems.length} article{cartItems.length > 1 ? 's' : ''}
-          </Text>
-        </View>
-      </LinearGradient>
+      <Text style={styles.itemCount}>
+        {cartItems.length} article{cartItems.length > 1 ? 's' : ''}
+      </Text>
 
       {/* Cart Items */}
       <FlatList
@@ -213,13 +198,15 @@ export default function CartScreen({ navigation }) {
         <TouchableOpacity
           style={styles.checkoutBtn}
           onPress={() => navigation.navigate('CartCheckout')}
+          accessibilityRole="button"
+          accessibilityLabel={`Passer commande, total ${getTotal().toFixed(2)} euros`}
         >
           <LinearGradient
-            colors={COLORS.gradientPrimary}
+            colors={currentTheme.gradientPrimary}
             style={styles.checkoutBtnGradient}
           >
             <View style={styles.checkoutBtnContent}>
-              <Ionicons name="card-outline" size={18} color={COLORS.surface} />
+              <Ionicons name="card-outline" size={18} color={currentTheme.textPrimary} />
               <Text style={styles.checkoutBtnText}>Passer commande</Text>
             </View>
           </LinearGradient>
@@ -227,6 +214,8 @@ export default function CartScreen({ navigation }) {
 
         <TouchableOpacity
           style={styles.clearBtn}
+          accessibilityRole="button"
+          accessibilityLabel="Vider le panier"
           onPress={() => Alert.alert(
             'Vider le panier',
             'Êtes-vous sûr de vouloir supprimer tous les articles ?',
@@ -243,67 +232,18 @@ export default function CartScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (theme) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: theme.background,
   },
 
-  // Header
-  header: {
-    paddingTop: 50,
-    paddingBottom: 20,
+  // Item count line under the native header
+  itemCount: {
+    fontSize: SIZES.sm,
+    color: theme.textSecondary,
     paddingHorizontal: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: RADIUS.round,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 16,
-  },
-  backBtnText: {
-    fontSize: SIZES.lg,
-    color: COLORS.surface,
-    fontWeight: 'bold',
-  },
-  headerContent: {
-    flex: 1,
-  },
-  headerContentRow: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  headerTitle: {
-    fontSize: SIZES.xxxl,
-    fontWeight: 'bold',
-    color: COLORS.surface,
-    marginBottom: 4,
-  },
-  headerBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.surface + '20',
-    borderRadius: RADIUS.xl,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-  },
-  headerBadgeText: {
-    color: COLORS.surface,
-    fontSize: SIZES.sm,
-    fontWeight: '600',
-    marginLeft: 6,
-  },
-  headerSubtitle: {
-    fontSize: SIZES.sm,
-    color: COLORS.surface,
-    opacity: 0.9,
+    paddingTop: 16,
   },
 
   // Empty State
@@ -321,7 +261,7 @@ const styles = StyleSheet.create({
     width: 110,
     height: 110,
     borderRadius: RADIUS.round,
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     justifyContent: 'center',
     alignItems: 'center',
     ...SHADOWS.medium,
@@ -336,19 +276,19 @@ const styles = StyleSheet.create({
     right: -10,
     bottom: -10,
     borderRadius: RADIUS.round,
-    backgroundColor: COLORS.primary + '20',
+    backgroundColor: theme.primary + '20',
     ...SHADOWS.medium,
   },
   emptyTitle: {
     fontSize: SIZES.xxl,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: theme.text,
     marginBottom: 8,
     textAlign: 'center',
   },
   emptySubtitle: {
     fontSize: SIZES.md,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     textAlign: 'center',
     marginBottom: 40,
     lineHeight: 22,
@@ -364,7 +304,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   shopBtnText: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontSize: SIZES.md,
     fontWeight: '600',
   },
@@ -376,7 +316,7 @@ const styles = StyleSheet.create({
   },
   card: {
     flexDirection: 'row',
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
     padding: 16,
     marginBottom: 16,
@@ -394,31 +334,30 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  placeholderText: {
-    fontSize: 32,
-  },
   productInfo: {
     flex: 1,
   },
   name: {
     fontSize: SIZES.md,
     fontWeight: '600',
-    color: COLORS.text,
+    color: theme.text,
     marginBottom: 4,
   },
   category: {
     fontSize: SIZES.sm,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
     marginBottom: 2,
   },
   unitPrice: {
     fontSize: SIZES.sm,
-    color: COLORS.primary,
+    color: theme.primary,
     fontWeight: '500',
   },
   quantitySection: {
     alignItems: 'flex-end',
-    marginRight: 12,
+    // 20 rather than 12 so the "+" hitSlop (6) and the remove hitSlop (4) still
+    // leave a 10px gap between the two touch targets.
+    marginRight: 20,
   },
   quantityControls: {
     flexDirection: 'row',
@@ -429,13 +368,13 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: RADIUS.round,
-    backgroundColor: COLORS.primary + '15',
+    backgroundColor: theme.primary + '15',
     justifyContent: 'center',
     alignItems: 'center',
   },
   quantityBtnText: {
     fontSize: SIZES.lg,
-    color: COLORS.primary,
+    color: theme.primary,
     fontWeight: 'bold',
   },
   quantityDisplay: {
@@ -445,23 +384,23 @@ const styles = StyleSheet.create({
   quantity: {
     fontSize: SIZES.md,
     fontWeight: '600',
-    color: COLORS.text,
+    color: theme.text,
   },
   itemTotal: {
     fontSize: SIZES.md,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: theme.primary,
   },
   removeBtn: {
     width: 36,
     height: 36,
     borderRadius: RADIUS.round,
-    backgroundColor: COLORS.error + '15',
+    backgroundColor: theme.error + '15',
     justifyContent: 'center',
     alignItems: 'center',
   },
   removeText: {
-    color: COLORS.error,
+    color: theme.error,
     fontSize: SIZES.md,
     fontWeight: 'bold',
   },
@@ -481,7 +420,7 @@ const styles = StyleSheet.create({
   },
   emptyListText: {
     fontSize: SIZES.lg,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
   },
 
   // Footer
@@ -490,11 +429,11 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     padding: 20,
     ...SHADOWS.large,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: theme.border,
   },
   summary: {
     marginBottom: 20,
@@ -507,28 +446,28 @@ const styles = StyleSheet.create({
   },
   summaryLabel: {
     fontSize: SIZES.md,
-    color: COLORS.textSecondary,
+    color: theme.textSecondary,
   },
   summaryValue: {
     fontSize: SIZES.md,
-    color: COLORS.text,
+    color: theme.text,
     fontWeight: '500',
   },
   totalRow: {
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: theme.border,
     paddingTop: 12,
     marginTop: 8,
   },
   totalLabel: {
     fontSize: SIZES.lg,
     fontWeight: '600',
-    color: COLORS.text,
+    color: theme.text,
   },
   totalValue: {
     fontSize: SIZES.xl,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: theme.primary,
   },
   checkoutBtn: {
     borderRadius: RADIUS.xl,
@@ -541,16 +480,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   checkoutBtnText: {
-    color: COLORS.surface,
+    color: theme.textPrimary,
     fontSize: SIZES.lg,
     fontWeight: '600',
   },
   clearBtn: {
     alignItems: 'center',
+    justifyContent: 'center',
     padding: 12,
+    minHeight: TOUCH_TARGET,
   },
   clearBtnText: {
-    color: COLORS.error,
+    color: theme.error,
     fontSize: SIZES.sm,
     fontWeight: '500',
   },
