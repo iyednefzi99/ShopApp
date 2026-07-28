@@ -21,5 +21,8 @@ yarn-error.*
 # Screenshots from .claude/skills/run-shopapp/driver.mjs
 screenshots/
 
+# Per-machine Claude Code permission allowlist
+.claude/settings.local.json
+
 # IDE
 .idea/
