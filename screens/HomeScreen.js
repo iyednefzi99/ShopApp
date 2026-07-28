@@ -294,7 +294,7 @@ const getStyles = (theme) => StyleSheet.create({
     letterSpacing: 0.5,
   },
   header: {
-    paddingTop: 50,
+    paddingTop: SPACING.huge,
     paddingBottom: SPACING.xl,
   },
   headerContent: {
@@ -357,12 +357,12 @@ const getStyles = (theme) => StyleSheet.create({
   searchInput: {
     flex: 1,
     paddingHorizontal: SPACING.md,
-    paddingVertical: 14,
+    paddingVertical: SPACING.lg,
     fontSize: SIZES.md,
     color: theme.text,
   },
   clearBtn: {
-    paddingRight: 14,
+    paddingRight: SPACING.lg,
   },
   searchIcon: {
     marginLeft: SPACING.lg,
@@ -381,7 +381,7 @@ const getStyles = (theme) => StyleSheet.create({
   pageHeader: {
     paddingTop: SPACING.xl,
     paddingHorizontal: SPACING.xl,
-    paddingBottom: 10,
+    paddingBottom: SPACING.md,
   },
   categoriesList: {
     paddingRight: SPACING.xl,
@@ -398,7 +398,7 @@ const getStyles = (theme) => StyleSheet.create({
     backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
     paddingHorizontal: SPACING.xl,
-    paddingVertical: 10,
+    paddingVertical: SPACING.md,
     marginRight: SPACING.md,
     minHeight: TOUCH_TARGET,
     justifyContent: 'center',
@@ -442,7 +442,7 @@ const getStyles = (theme) => StyleSheet.create({
     backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
     paddingHorizontal: SPACING.xl,
-    paddingVertical: 10,
+    paddingVertical: SPACING.md,
   },
   bannerBtnText: {
     color: theme.secondary,
@@ -467,7 +467,7 @@ const getStyles = (theme) => StyleSheet.create({
     paddingBottom: SPACING.xl,
   },
   productsGrid: {
-    paddingBottom: 10,
+    paddingBottom: SPACING.md,
   },
   productRow: {
     // The card width assumes 20px screen gutters; without this padding the
@@ -540,7 +540,7 @@ const getStyles = (theme) => StyleSheet.create({
     fontSize: SIZES.md,
     fontWeight: '600',
     color: theme.text,
-    marginBottom: 6,
+    marginBottom: SPACING.sm,
   },
   productPrice: {
     fontSize: SIZES.lg,

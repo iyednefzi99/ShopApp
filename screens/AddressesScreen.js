@@ -136,7 +136,7 @@ const getStyles = (theme) => StyleSheet.create({
         fontSize: SIZES.lg,
         fontWeight: '700',
         color: theme.text,
-        marginBottom: 6,
+        marginBottom: SPACING.sm,
     },
     defaultBadge: {
         backgroundColor: `${theme.primary}20`,
@@ -156,13 +156,13 @@ const getStyles = (theme) => StyleSheet.create({
     addressText: {
         fontSize: SIZES.md,
         color: theme.text,
-        marginBottom: 6,
+        marginBottom: SPACING.sm,
         lineHeight: 20,
     },
     phoneRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 6,
+        gap: SPACING.sm,
         marginBottom: SPACING.md,
     },
     phoneText: {
@@ -180,10 +180,10 @@ const getStyles = (theme) => StyleSheet.create({
     editButton: {
         flex: 1,
         flexDirection: 'row',
-        gap: 6,
+        gap: SPACING.sm,
         backgroundColor: `${theme.primary}15`,
         borderRadius: RADIUS.lg,
-        paddingVertical: 10,
+        paddingVertical: SPACING.md,
         minHeight: TOUCH_TARGET,
         alignItems: 'center',
         justifyContent: 'center',
@@ -196,10 +196,10 @@ const getStyles = (theme) => StyleSheet.create({
     deleteButton: {
         flex: 1,
         flexDirection: 'row',
-        gap: 6,
+        gap: SPACING.sm,
         backgroundColor: `${theme.error}15`,
         borderRadius: RADIUS.lg,
-        paddingVertical: 10,
+        paddingVertical: SPACING.md,
         minHeight: TOUCH_TARGET,
         alignItems: 'center',
         justifyContent: 'center',
@@ -211,10 +211,10 @@ const getStyles = (theme) => StyleSheet.create({
     },
     addButton: {
         flexDirection: 'row',
-        gap: 6,
+        gap: SPACING.sm,
         backgroundColor: `${theme.primary}15`,
         borderRadius: RADIUS.lg,
-        paddingVertical: 14,
+        paddingVertical: SPACING.lg,
         minHeight: TOUCH_TARGET,
         alignItems: 'center',
         justifyContent: 'center',

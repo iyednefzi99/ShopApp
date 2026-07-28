@@ -250,7 +250,7 @@ const getStyles = (theme) => StyleSheet.create({
   // Grid
   listContainer: {
     padding: SPACING.xl,
-    paddingBottom: 100,
+    paddingBottom: SPACING.huge * 2,
   },
   row: {
     justifyContent: 'space-between',
@@ -311,7 +311,7 @@ const getStyles = (theme) => StyleSheet.create({
     overflow: 'hidden',
   },
   viewBtnGradient: {
-    paddingVertical: 10,
+    paddingVertical: SPACING.md,
     minHeight: TOUCH_TARGET,
     alignItems: 'center',
     justifyContent: 'center',
@@ -327,8 +327,8 @@ const getStyles = (theme) => StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: 100,
-    paddingHorizontal: 40,
+    paddingTop: SPACING.huge * 2,
+    paddingHorizontal: SPACING.xxxxl,
   },
   emptyIcon: {
     marginBottom: SPACING.lg,

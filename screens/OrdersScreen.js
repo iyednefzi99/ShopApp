@@ -117,7 +117,7 @@ const getStyles = (theme) => StyleSheet.create({
     emptyContainer: {
         justifyContent: 'center',
         alignItems: 'center',
-        paddingHorizontal: 40,
+        paddingHorizontal: SPACING.xxxxl,
     },
     emptyTitle: {
         fontSize: SIZES.xl,
@@ -152,9 +152,9 @@ const getStyles = (theme) => StyleSheet.create({
     orderItems: {
         borderTopWidth: 1,
         borderTopColor: theme.border,
-        paddingTop: 10,
+        paddingTop: SPACING.md,
         marginBottom: SPACING.md,
-        gap: 6,
+        gap: SPACING.sm,
     },
     orderItemRow: {
         flexDirection: 'row',
@@ -202,7 +202,7 @@ const getStyles = (theme) => StyleSheet.create({
         color: theme.text,
     },
     statusBadge: {
-        paddingHorizontal: 10,
+        paddingHorizontal: SPACING.md,
         paddingVertical: SPACING.xs,
         borderRadius: RADIUS.xl,
     },
@@ -213,7 +213,7 @@ const getStyles = (theme) => StyleSheet.create({
     orderDateRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 6,
+        gap: SPACING.sm,
         marginBottom: SPACING.md,
     },
     orderDate: {

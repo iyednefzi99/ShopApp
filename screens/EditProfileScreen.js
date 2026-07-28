@@ -218,7 +218,7 @@ const getStyles = (theme) => StyleSheet.create({
         borderColor: theme.border,
         borderRadius: RADIUS.lg,
         paddingHorizontal: SPACING.md,
-        paddingVertical: 10,
+        paddingVertical: SPACING.md,
         fontSize: SIZES.md,
         color: theme.text,
     },
@@ -235,7 +235,7 @@ const getStyles = (theme) => StyleSheet.create({
     saveButton: {
         backgroundColor: theme.primary,
         borderRadius: RADIUS.lg,
-        paddingVertical: 14,
+        paddingVertical: SPACING.lg,
         alignItems: 'center',
         marginTop: SPACING.xxl,
     },

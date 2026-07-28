@@ -87,7 +87,7 @@ const getStyles = (theme) => StyleSheet.create({
     largeContainer: {
         justifyContent: 'center',
         alignItems: 'center',
-        paddingVertical: 40,
+        paddingVertical: SPACING.xxxxl,
     },
     largeLogo: {
         width: 80,

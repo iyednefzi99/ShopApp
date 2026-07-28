@@ -280,7 +280,7 @@ const getStyles = (currentTheme) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 14,
+    paddingVertical: SPACING.lg,
     paddingHorizontal: SPACING.lg,
     borderBottomWidth: 1,
     borderBottomColor: currentTheme.border,
@@ -300,7 +300,7 @@ const getStyles = (currentTheme) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 14,
+    paddingVertical: SPACING.lg,
     paddingHorizontal: SPACING.lg,
     borderBottomWidth: 1,
     borderBottomColor: currentTheme.border,
@@ -314,7 +314,7 @@ const getStyles = (currentTheme) => StyleSheet.create({
   actionLinkSubtitle: {
     fontSize: SIZES.xs,
     color: currentTheme.textMuted,
-    marginTop: 2,
+    marginTop: SPACING.xs,
   },
   chevron: {
     fontSize: SIZES.lg,
@@ -325,7 +325,7 @@ const getStyles = (currentTheme) => StyleSheet.create({
   logoutButton: {
     backgroundColor: currentTheme.error + '20',
     borderRadius: RADIUS.lg,
-    paddingVertical: 14,
+    paddingVertical: SPACING.lg,
     alignItems: 'center',
     marginBottom: SPACING.md,
   },

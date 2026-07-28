@@ -251,7 +251,7 @@ const getStyles = (theme) => StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 40,
+    padding: SPACING.xxxxl,
   },
   emptyAnimation: {
     position: 'relative',
@@ -290,7 +290,7 @@ const getStyles = (theme) => StyleSheet.create({
     fontSize: SIZES.md,
     color: theme.textSecondary,
     textAlign: 'center',
-    marginBottom: 40,
+    marginBottom: SPACING.xxxxl,
     lineHeight: 22,
   },
   shopBtn: {
@@ -312,7 +312,7 @@ const getStyles = (theme) => StyleSheet.create({
   // Cart Items
   listContainer: {
     padding: SPACING.xl,
-    paddingBottom: 200,
+    paddingBottom: SPACING.huge * 4,
   },
   card: {
     flexDirection: 'row',
@@ -346,7 +346,7 @@ const getStyles = (theme) => StyleSheet.create({
   category: {
     fontSize: SIZES.sm,
     color: theme.textSecondary,
-    marginBottom: 2,
+    marginBottom: SPACING.xs,
   },
   unitPrice: {
     fontSize: SIZES.sm,
@@ -408,7 +408,7 @@ const getStyles = (theme) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 10,
+    gap: SPACING.md,
   },
 
   // Empty List
@@ -416,7 +416,7 @@ const getStyles = (theme) => StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: 100,
+    paddingTop: SPACING.huge * 2,
   },
   emptyListText: {
     fontSize: SIZES.lg,
@@ -476,7 +476,7 @@ const getStyles = (theme) => StyleSheet.create({
     ...SHADOWS.medium,
   },
   checkoutBtnGradient: {
-    padding: 18,
+    padding: SPACING.xl,
     alignItems: 'center',
   },
   checkoutBtnText: {

@@ -122,6 +122,7 @@ export const SPACING = {
     xl: 20,
     xxl: 24,
     xxxl: 32,
+    xxxxl: 40,
     huge: 48,
 };
 

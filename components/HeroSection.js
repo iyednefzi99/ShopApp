@@ -154,11 +154,11 @@ const getStyles = (theme) => StyleSheet.create({
   badge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: SPACING.sm,
     backgroundColor: 'rgba(255, 255, 255, 0.18)',
     borderRadius: RADIUS.round,
     paddingHorizontal: SPACING.lg,
-    paddingVertical: 6,
+    paddingVertical: SPACING.sm,
     marginBottom: SPACING.lg,
   },
   badgeText: {
@@ -201,7 +201,7 @@ const getStyles = (theme) => StyleSheet.create({
   primaryBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: SPACING.sm,
     backgroundColor: theme.surface,
     borderRadius: RADIUS.round,
     paddingHorizontal: SPACING.xxl,
@@ -217,7 +217,7 @@ const getStyles = (theme) => StyleSheet.create({
   secondaryBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: SPACING.sm,
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.6)',
     borderRadius: RADIUS.round,

@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { getToastStyles, getToastIcon } from '../utils/Toast';
+import { SPACING } from '../constants/theme';
 
 export default function ToastContainer({ toasts, removeToast }) {
     if (!toasts || toasts.length === 0) {
@@ -47,7 +48,7 @@ const styles = StyleSheet.create({
         zIndex: 9999,
     },
     icon: {
-        marginRight: 10,
+        marginRight: SPACING.md,
     },
     message: {
         flex: 1,

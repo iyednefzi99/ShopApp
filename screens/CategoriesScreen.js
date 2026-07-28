@@ -134,7 +134,7 @@ const getStyles = (theme) => StyleSheet.create({
 
   // Header
   header: {
-    paddingTop: 50,
+    paddingTop: SPACING.huge,
     paddingHorizontal: SPACING.xl,
     paddingBottom: SPACING.xl,
   },
@@ -179,7 +179,7 @@ const getStyles = (theme) => StyleSheet.create({
   // Grid
   gridContainer: {
     padding: SPACING.xl,
-    paddingBottom: 100,
+    paddingBottom: SPACING.huge * 2,
   },
   row: {
     justifyContent: 'space-between',
@@ -232,8 +232,8 @@ const getStyles = (theme) => StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: 100,
-    paddingHorizontal: 40,
+    paddingTop: SPACING.huge * 2,
+    paddingHorizontal: SPACING.xxxxl,
   },
   emptyIcon: {
     marginBottom: SPACING.lg,

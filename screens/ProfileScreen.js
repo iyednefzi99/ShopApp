@@ -177,9 +177,9 @@ const getStyles = (theme) => StyleSheet.create({
   memberBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: SPACING.xs,
     backgroundColor: `${theme.primary}15`,
-    paddingVertical: 6,
+    paddingVertical: SPACING.sm,
     paddingHorizontal: SPACING.md,
     borderRadius: RADIUS.lg,
     marginBottom: SPACING.md,
@@ -193,7 +193,7 @@ const getStyles = (theme) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.xs,
-    marginBottom: 6,
+    marginBottom: SPACING.sm,
   },
   meta: {
     fontSize: SIZES.md,
@@ -270,7 +270,7 @@ const getStyles = (theme) => StyleSheet.create({
     fontSize: SIZES.md,
     fontWeight: '600',
     color: theme.text,
-    marginBottom: 2,
+    marginBottom: SPACING.xs,
   },
   actionDesc: {
     fontSize: SIZES.xs,
@@ -282,7 +282,7 @@ const getStyles = (theme) => StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: `${theme.primary}15`,
     borderRadius: RADIUS.lg,
-    paddingVertical: 14,
+    paddingVertical: SPACING.lg,
     marginBottom: SPACING.md,
   },
   settingsIcon: {

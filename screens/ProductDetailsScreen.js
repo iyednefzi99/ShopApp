@@ -260,7 +260,7 @@ const getStyles = (theme) => StyleSheet.create({
     right: 16,
     backgroundColor: theme.primaryDark + 'E6',
     paddingHorizontal: SPACING.md,
-    paddingVertical: 6,
+    paddingVertical: SPACING.sm,
     borderRadius: RADIUS.xl,
   },
   categoryBadgeText: {
@@ -384,7 +384,7 @@ const getStyles = (theme) => StyleSheet.create({
     color: theme.primary,
   },
   detailsSection: {
-    marginBottom: 30,
+    marginBottom: SPACING.xxxl,
   },
   categoryContainer: {
     backgroundColor: theme.surface,
@@ -469,14 +469,14 @@ const getStyles = (theme) => StyleSheet.create({
     opacity: 0.6,
   },
   btnGradient: {
-    padding: 18,
+    padding: SPACING.xl,
     alignItems: 'center',
   },
   btnContent: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 10,
+    gap: SPACING.md,
   },
   btnText: {
     color: theme.textPrimary,

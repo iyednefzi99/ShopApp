@@ -275,7 +275,7 @@ const getStyles = (theme) => StyleSheet.create({
     },
     detailsButton: {
         paddingHorizontal: SPACING.md,
-        paddingVertical: 6,
+        paddingVertical: SPACING.sm,
         minHeight: TOUCH_TARGET,
         justifyContent: 'center',
         borderRadius: RADIUS.md,

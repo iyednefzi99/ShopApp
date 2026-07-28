@@ -333,7 +333,7 @@ const getStyles = (theme) => StyleSheet.create({
     marginBottom: SPACING.xs,
   },
   removeItemBtn: {
-    marginTop: 10,
+    marginTop: SPACING.md,
     width: 34,
     height: 34,
     borderRadius: RADIUS.round,
@@ -350,7 +350,7 @@ const getStyles = (theme) => StyleSheet.create({
   // Summary Section
   summarySection: {
     paddingHorizontal: SPACING.xl,
-    marginBottom: 30,
+    marginBottom: SPACING.xxxl,
   },
   summaryCard: {
     backgroundColor: theme.surface,
@@ -380,7 +380,7 @@ const getStyles = (theme) => StyleSheet.create({
   },
   sectionBadge: {
     backgroundColor: theme.primary,
-    paddingHorizontal: 10,
+    paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.xs,
     borderRadius: RADIUS.xl,
     color: theme.textPrimary,
@@ -402,7 +402,7 @@ const getStyles = (theme) => StyleSheet.create({
     backgroundColor: theme.primary,
   },
   headerTag: {
-    marginTop: 18,
+    marginTop: SPACING.xl,
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
@@ -439,7 +439,7 @@ const getStyles = (theme) => StyleSheet.create({
     width: '100%',
   },
   continueBtnGradient: {
-    paddingVertical: 14,
+    paddingVertical: SPACING.lg,
     alignItems: 'center',
   },
   continueBtnText: {
@@ -477,7 +477,7 @@ const getStyles = (theme) => StyleSheet.create({
   // Actions Section
   actionsSection: {
     paddingHorizontal: SPACING.xl,
-    paddingBottom: 40,
+    paddingBottom: SPACING.xxxxl,
   },
   confirmBtn: {
     borderRadius: RADIUS.xl,
@@ -485,14 +485,14 @@ const getStyles = (theme) => StyleSheet.create({
     ...SHADOWS.medium,
   },
   confirmBtnGradient: {
-    padding: 18,
+    padding: SPACING.xl,
     alignItems: 'center',
   },
   confirmBtnContent: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 10,
+    gap: SPACING.md,
   },
   confirmBtnText: {
     color: theme.textPrimary,
