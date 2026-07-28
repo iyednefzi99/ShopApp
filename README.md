@@ -121,7 +121,7 @@ ShopApp/
 │   └── Toast.js                      # 🔧 Hook interne de la file de toasts
 │
 ├── assets/                           # Images (icon, adaptive-icon, splash)
-└── screenshots/                      # Captures des 14 écrans
+└── screenshots/                      # Captures générées, non versionné
 ```
 
 ### Stack des providers
@@ -373,7 +373,13 @@ Cibles tactiles de 44 px minimum (`TOUCH_TARGET`, `hitSlopFor()`), rôles `heade
 
 ## 📸 Captures
 
-Les 14 écrans sont capturés dans `screenshots/` : accueil, catégories, panier, profil, détail produit, toast, checkout, édition profil, commandes, favoris, paiement, adresses, paramètres.
+`screenshots/` n'est pas versionné : le dossier est généré localement par le driver de la skill `run-shopapp`.
+
+```bash
+node .claude/skills/run-shopapp/driver.mjs
+```
+
+Cela produit 14 captures couvrant 12 des 13 écrans — accueil, catégories, panier, profil, détail produit, checkout, édition profil, commandes, favoris, paiement, adresses, paramètres — plus deux états (toast d'ajout, panier rempli). `CategoryProductsScreen` n'est couvert par aucun flow.
 
 ---
 
