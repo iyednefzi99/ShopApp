@@ -91,14 +91,16 @@ export default function ProductDetailsScreen({ route, navigation }) {
         <View style={styles.productHeader}>
           <View style={styles.header}>
             <Text style={styles.name} accessibilityRole="header">{product.nom}</Text>
-            <View
-              style={styles.ratingRow}
-              accessible
-              accessibilityLabel="Note 4,8 sur 5, 120 avis"
-            >
-              <Ionicons name="star" size={18} color={currentTheme.primary} />
-              <Text style={styles.ratingText}>4.8 • 120 avis</Text>
-            </View>
+            {product.rating != null && (
+              <View
+                style={styles.ratingRow}
+                accessible
+                accessibilityLabel={`Note ${product.rating.toFixed(1).replace('.', ',')} sur 5`}
+              >
+                <Ionicons name="star" size={18} color={currentTheme.primary} />
+                <Text style={styles.ratingText}>{product.rating.toFixed(1)} / 5</Text>
+              </View>
+            )}
           </View>
 
           <View style={styles.categoryContainer}>

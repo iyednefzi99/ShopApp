@@ -9,6 +9,7 @@ import { StatusBar } from 'expo-status-bar';
 import { CartProvider, useCart } from './context/CartContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { ToastProvider, useToastNotification } from './context/ToastContext';
+import { ProductsProvider } from './context/ProductsContext';
 
 import ToastContainer from './components/ToastContainer';
 
@@ -191,13 +192,15 @@ function AppContent() {
 export default function App() {
   return (
     <ThemeProvider>
-      <CartProvider>
-        <UserProvider>
-          <ToastProvider>
-            <AppContent />
-          </ToastProvider>
-        </UserProvider>
-      </CartProvider>
+      <ProductsProvider>
+        <CartProvider>
+          <UserProvider>
+            <ToastProvider>
+              <AppContent />
+            </ToastProvider>
+          </UserProvider>
+        </CartProvider>
+      </ProductsProvider>
     </ThemeProvider>
   );
 }

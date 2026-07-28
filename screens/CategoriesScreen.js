@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { categories } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import { useTheme } from '../context/ThemeContext';
 import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, SPACING } from '../constants/theme';
 
@@ -29,6 +29,7 @@ const FILTERS = ['Tous', 'Électronique', 'Mode', 'Maison', 'Sport & Loisirs', '
 
 export default function CategoriesScreen({ navigation }) {
   const [selectedFilter, setSelectedFilter] = useState('Tous');
+  const { categories } = useProducts();
   const { currentTheme } = useTheme();
   const styles = getStyles(currentTheme);
 
@@ -36,6 +37,7 @@ export default function CategoriesScreen({ navigation }) {
     ? categories
     : selectedFilter === 'Nouveau'
       ? ['Jardinage', 'Animaux', 'Bricolage', 'Auto-Moto', 'Enfants', 'Voyage']
+        .filter(cat => categories.includes(cat))
       : categories.filter(cat => {
         if (selectedFilter === 'Électronique') return cat === 'Électronique';
         if (selectedFilter === 'Mode') return ['Vêtements', 'Accessoires', 'Beauté'].includes(cat);

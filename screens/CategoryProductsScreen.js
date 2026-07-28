@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Image, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { products } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, hitSlopFor, SPACING } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import { useToastNotification } from '../context/ToastContext';
@@ -12,6 +12,7 @@ const { width } = Dimensions.get('window');
 
 export default function CategoryProductsScreen({ route, navigation }) {
   const { categorie } = route.params;
+  const { products } = useProducts();
   const { currentTheme } = useTheme();
   const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
   const [sortBy, setSortBy] = useState('name'); // 'name', 'price-low', 'price-high'

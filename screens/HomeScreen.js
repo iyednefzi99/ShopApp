@@ -9,10 +9,12 @@ import {
   TextInput,
   Dimensions,
   Platform,
+  ActivityIndicator,
+  RefreshControl,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { products, categories } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import { useCart } from '../context/CartContext';
 import { useToastNotification } from '../context/ToastContext';
 import { useUser } from '../context/UserContext';
@@ -27,6 +29,7 @@ export default function HomeScreen({ navigation }) {
   const [selectedCategory, setSelectedCategory] = useState('Tous');
   const [failedImages, setFailedImages] = useState({});
 
+  const { products, categories, loading, source, refresh } = useProducts();
   const { addToCart } = useCart();
   const { addToFavorites, removeFromFavorites, isFavorite } = useUser();
   const { currentTheme } = useTheme();
@@ -217,6 +220,30 @@ export default function HomeScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.flatListContent}
         columnWrapperStyle={styles.productRow}
+        refreshControl={
+          <RefreshControl
+            refreshing={loading}
+            onRefresh={refresh}
+            tintColor={currentTheme.primary}
+            colors={[currentTheme.primary]}
+          />
+        }
+        ListEmptyComponent={
+          loading ? (
+            <View style={styles.listStateContainer}>
+              <ActivityIndicator size="large" color={currentTheme.primary} />
+              <Text style={styles.listStateText}>Chargement du catalogue...</Text>
+            </View>
+          ) : (
+            <View style={styles.listStateContainer}>
+              <Ionicons name="search-outline" size={56} color={currentTheme.textMuted} />
+              <Text style={styles.listStateText}>Aucun produit trouvé</Text>
+              <Text style={styles.listStateSubtext}>
+                Essayez une autre recherche ou catégorie
+              </Text>
+            </View>
+          )
+        }
         ListHeaderComponent={
           <>
             <HeroSection
@@ -247,6 +274,19 @@ export default function HomeScreen({ navigation }) {
                 />
               </View>
             </View>
+
+            {source === 'local' && !loading && (
+              <View style={styles.offlineNotice} accessibilityRole="alert">
+                <Ionicons
+                  name="cloud-offline-outline"
+                  size={16}
+                  color={currentTheme.textSecondary}
+                />
+                <Text style={styles.offlineNoticeText}>
+                  Catalogue hors ligne — tirez pour réessayer
+                </Text>
+              </View>
+            )}
 
             <View style={styles.productsSection}>
               <View style={styles.productsHeader}>
@@ -465,6 +505,40 @@ const getStyles = (theme) => StyleSheet.create({
   },
   flatListContent: {
     paddingBottom: SPACING.xl,
+  },
+  offlineNotice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginHorizontal: SPACING.xl,
+    marginBottom: SPACING.md,
+    paddingVertical: SPACING.sm,
+    paddingHorizontal: SPACING.lg,
+    backgroundColor: theme.surfaceVariant,
+    borderRadius: RADIUS.md,
+  },
+  offlineNoticeText: {
+    fontSize: SIZES.xs,
+    color: theme.textSecondary,
+    marginLeft: SPACING.sm,
+  },
+  listStateContainer: {
+    alignItems: 'center',
+    paddingVertical: SPACING.huge,
+    paddingHorizontal: SPACING.xl,
+  },
+  listStateText: {
+    fontSize: SIZES.lg,
+    fontWeight: '600',
+    color: theme.text,
+    marginTop: SPACING.lg,
+    textAlign: 'center',
+  },
+  listStateSubtext: {
+    fontSize: SIZES.md,
+    color: theme.textSecondary,
+    marginTop: SPACING.sm,
+    textAlign: 'center',
   },
   productsGrid: {
     paddingBottom: SPACING.md,
