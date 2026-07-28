@@ -176,6 +176,16 @@ export default function HomeScreen({ navigation }) {
     <View style={styles.container}>
       <View style={styles.searchContainer}>
         <View style={styles.searchInputWrapper}>
+          {/* Decorative: filtering happens live in onChangeText, so this is an
+              adornment, not a control. It sits inside the field because as a
+              separate raised tile it read as a tappable search button that
+              did nothing. */}
+          <Ionicons
+            name="search"
+            size={20}
+            color={currentTheme.textMuted}
+            style={styles.searchIcon}
+          />
           <TextInput
             style={styles.searchInput}
             placeholder="Rechercher un produit..."
@@ -197,15 +207,6 @@ export default function HomeScreen({ navigation }) {
             </TouchableOpacity>
           )}
         </View>
-        {/* Decorative: filtering happens live in onChangeText, so this is not a
-            control. Kept as a View so it is not announced as a button. */}
-        <View
-          style={styles.searchBtn}
-          importantForAccessibility="no-hide-descendants"
-          accessibilityElementsHidden
-        >
-          <Ionicons name="search" size={20} color={currentTheme.textMuted} />
-        </View>
       </View>
 
       <FlatList
@@ -225,14 +226,26 @@ export default function HomeScreen({ navigation }) {
 
             <View style={styles.categoriesSection}>
               <Text style={styles.sectionTitle} accessibilityRole="header">Catégories</Text>
-              <FlatList
-                data={['Tous', ...categories]}
-                keyExtractor={(item) => item}
-                renderItem={renderCategory}
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.categoriesList}
-              />
+              {/* The chip row scrolls well past the fold, and with the
+                  indicator hidden the last visible chip just looked truncated.
+                  This fade over the trailing edge signals "there is more". */}
+              <View>
+                <FlatList
+                  data={['Tous', ...categories]}
+                  keyExtractor={(item) => item}
+                  renderItem={renderCategory}
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={styles.categoriesList}
+                />
+                <LinearGradient
+                  colors={['transparent', currentTheme.background]}
+                  start={{ x: 0, y: 0.5 }}
+                  end={{ x: 1, y: 0.5 }}
+                  pointerEvents="none"
+                  style={styles.categoriesFade}
+                />
+              </View>
             </View>
 
             <View style={styles.productsSection}>
@@ -339,12 +352,11 @@ const getStyles = (theme) => StyleSheet.create({
     alignItems: 'center',
     backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
-    marginRight: 16,
     ...SHADOWS.light,
   },
   searchInput: {
     flex: 1,
-    paddingHorizontal: 20,
+    paddingHorizontal: 12,
     paddingVertical: 14,
     fontSize: SIZES.md,
     color: theme.text,
@@ -352,14 +364,8 @@ const getStyles = (theme) => StyleSheet.create({
   clearBtn: {
     paddingRight: 14,
   },
-  searchBtn: {
-    backgroundColor: theme.surface,
-    borderRadius: RADIUS.lg,
-    padding: 14,
-    ...SHADOWS.light,
-  },
   searchIcon: {
-    fontSize: SIZES.lg,
+    marginLeft: 16,
   },
   categoriesSection: {
     paddingHorizontal: 20,
@@ -380,6 +386,13 @@ const getStyles = (theme) => StyleSheet.create({
   categoriesList: {
     paddingRight: 20,
     paddingVertical: 4,
+  },
+  categoriesFade: {
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    bottom: 0,
+    width: 32,
   },
   categoryChip: {
     backgroundColor: theme.surface,

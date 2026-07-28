@@ -162,6 +162,12 @@ async function drive() {
   const page = await browser.newPage({
     viewport: { width: 414, height: 896 },
     deviceScaleFactor: 2,
+    // The hero rotates ['tendance','uniques','élégants','abordables'] behind an
+    // opacity fade, so screenshots caught mid-transition show a washed-out word
+    // and look like a contrast bug. HeroSection honours reduce-motion, and
+    // react-native-web maps this media query onto AccessibilityInfo, so this
+    // pins the hero and makes every screenshot deterministic.
+    reducedMotion: 'reduce',
   });
 
   const errors = [];

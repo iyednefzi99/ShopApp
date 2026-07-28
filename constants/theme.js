@@ -115,66 +115,29 @@ export const SPACING = {
     xxl: 48,
 };
 
-export const TYPOGRAPHY = {
-    h1: { fontSize: 32, fontWeight: 'bold', color: COLORS.text },
-    h2: { fontSize: 24, fontWeight: 'bold', color: COLORS.text },
-    h3: { fontSize: 20, fontWeight: '600', color: COLORS.text },
-    h4: { fontSize: 18, fontWeight: '600', color: COLORS.text },
-    body: { fontSize: 16, color: COLORS.text },
-    small: { fontSize: 14, color: COLORS.textSecondary },
-    label: { fontSize: 12, color: COLORS.textMuted },
-};
+// Typography lives in each screen's `getStyles(theme)` so that colors follow
+// the active palette. A module-level TYPOGRAPHY constant used to exist here,
+// but it baked in COLORS (= LIGHT_COLORS), so anything adopting it would have
+// rendered dark-on-dark text in dark mode. Removed rather than left as a trap.
+
+// One elevation ramp, three steps. `shadowOpacity` and `shadowRadius` grow
+// together with `height` so the light source stays consistent across the app.
+const elevation = (height, shadowOpacity, shadowRadius, elevation) => ({
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height },
+    shadowOpacity,
+    shadowRadius,
+    elevation,
+});
+
+const SMALL = elevation(1, 0.1, 2, 2);
 
 export const SHADOWS = {
-    light: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.1,
-        shadowRadius: 2,
-        elevation: 2,
-    },
-    small: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.1,
-        shadowRadius: 2,
-        elevation: 2,
-    },
-    medium: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.15,
-        shadowRadius: 4,
-        elevation: 4,
-    },
-    large: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.2,
-        shadowRadius: 6,
-        elevation: 6,
-    },
-    heavy: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.25,
-        shadowRadius: 8,
-        elevation: 8,
-    },
-    card: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.25,
-        shadowRadius: 8,
-        elevation: 5,
-    },
-    glow: {
-        shadowColor: COLORS.accent,
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.3,
-        shadowRadius: 10,
-        elevation: 10,
-    },
+    small: SMALL,
+    // Alias of `small`, kept because ~12 call sites already say `light`.
+    light: SMALL,
+    medium: elevation(2, 0.15, 4, 4),
+    large: elevation(4, 0.2, 6, 6),
 };
 
 // WCAG 2.5.5, Apple HIG and Material all converge on 44dp as the minimum
