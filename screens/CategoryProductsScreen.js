@@ -3,7 +3,7 @@ import { View, Text, FlatList, TouchableOpacity, StyleSheet, Image, Dimensions }
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { products } from '../data/products';
-import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, hitSlopFor } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, hitSlopFor, SPACING } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import { useToastNotification } from '../context/ToastContext';
 import { useUser } from '../context/UserContext';
@@ -203,8 +203,8 @@ const getStyles = (theme) => StyleSheet.create({
   // Sort Options
   sortContainer: {
     backgroundColor: theme.surface,
-    paddingHorizontal: 20,
-    paddingVertical: 16,
+    paddingHorizontal: SPACING.xl,
+    paddingVertical: SPACING.lg,
     borderBottomWidth: 1,
     borderBottomColor: theme.border,
   },
@@ -212,7 +212,7 @@ const getStyles = (theme) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   sortLabel: {
     fontSize: SIZES.md,
@@ -221,11 +221,11 @@ const getStyles = (theme) => StyleSheet.create({
   },
   sortOptions: {
     flexDirection: 'row',
-    gap: 8,
+    gap: SPACING.sm,
   },
   sortChip: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingHorizontal: SPACING.lg,
+    paddingVertical: SPACING.sm,
     minHeight: TOUCH_TARGET,
     justifyContent: 'center',
     borderRadius: RADIUS.lg,
@@ -249,19 +249,19 @@ const getStyles = (theme) => StyleSheet.create({
 
   // Grid
   listContainer: {
-    padding: 20,
+    padding: SPACING.xl,
     paddingBottom: 100,
   },
   row: {
     justifyContent: 'space-between',
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
   },
   card: {
     backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
     ...SHADOWS.medium,
     flex: 1,
-    marginHorizontal: 4,
+    marginHorizontal: SPACING.xs,
     maxWidth: (width - 40 - 16) / 2,
     overflow: 'hidden',
   },
@@ -288,7 +288,7 @@ const getStyles = (theme) => StyleSheet.create({
     bottom: 0,
   },
   productInfo: {
-    padding: 16,
+    padding: SPACING.lg,
     alignItems: 'center',
   },
   productName: {
@@ -296,14 +296,14 @@ const getStyles = (theme) => StyleSheet.create({
     fontWeight: '600',
     color: theme.text,
     textAlign: 'center',
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
     lineHeight: 20,
   },
   productPrice: {
     fontSize: SIZES.lg,
     fontWeight: 'bold',
     color: theme.primary,
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   viewBtn: {
     width: '100%',
@@ -331,14 +331,14 @@ const getStyles = (theme) => StyleSheet.create({
     paddingHorizontal: 40,
   },
   emptyIcon: {
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
   },
   emptyText: {
     fontSize: SIZES.lg,
     fontWeight: '600',
     color: theme.text,
     textAlign: 'center',
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
   },
   emptySubtext: {
     fontSize: SIZES.md,

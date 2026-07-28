@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useToastNotification } from '../context/ToastContext';
 import { useTheme } from '../context/ThemeContext';
 import { useUser } from '../context/UserContext';
-import { SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, SPACING } from '../constants/theme';
 
 export default function EditProfileScreen({ navigation }) {
     const { user, updateUser } = useUser();
@@ -197,27 +197,27 @@ const getStyles = (theme) => StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: theme.background,
-        padding: 16,
+        padding: SPACING.lg,
     },
     card: {
         backgroundColor: theme.surface,
         borderRadius: RADIUS.xl,
-        padding: 20,
-        marginTop: 16,
+        padding: SPACING.xl,
+        marginTop: SPACING.lg,
         ...SHADOWS.small,
     },
     label: {
         fontSize: SIZES.md,
         fontWeight: '600',
         color: theme.text,
-        marginBottom: 8,
-        marginTop: 16,
+        marginBottom: SPACING.sm,
+        marginTop: SPACING.lg,
     },
     input: {
         borderWidth: 1,
         borderColor: theme.border,
         borderRadius: RADIUS.lg,
-        paddingHorizontal: 12,
+        paddingHorizontal: SPACING.md,
         paddingVertical: 10,
         fontSize: SIZES.md,
         color: theme.text,
@@ -229,7 +229,7 @@ const getStyles = (theme) => StyleSheet.create({
     errorText: {
         color: theme.error,
         fontSize: SIZES.sm,
-        marginTop: 4,
+        marginTop: SPACING.xs,
         fontWeight: '500',
     },
     saveButton: {
@@ -237,13 +237,13 @@ const getStyles = (theme) => StyleSheet.create({
         borderRadius: RADIUS.lg,
         paddingVertical: 14,
         alignItems: 'center',
-        marginTop: 24,
+        marginTop: SPACING.xxl,
     },
     saveButtonContent: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: 8,
+        gap: SPACING.sm,
     },
     saveButtonText: {
         fontSize: SIZES.md,

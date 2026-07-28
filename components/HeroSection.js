@@ -142,12 +142,12 @@ export default function HeroSection({ onExplore, onFavorites }) {
 
 const getStyles = (theme) => StyleSheet.create({
   hero: {
-    marginHorizontal: 20,
+    marginHorizontal: SPACING.xl,
     marginTop: SPACING.sm,
-    marginBottom: SPACING.md,
+    marginBottom: SPACING.lg,
     borderRadius: RADIUS.xl,
-    paddingHorizontal: SPACING.lg,
-    paddingVertical: SPACING.lg,
+    paddingHorizontal: SPACING.xxl,
+    paddingVertical: SPACING.xxl,
     alignItems: 'center',
     ...SHADOWS.medium,
   },
@@ -157,9 +157,9 @@ const getStyles = (theme) => StyleSheet.create({
     gap: 6,
     backgroundColor: 'rgba(255, 255, 255, 0.18)',
     borderRadius: RADIUS.round,
-    paddingHorizontal: SPACING.md,
+    paddingHorizontal: SPACING.lg,
     paddingVertical: 6,
-    marginBottom: SPACING.md,
+    marginBottom: SPACING.lg,
   },
   badgeText: {
     color: theme.textPrimary,
@@ -195,8 +195,8 @@ const getStyles = (theme) => StyleSheet.create({
   },
   actions: {
     flexDirection: 'row',
-    marginTop: SPACING.lg,
-    gap: 12,
+    marginTop: SPACING.xxl,
+    gap: SPACING.md,
   },
   primaryBtn: {
     flexDirection: 'row',
@@ -204,7 +204,7 @@ const getStyles = (theme) => StyleSheet.create({
     gap: 6,
     backgroundColor: theme.surface,
     borderRadius: RADIUS.round,
-    paddingHorizontal: SPACING.lg,
+    paddingHorizontal: SPACING.xxl,
     minHeight: TOUCH_TARGET,
     justifyContent: 'center',
     ...SHADOWS.small,
@@ -221,7 +221,7 @@ const getStyles = (theme) => StyleSheet.create({
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.6)',
     borderRadius: RADIUS.round,
-    paddingHorizontal: SPACING.lg,
+    paddingHorizontal: SPACING.xxl,
     minHeight: TOUCH_TARGET,
     justifyContent: 'center',
   },

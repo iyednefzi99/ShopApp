@@ -18,7 +18,7 @@ import { useToastNotification } from '../context/ToastContext';
 import { useUser } from '../context/UserContext';
 import { useTheme } from '../context/ThemeContext';
 import HeroSection from '../components/HeroSection';
-import { SIZES, SHADOWS, RADIUS, FONTS, TOUCH_TARGET, hitSlopFor } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, FONTS, TOUCH_TARGET, hitSlopFor, SPACING } from '../constants/theme';
 
 const { width } = Dimensions.get('window');
 
@@ -274,8 +274,8 @@ const getStyles = (theme) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 16,
-    paddingHorizontal: 20,
+    paddingVertical: SPACING.lg,
+    paddingHorizontal: SPACING.xl,
     borderBottomWidth: 1,
     borderBottomColor: theme.border,
     backgroundColor: theme.surface,
@@ -285,7 +285,7 @@ const getStyles = (theme) => StyleSheet.create({
     width: 40,
     height: 40,
     resizeMode: 'contain',
-    marginRight: 12,
+    marginRight: SPACING.md,
   },
   appName: {
     fontSize: SIZES.xxl,
@@ -295,16 +295,16 @@ const getStyles = (theme) => StyleSheet.create({
   },
   header: {
     paddingTop: 50,
-    paddingBottom: 20,
+    paddingBottom: SPACING.xl,
   },
   headerContent: {
-    paddingHorizontal: 20,
+    paddingHorizontal: SPACING.xl,
   },
   headerTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
   },
   headerTitle: {
     fontSize: SIZES.xxxl,
@@ -318,7 +318,7 @@ const getStyles = (theme) => StyleSheet.create({
   },
   cartBtn: {
     position: 'relative',
-    padding: 8,
+    padding: SPACING.sm,
   },
   cartIcon: {
     fontSize: SIZES.xl,
@@ -342,9 +342,9 @@ const getStyles = (theme) => StyleSheet.create({
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 16,
-    paddingBottom: 8,
+    paddingHorizontal: SPACING.xl,
+    paddingVertical: SPACING.lg,
+    paddingBottom: SPACING.sm,
   },
   searchInputWrapper: {
     flex: 1,
@@ -356,7 +356,7 @@ const getStyles = (theme) => StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    paddingHorizontal: 12,
+    paddingHorizontal: SPACING.md,
     paddingVertical: 14,
     fontSize: SIZES.md,
     color: theme.text,
@@ -365,27 +365,27 @@ const getStyles = (theme) => StyleSheet.create({
     paddingRight: 14,
   },
   searchIcon: {
-    marginLeft: 16,
+    marginLeft: SPACING.lg,
   },
   categoriesSection: {
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    paddingBottom: 8,
+    paddingHorizontal: SPACING.xl,
+    paddingVertical: SPACING.md,
+    paddingBottom: SPACING.sm,
   },
   sectionTitle: {
     fontSize: SIZES.xl,
     fontWeight: 'bold',
     color: theme.text,
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
   },
   pageHeader: {
-    paddingTop: 20,
-    paddingHorizontal: 20,
+    paddingTop: SPACING.xl,
+    paddingHorizontal: SPACING.xl,
     paddingBottom: 10,
   },
   categoriesList: {
-    paddingRight: 20,
-    paddingVertical: 4,
+    paddingRight: SPACING.xl,
+    paddingVertical: SPACING.xs,
   },
   categoriesFade: {
     position: 'absolute',
@@ -397,9 +397,9 @@ const getStyles = (theme) => StyleSheet.create({
   categoryChip: {
     backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
-    paddingHorizontal: 20,
+    paddingHorizontal: SPACING.xl,
     paddingVertical: 10,
-    marginRight: 12,
+    marginRight: SPACING.md,
     minHeight: TOUCH_TARGET,
     justifyContent: 'center',
     ...SHADOWS.light,
@@ -416,10 +416,10 @@ const getStyles = (theme) => StyleSheet.create({
     color: theme.textPrimary,
   },
   banner: {
-    marginHorizontal: 20,
-    marginBottom: 20,
+    marginHorizontal: SPACING.xl,
+    marginBottom: SPACING.xl,
     borderRadius: RADIUS.lg,
-    padding: 20,
+    padding: SPACING.xl,
     ...SHADOWS.medium,
   },
   bannerContent: {
@@ -429,19 +429,19 @@ const getStyles = (theme) => StyleSheet.create({
     fontSize: SIZES.xl,
     fontWeight: 'bold',
     color: theme.textPrimary,
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
   },
   bannerSubtitle: {
     fontSize: SIZES.md,
     color: theme.textPrimary,
     textAlign: 'center',
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
     opacity: 0.9,
   },
   bannerBtn: {
     backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
-    paddingHorizontal: 20,
+    paddingHorizontal: SPACING.xl,
     paddingVertical: 10,
   },
   bannerBtnText: {
@@ -450,21 +450,21 @@ const getStyles = (theme) => StyleSheet.create({
     fontWeight: 'bold',
   },
   productsSection: {
-    paddingHorizontal: 20,
-    paddingBottom: 8,
+    paddingHorizontal: SPACING.xl,
+    paddingBottom: SPACING.sm,
   },
   productsHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
   },
   productsCount: {
     fontSize: SIZES.sm,
     color: theme.textSecondary,
   },
   flatListContent: {
-    paddingBottom: 20,
+    paddingBottom: SPACING.xl,
   },
   productsGrid: {
     paddingBottom: 10,
@@ -472,9 +472,9 @@ const getStyles = (theme) => StyleSheet.create({
   productRow: {
     // The card width assumes 20px screen gutters; without this padding the
     // space-between row pushes cards flush against the screen edges.
-    paddingHorizontal: 20,
+    paddingHorizontal: SPACING.xl,
     justifyContent: 'space-between',
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
   },
   productCard: {
     backgroundColor: theme.surface,
@@ -511,8 +511,8 @@ const getStyles = (theme) => StyleSheet.create({
     left: 8,
     backgroundColor: theme.primaryDark + 'E6',
     borderRadius: RADIUS.xl,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingHorizontal: SPACING.sm,
+    paddingVertical: SPACING.xs,
   },
   categoryBadgeText: {
     color: theme.textPrimary,
@@ -534,7 +534,7 @@ const getStyles = (theme) => StyleSheet.create({
     fontSize: SIZES.md,
   },
   productInfo: {
-    padding: 16,
+    padding: SPACING.lg,
   },
   productName: {
     fontSize: SIZES.md,
@@ -546,14 +546,14 @@ const getStyles = (theme) => StyleSheet.create({
     fontSize: SIZES.lg,
     fontWeight: 'bold',
     color: theme.primary,
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   addToCartBtn: {
     borderRadius: RADIUS.md,
     overflow: 'hidden',
   },
   addToCartGradient: {
-    paddingVertical: 8,
+    paddingVertical: SPACING.sm,
     minHeight: TOUCH_TARGET,
     alignItems: 'center',
     justifyContent: 'center',

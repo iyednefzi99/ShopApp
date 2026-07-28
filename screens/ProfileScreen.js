@@ -7,7 +7,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, SPACING } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import { useUser } from '../context/UserContext';
 
@@ -143,15 +143,15 @@ const getStyles = (theme) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.background,
-    paddingHorizontal: 16,
-    paddingTop: 12,
+    paddingHorizontal: SPACING.lg,
+    paddingTop: SPACING.md,
   },
   headerCard: {
     backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
-    padding: 24,
+    padding: SPACING.xxl,
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: SPACING.xl,
     ...SHADOWS.medium,
   },
   avatar: {
@@ -161,7 +161,7 @@ const getStyles = (theme) => StyleSheet.create({
     backgroundColor: theme.primary,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
   },
   avatarText: {
     color: '#fff',
@@ -172,7 +172,7 @@ const getStyles = (theme) => StyleSheet.create({
     fontSize: SIZES.xxl,
     fontWeight: '700',
     color: theme.text,
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
   },
   memberBadge: {
     flexDirection: 'row',
@@ -180,9 +180,9 @@ const getStyles = (theme) => StyleSheet.create({
     gap: 5,
     backgroundColor: `${theme.primary}15`,
     paddingVertical: 6,
-    paddingHorizontal: 12,
+    paddingHorizontal: SPACING.md,
     borderRadius: RADIUS.lg,
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   memberBadgeText: {
     fontSize: SIZES.sm,
@@ -192,7 +192,7 @@ const getStyles = (theme) => StyleSheet.create({
   metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: SPACING.xs,
     marginBottom: 6,
   },
   meta: {
@@ -202,25 +202,25 @@ const getStyles = (theme) => StyleSheet.create({
   email: {
     fontSize: SIZES.sm,
     color: theme.textSecondary,
-    marginBottom: 4,
+    marginBottom: SPACING.xs,
   },
   joinDate: {
     fontSize: SIZES.xs,
     color: theme.textSecondary,
-    marginTop: 8,
+    marginTop: SPACING.sm,
     fontStyle: 'italic',
   },
   statsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 24,
-    gap: 12,
+    marginBottom: SPACING.xxl,
+    gap: SPACING.md,
   },
   statCard: {
     flex: 1,
     backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
-    padding: 16,
+    padding: SPACING.lg,
     alignItems: 'center',
     ...SHADOWS.small,
   },
@@ -228,7 +228,7 @@ const getStyles = (theme) => StyleSheet.create({
     fontSize: SIZES.xxl,
     fontWeight: '700',
     color: theme.primary,
-    marginBottom: 4,
+    marginBottom: SPACING.xs,
   },
   statLabel: {
     fontSize: SIZES.xs,
@@ -236,22 +236,22 @@ const getStyles = (theme) => StyleSheet.create({
     textAlign: 'center',
   },
   section: {
-    marginBottom: 20,
+    marginBottom: SPACING.xl,
   },
   sectionTitle: {
     fontSize: SIZES.lg,
     fontWeight: '700',
     color: theme.text,
-    marginBottom: 12,
-    marginLeft: 4,
+    marginBottom: SPACING.md,
+    marginLeft: SPACING.xs,
   },
   actionButton: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
-    padding: 16,
-    marginBottom: 8,
+    padding: SPACING.lg,
+    marginBottom: SPACING.sm,
     ...SHADOWS.small,
   },
   actionButtonLast: {
@@ -264,7 +264,7 @@ const getStyles = (theme) => StyleSheet.create({
     backgroundColor: `${theme.primary}15`,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
+    marginRight: SPACING.md,
   },
   actionTitle: {
     fontSize: SIZES.md,
@@ -283,10 +283,10 @@ const getStyles = (theme) => StyleSheet.create({
     backgroundColor: `${theme.primary}15`,
     borderRadius: RADIUS.lg,
     paddingVertical: 14,
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   settingsIcon: {
-    marginRight: 8,
+    marginRight: SPACING.sm,
   },
   settingsText: {
     fontSize: SIZES.md,

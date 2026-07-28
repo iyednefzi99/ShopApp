@@ -7,7 +7,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useToastNotification } from '../context/ToastContext';
 import { useUser } from '../context/UserContext';
 
-import { SIZES, SHADOWS, RADIUS, hitSlopFor } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, hitSlopFor, SPACING } from '../constants/theme';
 
 export default function CheckoutScreen({ navigation }) {
   const { cartItems, getTotal, clearCart, removeFromCart } = useCart();
@@ -256,21 +256,21 @@ const getStyles = (theme) => StyleSheet.create({
 
   // Header
   header: {
-    padding: 20,
-    paddingBottom: 16,
+    padding: SPACING.xl,
+    paddingBottom: SPACING.lg,
   },
   // Without flex the text block cannot shrink inside headerRow, so a long
   // title overflows the screen instead of wrapping and shoves the icon box
   // off the right edge.
   headerText: {
     flex: 1,
-    marginRight: 12,
+    marginRight: SPACING.md,
   },
   title: {
     fontSize: SIZES.xxl,
     fontWeight: 'bold',
     color: theme.text,
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
   },
   subtitle: {
     fontSize: SIZES.md,
@@ -279,36 +279,36 @@ const getStyles = (theme) => StyleSheet.create({
 
   // Items Section
   itemsSection: {
-    paddingHorizontal: 20,
-    marginBottom: 24,
+    paddingHorizontal: SPACING.xl,
+    marginBottom: SPACING.xxl,
   },
   // The payment and address blocks referenced styles.section, which was never
   // defined — so they rendered with no gutter at all while the items block was
   // inset by 20. Same metrics as itemsSection to line every card up.
   section: {
-    paddingHorizontal: 20,
-    marginBottom: 24,
+    paddingHorizontal: SPACING.xl,
+    marginBottom: SPACING.xxl,
   },
   sectionTitle: {
     fontSize: SIZES.xl,
     fontWeight: 'bold',
     color: theme.text,
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
   },
   itemCard: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: theme.surface,
-    padding: 16,
+    padding: SPACING.lg,
     borderRadius: RADIUS.lg,
-    marginBottom: 12,
+    marginBottom: SPACING.md,
     ...SHADOWS.light,
   },
   itemImage: {
     width: 64,
     height: 64,
     borderRadius: RADIUS.lg,
-    marginRight: 12,
+    marginRight: SPACING.md,
     backgroundColor: theme.background,
   },
   itemInfo: {
@@ -318,7 +318,7 @@ const getStyles = (theme) => StyleSheet.create({
     fontSize: SIZES.md,
     fontWeight: '600',
     color: theme.text,
-    marginBottom: 4,
+    marginBottom: SPACING.xs,
   },
   itemCategory: {
     fontSize: SIZES.sm,
@@ -330,7 +330,7 @@ const getStyles = (theme) => StyleSheet.create({
   itemQuantity: {
     fontSize: SIZES.sm,
     color: theme.textSecondary,
-    marginBottom: 4,
+    marginBottom: SPACING.xs,
   },
   removeItemBtn: {
     marginTop: 10,
@@ -349,31 +349,31 @@ const getStyles = (theme) => StyleSheet.create({
 
   // Summary Section
   summarySection: {
-    paddingHorizontal: 20,
+    paddingHorizontal: SPACING.xl,
     marginBottom: 30,
   },
   summaryCard: {
     backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
-    padding: 20,
+    padding: SPACING.xl,
     ...SHADOWS.medium,
   },
   summaryRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
   },
   sectionTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: SPACING.sm,
   },
   sectionTitleInRow: {
     marginBottom: 0,
@@ -381,7 +381,7 @@ const getStyles = (theme) => StyleSheet.create({
   sectionBadge: {
     backgroundColor: theme.primary,
     paddingHorizontal: 10,
-    paddingVertical: 4,
+    paddingVertical: SPACING.xs,
     borderRadius: RADIUS.xl,
     color: theme.textPrimary,
     fontSize: SIZES.sm,
@@ -407,13 +407,13 @@ const getStyles = (theme) => StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     backgroundColor: theme.surface,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
     borderRadius: RADIUS.xl,
     ...SHADOWS.light,
   },
   headerTagText: {
-    marginLeft: 8,
+    marginLeft: SPACING.sm,
     color: theme.textSecondary,
     fontSize: SIZES.sm,
     fontWeight: '500',
@@ -421,19 +421,19 @@ const getStyles = (theme) => StyleSheet.create({
   emptyBox: {
     backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
-    padding: 24,
+    padding: SPACING.xxl,
     alignItems: 'center',
     justifyContent: 'center',
     ...SHADOWS.light,
   },
   emptyMessage: {
-    marginTop: 12,
+    marginTop: SPACING.md,
     fontSize: SIZES.md,
     color: theme.textSecondary,
     textAlign: 'center',
   },
   continueBtn: {
-    marginTop: 20,
+    marginTop: SPACING.xl,
     borderRadius: RADIUS.xl,
     overflow: 'hidden',
     width: '100%',
@@ -459,8 +459,8 @@ const getStyles = (theme) => StyleSheet.create({
   totalRow: {
     borderTopWidth: 1,
     borderTopColor: theme.border,
-    paddingTop: 16,
-    marginTop: 8,
+    paddingTop: SPACING.lg,
+    marginTop: SPACING.sm,
     marginBottom: 0,
   },
   totalLabel: {
@@ -476,7 +476,7 @@ const getStyles = (theme) => StyleSheet.create({
 
   // Actions Section
   actionsSection: {
-    paddingHorizontal: 20,
+    paddingHorizontal: SPACING.xl,
     paddingBottom: 40,
   },
   confirmBtn: {
@@ -504,14 +504,14 @@ const getStyles = (theme) => StyleSheet.create({
   paymentCard: {
     backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
-    padding: 16,
+    padding: SPACING.lg,
     ...SHADOWS.light,
   },
   paymentHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   paymentType: {
     fontSize: SIZES.md,
@@ -523,7 +523,7 @@ const getStyles = (theme) => StyleSheet.create({
     fontWeight: '500',
     color: theme.text,
     letterSpacing: 1,
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   paymentFooter: {
     flexDirection: 'row',
@@ -541,7 +541,7 @@ const getStyles = (theme) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 20,
+    padding: SPACING.xl,
     borderWidth: 2,
     borderColor: theme.border,
     borderRadius: RADIUS.lg,
@@ -550,21 +550,21 @@ const getStyles = (theme) => StyleSheet.create({
   addPaymentText: {
     fontSize: SIZES.md,
     color: theme.primary,
-    marginLeft: 8,
+    marginLeft: SPACING.sm,
   },
 
   // Address Section
   addressCard: {
     backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
-    padding: 16,
+    padding: SPACING.lg,
     ...SHADOWS.light,
   },
   addressHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   addressLabel: {
     fontSize: SIZES.md,
@@ -574,7 +574,7 @@ const getStyles = (theme) => StyleSheet.create({
   addressText: {
     fontSize: SIZES.md,
     color: theme.text,
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
     lineHeight: 20,
   },
   addressPhone: {
@@ -585,7 +585,7 @@ const getStyles = (theme) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 20,
+    padding: SPACING.xl,
     borderWidth: 2,
     borderColor: theme.border,
     borderRadius: RADIUS.lg,
@@ -594,14 +594,14 @@ const getStyles = (theme) => StyleSheet.create({
   addAddressText: {
     fontSize: SIZES.md,
     color: theme.primary,
-    marginLeft: 8,
+    marginLeft: SPACING.sm,
   },
 
   // Default Badge
   defaultBadge: {
     backgroundColor: theme.primary,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingHorizontal: SPACING.sm,
+    paddingVertical: SPACING.xs,
     borderRadius: RADIUS.sm,
   },
   defaultBadgeText: {

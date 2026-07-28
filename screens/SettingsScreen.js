@@ -9,7 +9,7 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, SPACING } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import { useUser } from '../context/UserContext';
 
@@ -242,18 +242,18 @@ const getStyles = (currentTheme) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: currentTheme.background,
-    paddingHorizontal: 16,
-    paddingTop: 12,
+    paddingHorizontal: SPACING.lg,
+    paddingTop: SPACING.md,
   },
   header: {
-    marginBottom: 24,
-    paddingHorizontal: 4,
+    marginBottom: SPACING.xxl,
+    paddingHorizontal: SPACING.xs,
   },
   title: {
     fontSize: SIZES.xxxl,
     fontWeight: '700',
     color: currentTheme.text,
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
   },
   subtitle: {
     fontSize: SIZES.md,
@@ -261,14 +261,14 @@ const getStyles = (currentTheme) => StyleSheet.create({
     lineHeight: 22,
   },
   section: {
-    marginBottom: 24,
+    marginBottom: SPACING.xxl,
   },
   sectionTitle: {
     fontSize: SIZES.lg,
     fontWeight: '700',
     color: currentTheme.text,
-    marginBottom: 12,
-    marginLeft: 4,
+    marginBottom: SPACING.md,
+    marginLeft: SPACING.xs,
   },
   card: {
     backgroundColor: currentTheme.surface,
@@ -281,14 +281,14 @@ const getStyles = (currentTheme) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: 14,
-    paddingHorizontal: 16,
+    paddingHorizontal: SPACING.lg,
     borderBottomWidth: 1,
     borderBottomColor: currentTheme.border,
   },
   rowLabelGroup: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: SPACING.md,
     flexShrink: 1,
   },
   settingLabel: {
@@ -301,7 +301,7 @@ const getStyles = (currentTheme) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: 14,
-    paddingHorizontal: 16,
+    paddingHorizontal: SPACING.lg,
     borderBottomWidth: 1,
     borderBottomColor: currentTheme.border,
   },
@@ -309,7 +309,7 @@ const getStyles = (currentTheme) => StyleSheet.create({
     fontSize: SIZES.md,
     color: currentTheme.text,
     fontWeight: '500',
-    marginBottom: 4,
+    marginBottom: SPACING.xs,
   },
   actionLinkSubtitle: {
     fontSize: SIZES.xs,
@@ -319,7 +319,7 @@ const getStyles = (currentTheme) => StyleSheet.create({
   chevron: {
     fontSize: SIZES.lg,
     color: currentTheme.textMuted,
-    marginLeft: 12,
+    marginLeft: SPACING.md,
     fontWeight: '300',
   },
   logoutButton: {
@@ -327,13 +327,13 @@ const getStyles = (currentTheme) => StyleSheet.create({
     borderRadius: RADIUS.lg,
     paddingVertical: 14,
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   logoutContent: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
+    gap: SPACING.sm,
   },
   logoutText: {
     fontSize: SIZES.md,
@@ -344,7 +344,7 @@ const getStyles = (currentTheme) => StyleSheet.create({
     fontSize: SIZES.xs,
     color: currentTheme.textMuted,
     textAlign: 'center',
-    marginBottom: 20,
+    marginBottom: SPACING.xl,
   },
   spacer: {
     height: 20,

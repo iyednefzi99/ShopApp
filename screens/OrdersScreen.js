@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, SPACING } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import { useUser } from '../context/UserContext';
 
@@ -111,8 +111,8 @@ const getStyles = (theme) => StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: theme.background,
-        paddingHorizontal: 16,
-        paddingTop: 16,
+        paddingHorizontal: SPACING.lg,
+        paddingTop: SPACING.lg,
     },
     emptyContainer: {
         justifyContent: 'center',
@@ -123,8 +123,8 @@ const getStyles = (theme) => StyleSheet.create({
         fontSize: SIZES.xl,
         fontWeight: '700',
         color: theme.text,
-        marginTop: 16,
-        marginBottom: 8,
+        marginTop: SPACING.lg,
+        marginBottom: SPACING.sm,
         textAlign: 'center',
     },
     emptyDescription: {
@@ -136,13 +136,13 @@ const getStyles = (theme) => StyleSheet.create({
     emptyCta: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 8,
+        gap: SPACING.sm,
         backgroundColor: theme.primary,
         borderRadius: RADIUS.lg,
-        paddingHorizontal: 24,
+        paddingHorizontal: SPACING.xxl,
         minHeight: TOUCH_TARGET,
         justifyContent: 'center',
-        marginTop: 24,
+        marginTop: SPACING.xxl,
     },
     emptyCtaText: {
         color: '#fff',
@@ -153,13 +153,13 @@ const getStyles = (theme) => StyleSheet.create({
         borderTopWidth: 1,
         borderTopColor: theme.border,
         paddingTop: 10,
-        marginBottom: 12,
+        marginBottom: SPACING.md,
         gap: 6,
     },
     orderItemRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 8,
+        gap: SPACING.sm,
     },
     orderItemName: {
         flex: 1,
@@ -181,20 +181,20 @@ const getStyles = (theme) => StyleSheet.create({
         fontSize: SIZES.xl,
         fontWeight: '700',
         color: theme.text,
-        marginBottom: 16,
+        marginBottom: SPACING.lg,
     },
     orderCard: {
         backgroundColor: theme.surface,
         borderRadius: RADIUS.lg,
-        padding: 16,
-        marginBottom: 12,
+        padding: SPACING.lg,
+        marginBottom: SPACING.md,
         ...SHADOWS.small,
     },
     orderHeader: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginBottom: 8,
+        marginBottom: SPACING.sm,
     },
     orderNumber: {
         fontSize: SIZES.md,
@@ -203,7 +203,7 @@ const getStyles = (theme) => StyleSheet.create({
     },
     statusBadge: {
         paddingHorizontal: 10,
-        paddingVertical: 4,
+        paddingVertical: SPACING.xs,
         borderRadius: RADIUS.xl,
     },
     status: {
@@ -214,7 +214,7 @@ const getStyles = (theme) => StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 6,
-        marginBottom: 12,
+        marginBottom: SPACING.md,
     },
     orderDate: {
         fontSize: SIZES.sm,
@@ -224,7 +224,7 @@ const getStyles = (theme) => StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        paddingTop: 12,
+        paddingTop: SPACING.md,
         borderTopWidth: 1,
         borderTopColor: theme.border,
     },

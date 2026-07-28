@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useCart } from '../context/CartContext';
 import { useTheme } from '../context/ThemeContext';
 import { useToastNotification } from '../context/ToastContext';
-import { SIZES, SHADOWS, RADIUS } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, SPACING } from '../constants/theme';
 
 const { width } = Dimensions.get('window');
 
@@ -259,7 +259,7 @@ const getStyles = (theme) => StyleSheet.create({
     top: 16,
     right: 16,
     backgroundColor: theme.primaryDark + 'E6',
-    paddingHorizontal: 12,
+    paddingHorizontal: SPACING.md,
     paddingVertical: 6,
     borderRadius: RADIUS.xl,
   },
@@ -273,8 +273,8 @@ const getStyles = (theme) => StyleSheet.create({
     bottom: 20,
     right: 20,
     backgroundColor: theme.primary,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingHorizontal: SPACING.lg,
+    paddingVertical: SPACING.sm,
     borderRadius: RADIUS.xl,
     ...SHADOWS.medium,
   },
@@ -284,25 +284,25 @@ const getStyles = (theme) => StyleSheet.create({
     fontWeight: 'bold',
   },
   content: {
-    padding: 20,
+    padding: SPACING.xl,
   },
   productHeader: {
-    marginBottom: 24,
+    marginBottom: SPACING.xxl,
   },
   header: {
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
   },
   name: {
     fontSize: SIZES.xxxl,
     fontWeight: 'bold',
     color: theme.text,
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
     lineHeight: 32,
   },
   ratingRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: SPACING.sm,
   },
   stars: {
     fontSize: SIZES.md,
@@ -315,31 +315,31 @@ const getStyles = (theme) => StyleSheet.create({
   categoryRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    marginBottom: 8,
+    gap: SPACING.sm,
+    marginBottom: SPACING.sm,
   },
   purchaseSection: {
-    marginBottom: 20,
+    marginBottom: SPACING.xl,
   },
   quantitySection: {
     backgroundColor: theme.surface,
-    padding: 20,
+    padding: SPACING.xl,
     borderRadius: RADIUS.xl,
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
     ...SHADOWS.medium,
   },
   quantityLabel: {
     fontSize: SIZES.sm,
     color: theme.textSecondary,
     fontWeight: '600',
-    marginBottom: 12,
+    marginBottom: SPACING.md,
     textTransform: 'uppercase',
   },
   quantityControls: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
   },
   quantityBtn: {
     width: 44,
@@ -358,7 +358,7 @@ const getStyles = (theme) => StyleSheet.create({
   quantityDisplay: {
     width: 60,
     alignItems: 'center',
-    marginHorizontal: 20,
+    marginHorizontal: SPACING.xl,
   },
   quantity: {
     fontSize: SIZES.xl,
@@ -369,7 +369,7 @@ const getStyles = (theme) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingTop: 16,
+    paddingTop: SPACING.lg,
     borderTopWidth: 1,
     borderTopColor: theme.border,
   },
@@ -388,7 +388,7 @@ const getStyles = (theme) => StyleSheet.create({
   },
   categoryContainer: {
     backgroundColor: theme.surface,
-    padding: 16,
+    padding: SPACING.lg,
     borderRadius: RADIUS.lg,
     ...SHADOWS.light,
   },
@@ -397,7 +397,7 @@ const getStyles = (theme) => StyleSheet.create({
     color: theme.textSecondary,
     textTransform: 'uppercase',
     fontWeight: '600',
-    marginBottom: 4,
+    marginBottom: SPACING.xs,
   },
   category: {
     fontSize: SIZES.md,
@@ -406,16 +406,16 @@ const getStyles = (theme) => StyleSheet.create({
   },
   descriptionContainer: {
     backgroundColor: theme.surface,
-    padding: 16,
+    padding: SPACING.lg,
     borderRadius: RADIUS.lg,
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
     ...SHADOWS.light,
   },
   descriptionTitle: {
     fontSize: SIZES.xl,
     fontWeight: 'bold',
     color: theme.text,
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   description: {
     fontSize: SIZES.md,
@@ -424,7 +424,7 @@ const getStyles = (theme) => StyleSheet.create({
   },
   featuresContainer: {
     backgroundColor: theme.surface,
-    padding: 16,
+    padding: SPACING.lg,
     borderRadius: RADIUS.lg,
     ...SHADOWS.light,
   },
@@ -432,15 +432,15 @@ const getStyles = (theme) => StyleSheet.create({
     fontSize: SIZES.xl,
     fontWeight: 'bold',
     color: theme.text,
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
   },
   featuresList: {
-    gap: 12,
+    gap: SPACING.md,
   },
   feature: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: SPACING.md,
   },
   featureIcon: {
     fontSize: SIZES.md,
@@ -453,7 +453,7 @@ const getStyles = (theme) => StyleSheet.create({
     fontWeight: '500',
   },
   actionsSection: {
-    marginBottom: 20,
+    marginBottom: SPACING.xl,
   },
   btnCart: {
     borderRadius: RADIUS.xl,

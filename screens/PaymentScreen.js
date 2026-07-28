@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, SPACING } from '../constants/theme';
 import { useUser } from '../context/UserContext';
 import { useTheme } from '../context/ThemeContext';
 
@@ -108,14 +108,14 @@ const getStyles = (theme) => StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: theme.background,
-        paddingHorizontal: 16,
-        paddingTop: 16,
+        paddingHorizontal: SPACING.lg,
+        paddingTop: SPACING.lg,
     },
     titleRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 8,
-        marginBottom: 16,
+        gap: SPACING.sm,
+        marginBottom: SPACING.lg,
     },
     title: {
         fontSize: SIZES.xl,
@@ -123,12 +123,12 @@ const getStyles = (theme) => StyleSheet.create({
         color: theme.text,
     },
     cardContainer: {
-        marginBottom: 16,
+        marginBottom: SPACING.lg,
     },
     card: {
         backgroundColor: theme.surface,
         borderRadius: RADIUS.lg,
-        padding: 20,
+        padding: SPACING.xl,
         ...SHADOWS.small,
         borderLeftWidth: 4,
         borderLeftColor: theme.primary,
@@ -140,7 +140,7 @@ const getStyles = (theme) => StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginBottom: 12,
+        marginBottom: SPACING.md,
     },
     cardType: {
         fontSize: SIZES.lg,
@@ -149,8 +149,8 @@ const getStyles = (theme) => StyleSheet.create({
     },
     defaultBadge: {
         backgroundColor: `${theme.primary}30`,
-        paddingVertical: 4,
-        paddingHorizontal: 8,
+        paddingVertical: SPACING.xs,
+        paddingHorizontal: SPACING.sm,
         borderRadius: RADIUS.md,
     },
     defaultBadgeText: {
@@ -163,7 +163,7 @@ const getStyles = (theme) => StyleSheet.create({
         fontWeight: '600',
         color: theme.text,
         letterSpacing: 2,
-        marginBottom: 16,
+        marginBottom: SPACING.lg,
     },
     cardFooter: {
         flexDirection: 'row',
@@ -172,7 +172,7 @@ const getStyles = (theme) => StyleSheet.create({
     label: {
         fontSize: SIZES.xs,
         color: theme.textSecondary,
-        marginBottom: 4,
+        marginBottom: SPACING.xs,
     },
     cardHolder: {
         fontSize: SIZES.sm,
@@ -193,7 +193,7 @@ const getStyles = (theme) => StyleSheet.create({
         minHeight: TOUCH_TARGET,
         alignItems: 'center',
         justifyContent: 'center',
-        marginTop: 8,
+        marginTop: SPACING.sm,
     },
     deleteText: {
         fontSize: SIZES.sm,
@@ -209,7 +209,7 @@ const getStyles = (theme) => StyleSheet.create({
         minHeight: TOUCH_TARGET,
         alignItems: 'center',
         justifyContent: 'center',
-        marginBottom: 20,
+        marginBottom: SPACING.xl,
     },
     addButtonText: {
         fontSize: SIZES.md,

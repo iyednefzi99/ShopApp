@@ -8,7 +8,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useCart } from '../context/CartContext';
 import { useToastNotification } from '../context/ToastContext';
 import { useTheme } from '../context/ThemeContext';
-import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, hitSlopFor } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, hitSlopFor, SPACING } from '../constants/theme';
 
 const { width } = Dimensions.get('window');
 
@@ -242,8 +242,8 @@ const getStyles = (theme) => StyleSheet.create({
   itemCount: {
     fontSize: SIZES.sm,
     color: theme.textSecondary,
-    paddingHorizontal: 20,
-    paddingTop: 16,
+    paddingHorizontal: SPACING.xl,
+    paddingTop: SPACING.lg,
   },
 
   // Empty State
@@ -255,7 +255,7 @@ const getStyles = (theme) => StyleSheet.create({
   },
   emptyAnimation: {
     position: 'relative',
-    marginBottom: 24,
+    marginBottom: SPACING.xxl,
   },
   emptyIconWrapper: {
     width: 110,
@@ -283,7 +283,7 @@ const getStyles = (theme) => StyleSheet.create({
     fontSize: SIZES.xxl,
     fontWeight: 'bold',
     color: theme.text,
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
     textAlign: 'center',
   },
   emptySubtitle: {
@@ -299,8 +299,8 @@ const getStyles = (theme) => StyleSheet.create({
     ...SHADOWS.medium,
   },
   shopBtnGradient: {
-    paddingHorizontal: 32,
-    paddingVertical: 16,
+    paddingHorizontal: SPACING.xxxl,
+    paddingVertical: SPACING.lg,
     alignItems: 'center',
   },
   shopBtnText: {
@@ -311,15 +311,15 @@ const getStyles = (theme) => StyleSheet.create({
 
   // Cart Items
   listContainer: {
-    padding: 20,
+    padding: SPACING.xl,
     paddingBottom: 200,
   },
   card: {
     flexDirection: 'row',
     backgroundColor: theme.surface,
     borderRadius: RADIUS.xl,
-    padding: 16,
-    marginBottom: 16,
+    padding: SPACING.lg,
+    marginBottom: SPACING.lg,
     ...SHADOWS.medium,
     alignItems: 'center',
   },
@@ -327,7 +327,7 @@ const getStyles = (theme) => StyleSheet.create({
     width: 70,
     height: 70,
     borderRadius: RADIUS.lg,
-    marginRight: 16,
+    marginRight: SPACING.lg,
   },
   placeholderImage: {
     backgroundColor: theme.surfaceVariant,
@@ -341,7 +341,7 @@ const getStyles = (theme) => StyleSheet.create({
     fontSize: SIZES.md,
     fontWeight: '600',
     color: theme.text,
-    marginBottom: 4,
+    marginBottom: SPACING.xs,
   },
   category: {
     fontSize: SIZES.sm,
@@ -357,12 +357,12 @@ const getStyles = (theme) => StyleSheet.create({
     alignItems: 'flex-end',
     // 20 rather than 12 so the "+" hitSlop (6) and the remove hitSlop (4) still
     // leave a 10px gap between the two touch targets.
-    marginRight: 20,
+    marginRight: SPACING.xl,
   },
   quantityControls: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
   },
   quantityBtn: {
     width: 32,
@@ -430,19 +430,19 @@ const getStyles = (theme) => StyleSheet.create({
     left: 0,
     right: 0,
     backgroundColor: theme.surface,
-    padding: 20,
+    padding: SPACING.xl,
     ...SHADOWS.large,
     borderTopWidth: 1,
     borderTopColor: theme.border,
   },
   summary: {
-    marginBottom: 20,
+    marginBottom: SPACING.xl,
   },
   summaryRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
   },
   summaryLabel: {
     fontSize: SIZES.md,
@@ -456,8 +456,8 @@ const getStyles = (theme) => StyleSheet.create({
   totalRow: {
     borderTopWidth: 1,
     borderTopColor: theme.border,
-    paddingTop: 12,
-    marginTop: 8,
+    paddingTop: SPACING.md,
+    marginTop: SPACING.sm,
   },
   totalLabel: {
     fontSize: SIZES.lg,
@@ -472,7 +472,7 @@ const getStyles = (theme) => StyleSheet.create({
   checkoutBtn: {
     borderRadius: RADIUS.xl,
     overflow: 'hidden',
-    marginBottom: 12,
+    marginBottom: SPACING.md,
     ...SHADOWS.medium,
   },
   checkoutBtnGradient: {
@@ -487,7 +487,7 @@ const getStyles = (theme) => StyleSheet.create({
   clearBtn: {
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 12,
+    padding: SPACING.md,
     minHeight: TOUCH_TARGET,
   },
   clearBtnText: {

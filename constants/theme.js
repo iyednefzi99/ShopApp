@@ -106,13 +106,23 @@ export const SIZES = {
     xxxl: 32,
 };
 
+// A continuous 4px ramp. The previous scale jumped 8 -> 16 -> 24 -> 32 -> 48,
+// which left 12 and 20 — the two most common gaps in the app — with no token,
+// so screens hardcoded them and drifted. Every step below is a value the UI
+// actually uses.
+//
+// NOTE: md/lg/xl were renumbered when 12 and 20 were inserted (md was 16, lg
+// was 24, xl was 32). Call sites were remapped in the same commit to keep
+// rendered spacing identical.
 export const SPACING = {
     xs: 4,
     sm: 8,
-    md: 16,
-    lg: 24,
-    xl: 32,
-    xxl: 48,
+    md: 12,
+    lg: 16,
+    xl: 20,
+    xxl: 24,
+    xxxl: 32,
+    huge: 48,
 };
 
 // Typography lives in each screen's `getStyles(theme)` so that colors follow

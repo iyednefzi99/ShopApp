@@ -3,7 +3,7 @@ import { View, Text, FlatList, TouchableOpacity, StyleSheet, Dimensions } from '
 import { Ionicons } from '@expo/vector-icons';
 import { categories } from '../data/products';
 import { useTheme } from '../context/ThemeContext';
-import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, SPACING } from '../constants/theme';
 
 const { width } = Dimensions.get('window');
 
@@ -135,8 +135,8 @@ const getStyles = (theme) => StyleSheet.create({
   // Header
   header: {
     paddingTop: 50,
-    paddingHorizontal: 20,
-    paddingBottom: 20,
+    paddingHorizontal: SPACING.xl,
+    paddingBottom: SPACING.xl,
   },
   headerTitle: {
     fontSize: SIZES.xxxl,
@@ -146,17 +146,17 @@ const getStyles = (theme) => StyleSheet.create({
 
   // Filters
   filtersContainer: {
-    marginBottom: 20,
+    marginBottom: SPACING.xl,
   },
   filtersList: {
-    paddingHorizontal: 20,
+    paddingHorizontal: SPACING.xl,
   },
   filterChip: {
     backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    marginRight: 12,
+    paddingHorizontal: SPACING.lg,
+    paddingVertical: SPACING.sm,
+    marginRight: SPACING.md,
     minHeight: TOUCH_TARGET,
     justifyContent: 'center',
     borderWidth: 1,
@@ -178,12 +178,12 @@ const getStyles = (theme) => StyleSheet.create({
 
   // Grid
   gridContainer: {
-    padding: 20,
+    padding: SPACING.xl,
     paddingBottom: 100,
   },
   row: {
     justifyContent: 'space-between',
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
   },
   card: {
     flexDirection: 'column',
@@ -191,10 +191,10 @@ const getStyles = (theme) => StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
-    padding: 24,
+    padding: SPACING.xxl,
     ...SHADOWS.medium,
     flex: 1,
-    marginHorizontal: 4,
+    marginHorizontal: SPACING.xs,
     maxWidth: (width - 40 - 16) / 2,
     minHeight: 160,
     position: 'relative',
@@ -206,14 +206,14 @@ const getStyles = (theme) => StyleSheet.create({
     backgroundColor: theme.primary + '20',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   name: {
     fontSize: SIZES.md,
     fontWeight: '600',
     color: theme.text,
     textAlign: 'center',
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
   },
   arrow: {
     position: 'absolute',
@@ -236,14 +236,14 @@ const getStyles = (theme) => StyleSheet.create({
     paddingHorizontal: 40,
   },
   emptyIcon: {
-    marginBottom: 16,
+    marginBottom: SPACING.lg,
   },
   emptyText: {
     fontSize: SIZES.lg,
     fontWeight: '600',
     color: theme.text,
     textAlign: 'center',
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
   },
   emptySubtext: {
     fontSize: SIZES.md,

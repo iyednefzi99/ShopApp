@@ -9,7 +9,7 @@ import {
     Image,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, SPACING } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import { useUser } from '../context/UserContext';
 import { useCart } from '../context/CartContext';
@@ -156,16 +156,16 @@ const getStyles = (theme) => StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        paddingHorizontal: 16,
+        paddingHorizontal: SPACING.lg,
     },
     emptyIcon: {
-        marginBottom: 16,
+        marginBottom: SPACING.lg,
     },
     emptyTitle: {
         fontSize: SIZES.xl,
         fontWeight: '700',
         color: theme.text,
-        marginBottom: 8,
+        marginBottom: SPACING.sm,
         textAlign: 'center',
     },
     emptyDescription: {
@@ -176,13 +176,13 @@ const getStyles = (theme) => StyleSheet.create({
     emptyCta: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 8,
+        gap: SPACING.sm,
         backgroundColor: theme.primary,
         borderRadius: RADIUS.lg,
-        paddingHorizontal: 24,
+        paddingHorizontal: SPACING.xxl,
         minHeight: TOUCH_TARGET,
         justifyContent: 'center',
-        marginTop: 24,
+        marginTop: SPACING.xxl,
     },
     emptyCtaText: {
         color: '#fff',
@@ -190,28 +190,28 @@ const getStyles = (theme) => StyleSheet.create({
         fontWeight: '600',
     },
     header: {
-        paddingHorizontal: 16,
-        paddingTop: 16,
-        paddingBottom: 12,
+        paddingHorizontal: SPACING.lg,
+        paddingTop: SPACING.lg,
+        paddingBottom: SPACING.md,
     },
     title: {
         fontSize: SIZES.xl,
         fontWeight: '700',
         color: theme.text,
-        marginBottom: 4,
+        marginBottom: SPACING.xs,
     },
     count: {
         fontSize: SIZES.sm,
         color: theme.textSecondary,
     },
     listContent: {
-        paddingHorizontal: 16,
-        paddingBottom: 16,
+        paddingHorizontal: SPACING.lg,
+        paddingBottom: SPACING.lg,
     },
     productCard: {
         backgroundColor: theme.surface,
         borderRadius: RADIUS.lg,
-        marginBottom: 16,
+        marginBottom: SPACING.lg,
         overflow: 'hidden',
         ...SHADOWS.small,
     },
@@ -239,32 +239,32 @@ const getStyles = (theme) => StyleSheet.create({
         ...SHADOWS.small,
     },
     content: {
-        padding: 16,
+        padding: SPACING.lg,
     },
     productName: {
         fontSize: SIZES.md,
         fontWeight: '700',
         color: theme.text,
-        marginBottom: 4,
+        marginBottom: SPACING.xs,
     },
     category: {
         fontSize: SIZES.xs,
         color: theme.primary,
         fontWeight: '600',
-        marginBottom: 8,
+        marginBottom: SPACING.sm,
     },
     description: {
         fontSize: SIZES.sm,
         color: theme.textSecondary,
-        marginBottom: 12,
+        marginBottom: SPACING.md,
         lineHeight: 18,
     },
     footer: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginBottom: 12,
-        paddingBottom: 12,
+        marginBottom: SPACING.md,
+        paddingBottom: SPACING.md,
         borderBottomWidth: 1,
         borderBottomColor: theme.border,
     },
@@ -274,7 +274,7 @@ const getStyles = (theme) => StyleSheet.create({
         color: theme.primary,
     },
     detailsButton: {
-        paddingHorizontal: 12,
+        paddingHorizontal: SPACING.md,
         paddingVertical: 6,
         minHeight: TOUCH_TARGET,
         justifyContent: 'center',
@@ -293,9 +293,9 @@ const getStyles = (theme) => StyleSheet.create({
         justifyContent: 'center',
         backgroundColor: theme.primary,
         borderRadius: RADIUS.md,
-        paddingVertical: 12,
+        paddingVertical: SPACING.md,
         minHeight: TOUCH_TARGET,
-        gap: 8,
+        gap: SPACING.sm,
     },
     addToCartText: {
         color: 'white',

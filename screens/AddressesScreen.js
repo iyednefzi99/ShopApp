@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET } from '../constants/theme';
+import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, SPACING } from '../constants/theme';
 import { useUser } from '../context/UserContext';
 import { useTheme } from '../context/ThemeContext';
 
@@ -105,14 +105,14 @@ const getStyles = (theme) => StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: theme.background,
-        paddingHorizontal: 16,
-        paddingTop: 16,
+        paddingHorizontal: SPACING.lg,
+        paddingTop: SPACING.lg,
     },
     titleRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 8,
-        marginBottom: 16,
+        gap: SPACING.sm,
+        marginBottom: SPACING.lg,
     },
     title: {
         fontSize: SIZES.xl,
@@ -122,15 +122,15 @@ const getStyles = (theme) => StyleSheet.create({
     addressCard: {
         backgroundColor: theme.surface,
         borderRadius: RADIUS.lg,
-        padding: 16,
-        marginBottom: 12,
+        padding: SPACING.lg,
+        marginBottom: SPACING.md,
         ...SHADOWS.small,
     },
     addressHeader: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'flex-start',
-        marginBottom: 12,
+        marginBottom: SPACING.md,
     },
     label: {
         fontSize: SIZES.lg,
@@ -140,8 +140,8 @@ const getStyles = (theme) => StyleSheet.create({
     },
     defaultBadge: {
         backgroundColor: `${theme.primary}20`,
-        paddingVertical: 4,
-        paddingHorizontal: 8,
+        paddingVertical: SPACING.xs,
+        paddingHorizontal: SPACING.sm,
         borderRadius: RADIUS.md,
     },
     defaultBadgeText: {
@@ -163,7 +163,7 @@ const getStyles = (theme) => StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 6,
-        marginBottom: 12,
+        marginBottom: SPACING.md,
     },
     phoneText: {
         fontSize: SIZES.sm,
@@ -171,9 +171,9 @@ const getStyles = (theme) => StyleSheet.create({
     },
     actionButtons: {
         flexDirection: 'row',
-        gap: 8,
-        marginTop: 12,
-        paddingTop: 12,
+        gap: SPACING.sm,
+        marginTop: SPACING.md,
+        paddingTop: SPACING.md,
         borderTopWidth: 1,
         borderTopColor: theme.border,
     },
@@ -218,7 +218,7 @@ const getStyles = (theme) => StyleSheet.create({
         minHeight: TOUCH_TARGET,
         alignItems: 'center',
         justifyContent: 'center',
-        marginTop: 12,
+        marginTop: SPACING.md,
     },
     addButtonText: {
         fontSize: SIZES.md,

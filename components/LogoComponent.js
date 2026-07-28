@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { View, Image, Text, StyleSheet } from 'react-native';
-import { SIZES } from '../constants/theme';
+import { SIZES, SPACING } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 
 export const LogoSmall = ({ size = 'small' }) => {
@@ -71,13 +71,13 @@ const getStyles = (theme) => StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        paddingHorizontal: 12,
+        paddingHorizontal: SPACING.md,
     },
     headerLogo: {
         width: 28,
         height: 28,
         resizeMode: 'contain',
-        marginRight: 8,
+        marginRight: SPACING.sm,
     },
     appName: {
         fontSize: SIZES.lg,
@@ -93,13 +93,13 @@ const getStyles = (theme) => StyleSheet.create({
         width: 80,
         height: 80,
         resizeMode: 'contain',
-        marginBottom: 16,
+        marginBottom: SPACING.lg,
     },
     largeAppName: {
         fontSize: SIZES.xxxl,
         fontWeight: '700',
         color: theme.primary,
-        marginBottom: 8,
+        marginBottom: SPACING.sm,
         letterSpacing: 0.5,
     },
     tagline: {

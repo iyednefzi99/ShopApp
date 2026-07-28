@@ -33,7 +33,14 @@ const arg = (flag, dflt) => {
 const PORT = Number(arg('--port', process.env.SHOPAPP_PORT || 8090));
 const OUT = path.resolve(arg('--out', path.join(PROJECT, 'screenshots')));
 const KEEP = argv.includes('--keep');
-const FLOWS = argv.filter((a) => !a.startsWith('--') && !/^\d+$/.test(a));
+// Flags that take a value: skip both the flag and its argument, otherwise the
+// value (e.g. an --out path) gets mistaken for a flow name and nothing runs.
+const VALUE_FLAGS = new Set(['--port', '--out']);
+const FLOWS = argv.filter((a, i) => {
+  if (a.startsWith('--')) return false;
+  if (i > 0 && VALUE_FLAGS.has(argv[i - 1])) return false;
+  return true;
+});
 const URL = `http://localhost:${PORT}`;
 
 const wanted = (f) => FLOWS.length === 0 || FLOWS.includes(f);
