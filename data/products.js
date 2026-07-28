@@ -124,7 +124,7 @@ export const products = [
   },
 
   {
-    id: '7',
+    id: '101',
     nom: 'MacBook Pro 16"',
     prix: 2499,
     categorie: 'Électronique',
@@ -132,7 +132,7 @@ export const products = [
     image: 'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=400&fit=crop',
   },
   {
-    id: '8',
+    id: '102',
     nom: 'Wacom Intuos S',
     prix: 199,
     categorie: 'Électronique',
@@ -140,7 +140,7 @@ export const products = [
     image: 'https://images.unsplash.com/photo-1587614295999-6c1bd5ad9376?w=400&h=400&fit=crop',
   },
   {
-    id: '9',
+    id: '103',
     nom: 'Robe d\'été Zara',
     prix: 59,
     categorie: 'Vêtements',
@@ -148,7 +148,7 @@ export const products = [
     image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=400&fit=crop',
   },
   {
-    id: '10',
+    id: '104',
     nom: 'Nike Air Max 270',
     prix: 149,
     categorie: 'Vêtements',
@@ -156,7 +156,7 @@ export const products = [
     image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=400&fit=crop',
   },
   {
-    id: '11',
+    id: '105',
     nom: 'Ceinture Gucci',
     prix: 450,
     categorie: 'Accessoires',
@@ -164,7 +164,7 @@ export const products = [
     image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop',
   },
   {
-    id: '12',
+    id: '106',
     nom: 'Lunettes Ray-Ban Aviator',
     prix: 189,
     categorie: 'Accessoires',
@@ -172,7 +172,7 @@ export const products = [
     image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=400&fit=crop',
   },
   {
-    id: '13',
+    id: '107',
     nom: 'Nespresso VertuoPlus',
     prix: 299,
     categorie: 'Maison',
@@ -180,7 +180,7 @@ export const products = [
     image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=400&fit=crop',
   },
   {
-    id: '14',
+    id: '108',
     nom: 'Roomba i7+',
     prix: 899,
     categorie: 'Maison',
@@ -188,7 +188,7 @@ export const products = [
     image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop',
   },
   {
-    id: '15',
+    id: '109',
     nom: 'Vélo électrique VanMoof',
     prix: 2499,
     categorie: 'Sport',
@@ -265,7 +265,7 @@ export const products = [
     prix: 279,
     categorie: 'Électronique',
     description: 'Écouteurs sans fil avec réduction de bruit adaptative et audio spatial.',
-    image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c4b5c?w=400&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=400&h=400&fit=crop',
   },
   {
     id: '25',
@@ -564,14 +564,6 @@ export const products = [
     image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&h=400&fit=crop',
   },
   {
-    id: '63',
-    nom: 'Machine à Café De\'Longhi',
-    prix: 799,
-    categorie: 'Maison',
-    description: 'Machine à café automatique De\'Longhi avec broyeur intégré.',
-    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=400&fit=crop',
-  },
-  {
     id: '64',
     nom: 'Réfrigérateur Samsung Family Hub',
     prix: 2499,
@@ -732,36 +724,12 @@ export const products = [
     image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400&h=400&fit=crop',
   },
   {
-    id: '84',
-    nom: 'Parfum Chanel N°5',
-    prix: 129,
-    categorie: 'Beauté',
-    description: 'Parfum iconique Chanel N°5, eau de parfum 100ml.',
-    image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400&h=400&fit=crop',
-  },
-  {
     id: '85',
     nom: 'Sérum Vitamin C La Prairie',
     prix: 299,
     categorie: 'Beauté',
     description: 'Sérum anti-âge La Prairie avec vitamine C pure.',
     image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop',
-  },
-  {
-    id: '86',
-    nom: 'Fond de Teint Fenty Beauty',
-    prix: 39,
-    categorie: 'Beauté',
-    description: 'Fond de teint Fenty Beauty avec 50 teintes pour tous les tons.',
-    image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=400&fit=crop',
-  },
-  {
-    id: '87',
-    nom: 'Café Arabica Ethiopien',
-    prix: 24,
-    categorie: 'Alimentation',
-    description: 'Café en grains arabica d\'Éthiopie, torréfaction artisanale.',
-    image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=400&h=400&fit=crop',
   },
   {
     id: '88',
