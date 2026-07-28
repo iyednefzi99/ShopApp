@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useProducts } from '../context/ProductsContext';
@@ -25,7 +25,18 @@ const ICONS = {
   'Voyage': 'airplane-outline',
 };
 
-const FILTERS = ['Tous', 'Électronique', 'Mode', 'Maison', 'Sport & Loisirs', 'Nouveau'];
+// Chaque filtre déclare les catégories qu'il regroupe. Le catalogue vient
+// désormais de l'API, dont l'offre est plus étroite que celle du catalogue
+// local : plusieurs de ces catégories peuvent ne pas exister à l'exécution.
+// Les filtres sont donc dérivés de ce qui est réellement présent, pour ne
+// jamais proposer un filtre qui mène à un écran vide.
+const FILTER_GROUPS = {
+  'Électronique': ['Électronique'],
+  'Mode': ['Vêtements', 'Accessoires', 'Beauté'],
+  'Maison': ['Maison', 'Alimentation'],
+  'Sport & Loisirs': ['Sport', 'Livres'],
+  'Nouveau': ['Jardinage', 'Animaux', 'Bricolage', 'Auto-Moto', 'Enfants', 'Voyage'],
+};
 
 export default function CategoriesScreen({ navigation }) {
   const [selectedFilter, setSelectedFilter] = useState('Tous');
@@ -33,18 +44,27 @@ export default function CategoriesScreen({ navigation }) {
   const { currentTheme } = useTheme();
   const styles = getStyles(currentTheme);
 
-  const filteredCategories = selectedFilter === 'Tous'
-    ? categories
-    : selectedFilter === 'Nouveau'
-      ? ['Jardinage', 'Animaux', 'Bricolage', 'Auto-Moto', 'Enfants', 'Voyage']
-        .filter(cat => categories.includes(cat))
-      : categories.filter(cat => {
-        if (selectedFilter === 'Électronique') return cat === 'Électronique';
-        if (selectedFilter === 'Mode') return ['Vêtements', 'Accessoires', 'Beauté'].includes(cat);
-        if (selectedFilter === 'Maison') return ['Maison', 'Alimentation'].includes(cat);
-        if (selectedFilter === 'Sport & Loisirs') return ['Sport', 'Livres'].includes(cat);
-        return true;
-      });
+  const filters = useMemo(
+    () => [
+      'Tous',
+      ...Object.keys(FILTER_GROUPS).filter(name =>
+        FILTER_GROUPS[name].some(cat => categories.includes(cat))
+      ),
+    ],
+    [categories]
+  );
+
+  // Le catalogue peut changer sous les pieds (bascule API -> cache -> local),
+  // ce qui peut retirer le filtre actif et bloquer l'écran sur une liste vide.
+  useEffect(() => {
+    if (!filters.includes(selectedFilter)) setSelectedFilter('Tous');
+  }, [filters, selectedFilter]);
+
+  const filteredCategories = useMemo(() => {
+    if (selectedFilter === 'Tous') return categories;
+    const group = FILTER_GROUPS[selectedFilter] || [];
+    return categories.filter(cat => group.includes(cat));
+  }, [categories, selectedFilter]);
 
   return (
     <View style={styles.container}>
@@ -54,7 +74,7 @@ export default function CategoriesScreen({ navigation }) {
       {/* Filters */}
       <View style={styles.filtersContainer}>
         <FlatList
-          data={FILTERS}
+          data={filters}
           horizontal
           showsHorizontalScrollIndicator={false}
           keyExtractor={item => item}

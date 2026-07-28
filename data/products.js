@@ -837,4 +837,7 @@ export const products = [
   },
 ];
 
-export const categories = [...new Set(products.map(p => p.categorie))];
+// NOTE : pas d'export `categories` ici. La liste des catégories est dérivée du
+// catalogue actif (API, cache ou fallback local) par ProductsContext ; un export
+// statique refléterait uniquement le catalogue embarqué et contredirait donc
+// l'écran affiché dès que l'app tourne sur le catalogue distant.

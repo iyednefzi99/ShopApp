@@ -34,6 +34,27 @@ const CATEGORY_FR = {
   vehicle: 'Auto-Moto',
 };
 
+// Ordre d'affichage canonique des catégories. Sans lui, l'ordre dépend de
+// l'ordre des produits renvoyés par l'API et change d'un chargement à l'autre.
+// Inclut aussi les catégories qui n'existent que dans le catalogue local.
+export const CATEGORY_ORDER = [
+  'Électronique',
+  'Vêtements',
+  'Accessoires',
+  'Maison',
+  'Sport',
+  'Beauté',
+  'Alimentation',
+  'Auto-Moto',
+  'Livres',
+  'Jardinage',
+  'Animaux',
+  'Bricolage',
+  'Enfants',
+  'Voyage',
+  'Divers',
+];
+
 const toAppProduct = (p) => ({
   // Préfixe pour ne pas entrer en collision avec les ids du catalogue local :
   // favoris et panier persistés en AsyncStorage référencent ces ids.

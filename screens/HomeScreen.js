@@ -275,7 +275,10 @@ export default function HomeScreen({ navigation }) {
               </View>
             </View>
 
-            {source === 'local' && !loading && (
+            {/* 'cache' = dernier catalogue distant connu, 'local' = catalogue
+                embarqué. Les deux sont hors ligne, mais le second est figé et
+                bien plus ancien, d'où deux messages distincts. */}
+            {(source === 'local' || source === 'cache') && !loading && (
               <View style={styles.offlineNotice} accessibilityRole="alert">
                 <Ionicons
                   name="cloud-offline-outline"
@@ -283,7 +286,9 @@ export default function HomeScreen({ navigation }) {
                   color={currentTheme.textSecondary}
                 />
                 <Text style={styles.offlineNoticeText}>
-                  Catalogue hors ligne — tirez pour réessayer
+                  {source === 'cache'
+                    ? 'Catalogue en cache — tirez pour actualiser'
+                    : 'Catalogue hors ligne — tirez pour réessayer'}
                 </Text>
               </View>
             )}
