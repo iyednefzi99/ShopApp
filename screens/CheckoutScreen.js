@@ -16,9 +16,11 @@ export default function CheckoutScreen({ navigation }) {
   const { currentTheme } = useTheme();
   const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
   const [loading, setLoading] = useState(false);
+  // Prices are TTC (as displayed in the catalogue and the cart), so the total
+  // matches what the cart announced; the VAT line is informative ("dont TVA").
   const subtotal = getTotal();
-  const taxAmount = +(subtotal * 0.2).toFixed(2);
-  const totalAmount = +(subtotal + taxAmount).toFixed(2);
+  const taxAmount = +(subtotal - subtotal / 1.2).toFixed(2);
+  const totalAmount = +subtotal.toFixed(2);
 
   const defaultPayment = getDefaultPaymentMethod();
   const defaultAddress = getDefaultAddress();
@@ -73,7 +75,7 @@ export default function CheckoutScreen({ navigation }) {
             <Text style={styles.subtitle}>{cartItems.length} article{cartItems.length > 1 ? 's' : ''} dans votre panier</Text>
           </View>
           <View style={styles.headerIconBox}>
-            <Ionicons name="receipt-outline" size={24} color={currentTheme.surface} />
+            <Ionicons name="receipt-outline" size={24} color={currentTheme.textPrimary} />
           </View>
         </View>
         <View style={styles.headerTag}>
@@ -152,6 +154,7 @@ export default function CheckoutScreen({ navigation }) {
         ) : (
           <TouchableOpacity
             style={styles.addPaymentBtn}
+            onPress={() => navigation.getParent?.()?.navigate('Profil', { screen: 'Payment' })}
             accessibilityRole="button"
             accessibilityLabel="Ajouter un moyen de paiement"
           >
@@ -183,6 +186,7 @@ export default function CheckoutScreen({ navigation }) {
         ) : (
           <TouchableOpacity
             style={styles.addAddressBtn}
+            onPress={() => navigation.getParent?.()?.navigate('Profil', { screen: 'Addresses' })}
             accessibilityRole="button"
             accessibilityLabel="Ajouter une adresse"
           >
@@ -201,7 +205,7 @@ export default function CheckoutScreen({ navigation }) {
             <Text style={styles.summaryValue}>{subtotal.toFixed(2)} €</Text>
           </View>
           <View style={styles.summaryRow}>
-            <Text style={styles.summaryLabel}>TVA (20%)</Text>
+            <Text style={styles.summaryLabel}>Dont TVA (20%)</Text>
             <Text style={styles.summaryValue}>{taxAmount.toFixed(2)} €</Text>
           </View>
           <View style={styles.summaryRow}>
@@ -230,10 +234,10 @@ export default function CheckoutScreen({ navigation }) {
             style={styles.confirmBtnGradient}
           >
             {loading ? (
-              <ActivityIndicator size="small" color={currentTheme.surface} />
+              <ActivityIndicator size="small" color={currentTheme.textPrimary} />
             ) : (
               <View style={styles.confirmBtnContent}>
-                <Ionicons name="checkmark-circle-outline" size={20} color={currentTheme.surface} />
+                <Ionicons name="checkmark-circle-outline" size={20} color={currentTheme.textPrimary} />
                 <Text style={styles.confirmBtnText}>Confirmer la commande</Text>
               </View>
             )}

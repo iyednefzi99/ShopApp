@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -11,32 +11,33 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { SIZES, SHADOWS, RADIUS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
+import { useUser } from '../context/UserContext';
 
-export default function SettingsScreen() {
+export default function SettingsScreen({ navigation }) {
   const { isDarkMode, toggleTheme, currentTheme } = useTheme();
-
-  const [settings, setSettings] = useState({
-    notifications: true,
-    newsletter: false,
-    biometric: true,
-  });
+  // Settings live in UserContext so the notifications toggle really gates the
+  // toasts (ToastContext reads the same object) and survives an app restart.
+  const { settings, updateSettings, logout } = useUser();
 
   const styles = getStyles(currentTheme);
 
   const handleToggle = (key, value) => {
-    setSettings({ ...settings, [key]: value });
+    updateSettings({ [key]: value });
   };
 
   const handleLogout = () => {
     Alert.alert(
       'Déconnexion',
-      'Êtes-vous sûr de vouloir vous déconnecter?',
+      'Êtes-vous sûr de vouloir vous déconnecter ? Vos données locales (commandes, favoris, adresses) seront effacées.',
       [
         { text: 'Annuler', style: 'cancel' },
         {
           text: 'Déconnexion',
           style: 'destructive',
-          onPress: () => {},
+          onPress: async () => {
+            await logout();
+            navigation.popToTop();
+          },
         },
       ]
     );
@@ -109,6 +110,32 @@ export default function SettingsScreen() {
                 value={isDarkMode}
                 onValueChange={toggleTheme}
                 accessibilityLabel="Mode sombre"
+              />
+            }
+          />
+          <SettingRow
+            icon="mail-unread-outline"
+            label="Newsletter"
+            control={
+              <Switch
+                trackColor={{ false: currentTheme.border, true: currentTheme.primary }}
+                thumbColor={settings.newsletter ? currentTheme.surface : currentTheme.background}
+                value={settings.newsletter}
+                onValueChange={(value) => handleToggle('newsletter', value)}
+                accessibilityLabel="Newsletter"
+              />
+            }
+          />
+          <SettingRow
+            icon="finger-print-outline"
+            label="Connexion biométrique"
+            control={
+              <Switch
+                trackColor={{ false: currentTheme.border, true: currentTheme.primary }}
+                thumbColor={settings.biometric ? currentTheme.surface : currentTheme.background}
+                value={settings.biometric}
+                onValueChange={(value) => handleToggle('biometric', value)}
+                accessibilityLabel="Connexion biométrique"
               />
             }
           />
@@ -200,7 +227,7 @@ export default function SettingsScreen() {
         accessibilityLabel="Déconnexion"
       >
         <View style={styles.logoutContent}>
-          <Ionicons name="log-out-outline" size={18} color={currentTheme.error || currentTheme.error} />
+          <Ionicons name="log-out-outline" size={18} color={currentTheme.error} />
           <Text style={styles.logoutText}>Déconnexion</Text>
         </View>
       </TouchableOpacity>

@@ -20,3 +20,6 @@ yarn-error.*
 
 # Screenshots from .claude/skills/run-shopapp/driver.mjs
 screenshots/
+
+# IDE
+.idea/

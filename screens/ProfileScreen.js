@@ -16,6 +16,11 @@ export default function ProfileScreen({ navigation }) {
   const { currentTheme } = useTheme();
   const styles = getStyles(currentTheme);
 
+  // `user` is briefly null while the context reloads (first launch, logout).
+  if (!user) {
+    return <View style={styles.container} />;
+  }
+
   const actions = [
     {
       icon: 'create-outline',

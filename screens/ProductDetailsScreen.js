@@ -24,9 +24,7 @@ export default function ProductDetailsScreen({ route, navigation }) {
   const handleAddToCart = async () => {
     setLoadingCart(true);
     try {
-      for (let i = 0; i < quantity; i++) {
-        addToCart(product);
-      }
+      addToCart(product, quantity);
       showSuccess(`${quantity} x ${product.nom} ajouté(s) au panier`);
       setQuantity(1);
     } finally {
@@ -37,9 +35,7 @@ export default function ProductDetailsScreen({ route, navigation }) {
   const handleOrderNow = async () => {
     setLoadingOrder(true);
     try {
-      for (let i = 0; i < quantity; i++) {
-        addToCart(product);
-      }
+      addToCart(product, quantity);
       showSuccess(`${quantity} x ${product.nom} ajouté(s), direction le panier`);
       setQuantity(1);
       const tabNavigation = navigation.getParent?.();
@@ -189,10 +185,10 @@ export default function ProductDetailsScreen({ route, navigation }) {
             >
               <View style={styles.btnContent}>
                 {loadingCart ? (
-                  <ActivityIndicator size="small" color={currentTheme.surface} />
+                  <ActivityIndicator size="small" color={currentTheme.textPrimary} />
                 ) : (
                   <>
-                    <Ionicons name="cart" size={20} color={currentTheme.surface} />
+                    <Ionicons name="cart" size={20} color={currentTheme.textPrimary} />
                     <Text style={styles.btnText}>Ajouter au panier</Text>
                   </>
                 )}
@@ -216,10 +212,10 @@ export default function ProductDetailsScreen({ route, navigation }) {
             >
               <View style={styles.btnContent}>
                 {loadingOrder ? (
-                  <ActivityIndicator size="small" color={currentTheme.surface} />
+                  <ActivityIndicator size="small" color={currentTheme.textPrimary} />
                 ) : (
                   <>
-                    <Ionicons name="flash" size={20} color={currentTheme.surface} />
+                    <Ionicons name="flash" size={20} color={currentTheme.textPrimary} />
                     <Text style={styles.btnText}>Commander maintenant</Text>
                   </>
                 )}
@@ -247,7 +243,7 @@ const getStyles = (theme) => StyleSheet.create({
     resizeMode: 'cover',
   },
   placeholderImage: {
-    backgroundColor: '#E8E6F0',
+    backgroundColor: theme.surfaceVariant,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -262,7 +258,7 @@ const getStyles = (theme) => StyleSheet.create({
     position: 'absolute',
     top: 16,
     right: 16,
-    backgroundColor: 'rgba(99, 102, 241, 0.9)',
+    backgroundColor: theme.primaryDark + 'E6',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: RADIUS.xl,

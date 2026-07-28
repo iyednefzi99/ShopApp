@@ -204,22 +204,20 @@ async function drive() {
     await goTab('Accueil');
   }
 
-  // NOTE: react-native-web@0.21 drops this app's accessibilityLabel /
-  // accessibilityRole props entirely — the DOM has 0 [aria-label] and 0
-  // [role=button]. Touchables are plain div[tabindex="0"], so everything
-  // below selects on visible text, not a11y attributes.
+  // Product cards carry aria-label "<nom>, <prix> euros, <cat>" but are NOT
+  // role=button on web (that role is dropped to avoid nesting the favourite /
+  // Ajouter buttons inside a button), so match the label, not the role.
   // react-navigation keeps inactive tab screens MOUNTED (just hidden), so a
-  // bare .first() can resolve to a card on a background screen and hang
+  // bare .first() can resolve to a control on a background screen and hang
   // forever waiting for it to become visible. Always scope with visible=true.
-  const cards = () =>
-    page.locator('div[tabindex="0"]').filter({ hasText: '€' }).locator('visible=true');
+  const visible = (l) => l.locator('visible=true');
 
   if (wanted('product')) {
-    const card = cards().first();
+    const card = visible(page.locator('[aria-label*=" euros,"]')).first();
     await card.waitFor({ timeout: 20000 });
-    log('opening product: ' + (await card.innerText()).replace(/\s+/g, ' ').trim());
+    log('opening product: ' + (await card.getAttribute('aria-label')));
     // Click the image band near the top: the card's own "Ajouter" button is a
-    // nested tabindex div and a centre click would land on it instead.
+    // nested <button> and a centre click would land on it instead.
     await card.click({ position: { x: 60, y: 40 } });
     await page.waitForTimeout(2200);
     await shot('05-product-detail');
@@ -227,8 +225,9 @@ async function drive() {
   }
 
   if (wanted('cart')) {
-    const add = page.getByText('Ajouter', { exact: true }).locator('visible=true').first();
+    const add = visible(page.getByRole('button', { name: /^Ajouter .+ au panier$/ })).first();
     await add.waitFor({ timeout: 20000 });
+    log('adding to cart: ' + (await add.getAttribute('aria-label')));
     await add.click();
     await page.waitForTimeout(1400);
     await shot('06-toast-added');

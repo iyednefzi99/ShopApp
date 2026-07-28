@@ -1,11 +1,10 @@
 import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { View, Image, Text } from 'react-native';
-
-import { COLORS } from './constants/theme';
+import { StatusBar } from 'expo-status-bar';
 
 import { CartProvider, useCart } from './context/CartContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
@@ -34,10 +33,15 @@ import { UserProvider } from './context/UserContext';
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
-const defaultStackOptions = {
-  headerStyle: { backgroundColor: COLORS.primary },
-  headerTintColor: '#fff',
-  headerTitleAlign: 'center',
+// Options are built from the active palette so headers follow dark mode
+// (the old static COLORS version left light-indigo headers on dark screens).
+const useStackOptions = () => {
+  const { currentTheme } = useTheme();
+  return {
+    headerStyle: { backgroundColor: currentTheme.primaryDark },
+    headerTintColor: '#fff',
+    headerTitleAlign: 'center',
+  };
 };
 
 const HeaderWithLogo = ({ title }) => (
@@ -64,7 +68,7 @@ const HeaderWithLogo = ({ title }) => (
 
 function HomeStack() {
   return (
-    <Stack.Navigator screenOptions={defaultStackOptions}>
+    <Stack.Navigator screenOptions={useStackOptions()}>
       <Stack.Screen
         name='Home'
         component={HomeScreen}
@@ -78,7 +82,7 @@ function HomeStack() {
 
 function CategoriesStack() {
   return (
-    <Stack.Navigator screenOptions={defaultStackOptions}>
+    <Stack.Navigator screenOptions={useStackOptions()}>
       <Stack.Screen name='Categories' component={CategoriesScreen} options={{ title: 'Catégories' }} />
       <Stack.Screen name='CategoryProducts' component={CategoryProductsScreen} options={({ route }) => ({ title: route.params?.categorie })} />
       <Stack.Screen name='CategoryProductDetails' component={ProductDetailsScreen} options={{ title: 'Détail produit' }} />
@@ -88,7 +92,7 @@ function CategoriesStack() {
 
 function CartStack() {
   return (
-    <Stack.Navigator screenOptions={defaultStackOptions}>
+    <Stack.Navigator screenOptions={useStackOptions()}>
       <Stack.Screen name='Cart' component={CartScreen} options={{ title: 'Mon Panier' }} />
       <Stack.Screen name='CartCheckout' component={CheckoutScreen} options={{ title: 'Paiement' }} />
     </Stack.Navigator>
@@ -97,7 +101,7 @@ function CartStack() {
 
 function ProfileStack() {
   return (
-    <Stack.Navigator screenOptions={defaultStackOptions}>
+    <Stack.Navigator screenOptions={useStackOptions()}>
       <Stack.Screen name='Profile' component={ProfileScreen} options={{ title: 'Mon Profil' }} />
       <Stack.Screen name='Settings' component={SettingsScreen} options={{ title: 'Paramètres' }} />
       <Stack.Screen name='EditProfile' component={EditProfileScreen} options={{ title: 'Modifier le profil' }} />
@@ -111,14 +115,23 @@ function ProfileStack() {
 
 function MainTabs() {
   const { getTotalItems } = useCart();
+  const { currentTheme } = useTheme();
   const cartCount = getTotalItems();
 
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarActiveTintColor: COLORS.primary,
-        tabBarInactiveTintColor: COLORS.textSecondary,
+        tabBarActiveTintColor: currentTheme.primary,
+        tabBarInactiveTintColor: currentTheme.textMuted,
+        tabBarStyle: {
+          backgroundColor: currentTheme.surface,
+          borderTopColor: currentTheme.border,
+        },
+        tabBarBadgeStyle: {
+          backgroundColor: currentTheme.secondary,
+          color: '#fff',
+        },
         tabBarIcon: ({ focused, color, size }) => {
           const icons = {
             Accueil: focused ? 'home' : 'home-outline',
@@ -147,10 +160,27 @@ function MainTabs() {
 
 function AppContent() {
   const { toasts } = useToastNotification();
+  const { isDarkMode, currentTheme } = useTheme();
+
+  // Align the navigator's own colors (screen background, header text fallback)
+  // with the active palette so screen transitions don't flash the wrong theme.
+  const navTheme = {
+    ...(isDarkMode ? DarkTheme : DefaultTheme),
+    colors: {
+      ...(isDarkMode ? DarkTheme : DefaultTheme).colors,
+      primary: currentTheme.primary,
+      background: currentTheme.background,
+      card: currentTheme.surface,
+      text: currentTheme.text,
+      border: currentTheme.border,
+    },
+  };
 
   return (
     <>
-      <NavigationContainer>
+      {/* Headers are indigo in both themes, so light (white) icons always fit. */}
+      <StatusBar style="light" />
+      <NavigationContainer theme={navTheme}>
         <MainTabs />
       </NavigationContainer>
       <ToastContainer toasts={toasts} />

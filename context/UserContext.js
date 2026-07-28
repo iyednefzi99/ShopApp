@@ -119,6 +119,7 @@ export function UserProvider({ children }) {
                 joinDate: 'Juin 2024',
                 avatar: 'AB',
             });
+        } finally {
             setLoading(false);
         }
     };
@@ -179,6 +180,59 @@ export function UserProvider({ children }) {
         return favorites.some(fav => fav.id === productId);
     };
 
+    const addPaymentMethod = async (method) => {
+        try {
+            const newMethods = [
+                ...paymentMethods,
+                { id: Date.now(), default: paymentMethods.length === 0, ...method },
+            ];
+            setPaymentMethods(newMethods);
+            await AsyncStorage.setItem('userPaymentMethods', JSON.stringify(newMethods));
+        } catch (error) {
+            // ignore
+        }
+    };
+
+    const removePaymentMethod = async (methodId) => {
+        try {
+            let newMethods = paymentMethods.filter(pm => pm.id !== methodId);
+            // Never leave the list without a default card.
+            if (newMethods.length > 0 && !newMethods.some(pm => pm.default)) {
+                newMethods = newMethods.map((pm, i) => (i === 0 ? { ...pm, default: true } : pm));
+            }
+            setPaymentMethods(newMethods);
+            await AsyncStorage.setItem('userPaymentMethods', JSON.stringify(newMethods));
+        } catch (error) {
+            // ignore
+        }
+    };
+
+    const addAddress = async (address) => {
+        try {
+            const newAddresses = [
+                ...addresses,
+                { id: Date.now(), default: addresses.length === 0, ...address },
+            ];
+            setAddresses(newAddresses);
+            await AsyncStorage.setItem('userAddresses', JSON.stringify(newAddresses));
+        } catch (error) {
+            // ignore
+        }
+    };
+
+    const removeAddress = async (addressId) => {
+        try {
+            let newAddresses = addresses.filter(addr => addr.id !== addressId);
+            if (newAddresses.length > 0 && !newAddresses.some(addr => addr.default)) {
+                newAddresses = newAddresses.map((addr, i) => (i === 0 ? { ...addr, default: true } : addr));
+            }
+            setAddresses(newAddresses);
+            await AsyncStorage.setItem('userAddresses', JSON.stringify(newAddresses));
+        } catch (error) {
+            // ignore
+        }
+    };
+
     const getDefaultPaymentMethod = () => {
         return paymentMethods.find(pm => pm.default) || paymentMethods[0];
     };
@@ -195,17 +249,17 @@ export function UserProvider({ children }) {
             await AsyncStorage.removeItem('userPaymentMethods');
             await AsyncStorage.removeItem('userAddresses');
             await AsyncStorage.removeItem('appSettings');
-            setUser(null);
             setOrders([]);
             setFavorites([]);
-            setPaymentMethods([]);
-            setAddresses([]);
             setSettings({
                 notifications: true,
                 darkMode: false,
                 newsletter: false,
                 biometric: true,
             });
+            // Screens read `user`, `paymentMethods` and `addresses` without null
+            // guards, so recreate the demo defaults instead of leaving them empty.
+            await loadUserData();
         } catch (error) {
             // ignore
         }
@@ -227,6 +281,10 @@ export function UserProvider({ children }) {
                 addToFavorites,
                 removeFromFavorites,
                 isFavorite,
+                addPaymentMethod,
+                removePaymentMethod,
+                addAddress,
+                removeAddress,
                 getDefaultPaymentMethod,
                 getDefaultAddress,
                 logout,

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET } from '../constants/theme';
@@ -6,19 +6,31 @@ import { useUser } from '../context/UserContext';
 import { useTheme } from '../context/ThemeContext';
 
 export default function PaymentScreen() {
-    const { paymentMethods } = useUser();
+    // Read straight from the context: a local copy would drop the AsyncStorage
+    // persistence and miss the async initial load.
+    const { paymentMethods: cards, removePaymentMethod, addPaymentMethod, user } = useUser();
     const { currentTheme } = useTheme();
     const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
-    const [cards, setCards] = useState(paymentMethods);
-    const defaultCard = cards.find(card => card.default)?.id || 1;
+    const defaultCard = cards.find(card => card.default)?.id;
+
+    // Demo app: no real payment form, so "add" creates a sample card.
+    const handleAdd = () => {
+        const last4 = String(Math.floor(1000 + Math.random() * 9000));
+        addPaymentMethod({
+            number: `•••• •••• •••• ${last4}`,
+            holder: user?.name || 'Titulaire',
+            expiry: '09/28',
+            type: Math.random() < 0.5 ? 'Mastercard' : 'Visa',
+        });
+    };
 
     const handleDelete = (id) => {
-        Alert.alert('Supprimer', 'Êtes-vous sûr?', [
+        Alert.alert('Supprimer', 'Êtes-vous sûr de vouloir supprimer cette carte ?', [
             { text: 'Annuler', style: 'cancel' },
             {
                 text: 'Supprimer',
                 style: 'destructive',
-                onPress: () => setCards(cards.filter(c => c.id !== id)),
+                onPress: () => removePaymentMethod(id),
             },
         ]);
     };
@@ -79,6 +91,7 @@ export default function PaymentScreen() {
 
             <TouchableOpacity
                 style={styles.addButton}
+                onPress={handleAdd}
                 accessibilityRole="button"
                 accessibilityLabel="Ajouter une carte"
             >

@@ -1,10 +1,14 @@
 import { useState, useCallback } from 'react';
 
+// Date.now() collides when two toasts fire in the same millisecond (e.g. the
+// "added to cart" + "direction panier" pair), which breaks removal by id.
+let nextToastId = 0;
+
 export const useToast = () => {
     const [toasts, setToasts] = useState([]);
 
     const showToast = useCallback((message, type = 'info', duration = 3000) => {
-        const id = Date.now();
+        const id = ++nextToastId;
         const toast = { id, message, type };
 
         setToasts(prev => [...prev, toast]);

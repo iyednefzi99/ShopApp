@@ -13,7 +13,7 @@ import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET, hitSlopFor } from '../constants/t
 const { width } = Dimensions.get('window');
 
 export default function CartScreen({ navigation }) {
-  const { cartItems, removeFromCart, updateQuantity, clearCart, getTotal } = useCart();
+  const { cartItems, removeFromCart, updateQuantity, clearCart, getTotal, getTotalItems } = useCart();
   const { showSuccess, showWarning } = useToastNotification();
   const { currentTheme } = useTheme();
   const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
@@ -161,7 +161,7 @@ export default function CartScreen({ navigation }) {
   return (
     <View style={styles.container}>
       <Text style={styles.itemCount}>
-        {cartItems.length} article{cartItems.length > 1 ? 's' : ''}
+        {getTotalItems()} article{getTotalItems() > 1 ? 's' : ''}
       </Text>
 
       {/* Cart Items */}
@@ -183,7 +183,7 @@ export default function CartScreen({ navigation }) {
         <View style={styles.summary}>
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Sous-total</Text>
-            <Text style={styles.summaryValue}>{getTotal()} €</Text>
+            <Text style={styles.summaryValue}>{getTotal().toFixed(2)} €</Text>
           </View>
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Livraison</Text>
@@ -191,7 +191,7 @@ export default function CartScreen({ navigation }) {
           </View>
           <View style={[styles.summaryRow, styles.totalRow]}>
             <Text style={styles.totalLabel}>Total</Text>
-            <Text style={styles.totalValue}>{getTotal()} €</Text>
+            <Text style={styles.totalValue}>{getTotal().toFixed(2)} €</Text>
           </View>
         </View>
 
@@ -330,7 +330,7 @@ const getStyles = (theme) => StyleSheet.create({
     marginRight: 16,
   },
   placeholderImage: {
-    backgroundColor: '#E8E6F0',
+    backgroundColor: theme.surfaceVariant,
     justifyContent: 'center',
     alignItems: 'center',
   },

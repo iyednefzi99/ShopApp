@@ -8,6 +8,7 @@ import {
   Image,
   TextInput,
   Dimensions,
+  Platform,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -52,7 +53,11 @@ export default function HomeScreen({ navigation }) {
   };
 
   const filteredProducts = products.filter(product => {
-    const matchesSearch = product.nom.toLowerCase().includes(searchQuery.toLowerCase());
+    const query = searchQuery.trim().toLowerCase();
+    const matchesSearch = !query
+      || product.nom.toLowerCase().includes(query)
+      || product.categorie.toLowerCase().includes(query)
+      || product.description.toLowerCase().includes(query);
     const matchesCategory = selectedCategory === 'Tous' || product.categorie === selectedCategory;
     return matchesSearch && matchesCategory;
   });
@@ -83,7 +88,11 @@ export default function HomeScreen({ navigation }) {
     <TouchableOpacity
       style={styles.productCard}
       onPress={() => navigation.navigate('HomeProductDetails', { product: item })}
-      accessibilityRole="button"
+      // On web this View becomes a real <button>, and the favorite / add-to-cart
+      // buttons nested inside it make invalid HTML (React logs a hydration
+      // error). Drop the role on web only: the card stays focusable and
+      // labelled, and its children keep their own button semantics.
+      accessibilityRole={Platform.OS === 'web' ? undefined : 'button'}
       accessibilityLabel={`${item.nom}, ${item.prix} euros, ${item.categorie}`}
       accessibilityHint="Ouvre la fiche du produit"
       // The card is a single accessibility element, so the nested favorite and
@@ -166,15 +175,28 @@ export default function HomeScreen({ navigation }) {
   return (
     <View style={styles.container}>
       <View style={styles.searchContainer}>
-        <TextInput
-          style={styles.searchInput}
-          placeholder="Rechercher un produit..."
-          placeholderTextColor={currentTheme.textMuted}
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-          accessibilityLabel="Rechercher un produit"
-          accessibilityHint="La liste se filtre au fur et à mesure de la saisie"
-        />
+        <View style={styles.searchInputWrapper}>
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Rechercher un produit..."
+            placeholderTextColor={currentTheme.textMuted}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            accessibilityLabel="Rechercher un produit"
+            accessibilityHint="La liste se filtre au fur et à mesure de la saisie"
+          />
+          {searchQuery.length > 0 && (
+            <TouchableOpacity
+              style={styles.clearBtn}
+              onPress={() => setSearchQuery('')}
+              hitSlop={hitSlopFor(24)}
+              accessibilityRole="button"
+              accessibilityLabel="Effacer la recherche"
+            >
+              <Ionicons name="close-circle" size={20} color={currentTheme.textMuted} />
+            </TouchableOpacity>
+          )}
+        </View>
         {/* Decorative: filtering happens live in onChangeText, so this is not a
             control. Kept as a View so it is not announced as a button. */}
         <View
@@ -311,16 +333,24 @@ const getStyles = (theme) => StyleSheet.create({
     paddingVertical: 16,
     paddingBottom: 8,
   },
-  searchInput: {
+  searchInputWrapper: {
     flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: theme.surface,
     borderRadius: RADIUS.lg,
+    marginRight: 16,
+    ...SHADOWS.light,
+  },
+  searchInput: {
+    flex: 1,
     paddingHorizontal: 20,
     paddingVertical: 14,
     fontSize: SIZES.md,
     color: theme.text,
-    marginRight: 16,
-    ...SHADOWS.light,
+  },
+  clearBtn: {
+    paddingRight: 14,
   },
   searchBtn: {
     backgroundColor: theme.surface,
@@ -448,7 +478,7 @@ const getStyles = (theme) => StyleSheet.create({
     height: 140,
   },
   placeholderImage: {
-    backgroundColor: '#E8E6F0',
+    backgroundColor: theme.surfaceVariant,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -466,7 +496,7 @@ const getStyles = (theme) => StyleSheet.create({
     position: 'absolute',
     top: 8,
     left: 8,
-    backgroundColor: 'rgba(99, 102, 241, 0.9)',
+    backgroundColor: theme.primaryDark + 'E6',
     borderRadius: RADIUS.xl,
     paddingHorizontal: 8,
     paddingVertical: 4,

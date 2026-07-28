@@ -276,7 +276,7 @@ const getStyles = (theme) => StyleSheet.create({
     resizeMode: 'cover',
   },
   placeholderImage: {
-    backgroundColor: '#E8E6F0',
+    backgroundColor: theme.surfaceVariant,
     justifyContent: 'center',
     alignItems: 'center',
   },

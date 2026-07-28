@@ -91,6 +91,7 @@ export default function EditProfileScreen({ navigation }) {
                     value={formData.name}
                     onChangeText={(text) => setFormData({ ...formData, name: text })}
                     placeholder="Votre nom"
+                    placeholderTextColor={currentTheme.textMuted}
                     accessibilityLabel="Nom"
                     accessibilityLabelledBy="labelNom"
                     accessibilityHint={errors.name || undefined}
@@ -111,6 +112,7 @@ export default function EditProfileScreen({ navigation }) {
                     value={formData.email}
                     onChangeText={(text) => setFormData({ ...formData, email: text })}
                     placeholder="Votre email"
+                    placeholderTextColor={currentTheme.textMuted}
                     keyboardType="email-address"
                     accessibilityLabel="Email"
                     accessibilityLabelledBy="labelEmail"
@@ -132,6 +134,7 @@ export default function EditProfileScreen({ navigation }) {
                     value={formData.phone}
                     onChangeText={(text) => setFormData({ ...formData, phone: text })}
                     placeholder="Votre téléphone"
+                    placeholderTextColor={currentTheme.textMuted}
                     keyboardType="phone-pad"
                     accessibilityLabel="Téléphone"
                     accessibilityLabelledBy="labelTelephone"
@@ -153,6 +156,7 @@ export default function EditProfileScreen({ navigation }) {
                     value={formData.ville}
                     onChangeText={(text) => setFormData({ ...formData, ville: text })}
                     placeholder="Votre ville"
+                    placeholderTextColor={currentTheme.textMuted}
                     accessibilityLabel="Ville"
                     accessibilityLabelledBy="labelVille"
                     accessibilityHint={errors.ville || undefined}

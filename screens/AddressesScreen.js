@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SIZES, SHADOWS, RADIUS, TOUCH_TARGET } from '../constants/theme';
@@ -6,18 +6,28 @@ import { useUser } from '../context/UserContext';
 import { useTheme } from '../context/ThemeContext';
 
 export default function AddressesScreen() {
-    const { addresses } = useUser();
+    // Read straight from the context: a local copy would drop the AsyncStorage
+    // persistence and miss the async initial load.
+    const { addresses: addressesList, removeAddress, addAddress, user } = useUser();
     const { currentTheme } = useTheme();
     const styles = useMemo(() => getStyles(currentTheme), [currentTheme]);
-    const [addressesList, setAddressesList] = useState(addresses);
+
+    // Demo app: no address form, so "add" creates a sample secondary address.
+    const handleAdd = () => {
+        addAddress({
+            label: addressesList.some(a => a.label === 'Bureau') ? 'Autre' : 'Bureau',
+            address: `${10 + addressesList.length} Avenue Habib Bourguiba, ${user?.ville || 'Tunis'} 1001`,
+            phone: user?.phone || '+216 90 000 000',
+        });
+    };
 
     const handleDelete = (id) => {
-        Alert.alert('Supprimer', 'Êtes-vous sûr de vouloir supprimer cette adresse?', [
+        Alert.alert('Supprimer', 'Êtes-vous sûr de vouloir supprimer cette adresse ?', [
             { text: 'Annuler', style: 'cancel' },
             {
                 text: 'Supprimer',
                 style: 'destructive',
-                onPress: () => setAddressesList(addressesList.filter(a => a.id !== id)),
+                onPress: () => removeAddress(id),
             },
         ]);
     };
@@ -56,6 +66,7 @@ export default function AddressesScreen() {
                     <View style={styles.actionButtons}>
                         <TouchableOpacity
                             style={styles.editButton}
+                            onPress={() => Alert.alert('Bientôt disponible', "La modification d'adresse arrive dans une prochaine version.")}
                             accessibilityRole="button"
                             accessibilityLabel={`Modifier l'adresse ${addr.label}`}
                         >
@@ -77,6 +88,7 @@ export default function AddressesScreen() {
 
             <TouchableOpacity
                 style={styles.addButton}
+                onPress={handleAdd}
                 accessibilityRole="button"
                 accessibilityLabel="Ajouter une adresse"
             >

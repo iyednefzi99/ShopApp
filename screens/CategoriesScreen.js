@@ -97,7 +97,7 @@ export default function CategoriesScreen({ navigation }) {
               <Ionicons
                 name={ICONS[item] || 'pricetag-outline'}
                 size={28}
-                color={currentTheme.primary || currentTheme.primary}
+                color={currentTheme.primary}
               />
             </View>
             <Text style={styles.name} numberOfLines={2}>{item}</Text>
@@ -114,7 +114,7 @@ export default function CategoriesScreen({ navigation }) {
             <Ionicons
               name="search-outline"
               size={56}
-              color={currentTheme.textMuted || currentTheme.textMuted}
+              color={currentTheme.textMuted}
               style={styles.emptyIcon}
             />
             <Text style={styles.emptyText}>Aucune catégorie trouvée</Text>

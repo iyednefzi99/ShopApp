@@ -33,7 +33,15 @@ export default function FavoritesScreen({ navigation }) {
     };
 
     const handleViewDetails = (product) => {
-        navigation.navigate('HomeProductDetails', { product });
+        // Favorites lives in the Profil stack, which has no product-details
+        // screen: jump to the Accueil tab and open the details there.
+        const tabNavigation = navigation.getParent?.();
+        if (tabNavigation) {
+            tabNavigation.navigate('Accueil', {
+                screen: 'HomeProductDetails',
+                params: { product },
+            });
+        }
     };
 
     const renderFavoriteItem = ({ item }) => (
@@ -102,6 +110,15 @@ export default function FavoritesScreen({ navigation }) {
                         <Text style={styles.emptyDescription}>
                             Ajoutez des produits à vos favoris pour les retrouver ici
                         </Text>
+                        <TouchableOpacity
+                            style={styles.emptyCta}
+                            onPress={() => navigation.getParent?.()?.navigate('Accueil')}
+                            accessibilityRole="button"
+                            accessibilityLabel="Découvrir les produits"
+                        >
+                            <Ionicons name="storefront-outline" size={18} color="#fff" />
+                            <Text style={styles.emptyCtaText}>Découvrir les produits</Text>
+                        </TouchableOpacity>
                     </View>
                 </ScrollView>
             ) : (
@@ -155,6 +172,22 @@ const getStyles = (theme) => StyleSheet.create({
         fontSize: SIZES.md,
         color: theme.textSecondary,
         textAlign: 'center',
+    },
+    emptyCta: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+        backgroundColor: theme.primary,
+        borderRadius: RADIUS.lg,
+        paddingHorizontal: 24,
+        minHeight: TOUCH_TARGET,
+        justifyContent: 'center',
+        marginTop: 24,
+    },
+    emptyCtaText: {
+        color: '#fff',
+        fontSize: SIZES.md,
+        fontWeight: '600',
     },
     header: {
         paddingHorizontal: 16,
