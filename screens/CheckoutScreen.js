@@ -70,7 +70,7 @@ export default function CheckoutScreen({ navigation }) {
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerRow}>
-          <View>
+          <View style={styles.headerText}>
             <Text style={styles.title} accessibilityRole="header">Récapitulatif de commande</Text>
             <Text style={styles.subtitle}>{cartItems.length} article{cartItems.length > 1 ? 's' : ''} dans votre panier</Text>
           </View>
@@ -259,8 +259,15 @@ const getStyles = (theme) => StyleSheet.create({
     padding: 20,
     paddingBottom: 16,
   },
+  // Without flex the text block cannot shrink inside headerRow, so a long
+  // title overflows the screen instead of wrapping and shoves the icon box
+  // off the right edge.
+  headerText: {
+    flex: 1,
+    marginRight: 12,
+  },
   title: {
-    fontSize: SIZES.xxxl,
+    fontSize: SIZES.xxl,
     fontWeight: 'bold',
     color: theme.text,
     marginBottom: 8,
@@ -272,6 +279,13 @@ const getStyles = (theme) => StyleSheet.create({
 
   // Items Section
   itemsSection: {
+    paddingHorizontal: 20,
+    marginBottom: 24,
+  },
+  // The payment and address blocks referenced styles.section, which was never
+  // defined — so they rendered with no gutter at all while the items block was
+  // inset by 20. Same metrics as itemsSection to line every card up.
+  section: {
     paddingHorizontal: 20,
     marginBottom: 24,
   },

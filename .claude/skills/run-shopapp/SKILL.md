@@ -53,6 +53,12 @@ node .claude/skills/run-shopapp/driver.mjs product cart
 | `tabs` | `01-accueil` `02-categories` `03-panier` `04-profil` | Visits all 4 tabs |
 | `product` | `05-product-detail` | Opens the first product card |
 | `cart` | `06-toast-added` `07-panier-rempli` | Adds to cart, opens Panier |
+| `checkout` | `08-checkout` | Passer commande. **Needs `cart` first** — an empty cart has no such button, and the flow logs a skip |
+| `profile` | `09-edit-profile` … `14-settings` | All 6 Profil sub-screens |
+
+Together these cover all 13 screens. `profile` gets back out of each
+sub-screen by pressing the already-active Profil tab, which pops its stack to
+the root — no back-button hunting.
 
 Flags:
 

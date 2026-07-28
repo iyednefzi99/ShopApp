@@ -241,6 +241,42 @@ async function drive() {
     await shot('07-panier-rempli');
   }
 
+  if (wanted('checkout')) {
+    // Depends on the cart flow having added something: with an empty cart the
+    // Panier tab renders the empty state and there is no "Passer commande".
+    await goTab('Panier');
+    const order = visible(page.getByRole('button', { name: /Passer commande/ })).first();
+    if (await order.count()) {
+      await order.click();
+      await page.waitForTimeout(2000);
+      await shot('08-checkout');
+    } else {
+      log('skipping checkout: cart is empty (run the `cart` flow first)');
+    }
+  }
+
+  if (wanted('profile')) {
+    // Pressing the already-active tab pops its stack back to the root, which
+    // is how we get out of each sub-screen without hunting for a back button.
+    const rows = [
+      ['09-edit-profile', /^Modifier le profil/],
+      ['10-orders', /^Mes commandes/],
+      ['11-favorites', /^Mes favoris/],
+      ['12-payment', /^Moyens de paiement/],
+      ['13-addresses', /^Adresses de livraison/],
+      ['14-settings', /^Paramètres$/],
+    ];
+    for (const [name, rx] of rows) {
+      await goTab('Profil');
+      const row = visible(page.getByRole('button', { name: rx })).first();
+      await row.waitFor({ timeout: 15000 });
+      await row.click();
+      await page.waitForTimeout(1600);
+      await shot(name);
+    }
+    await goTab('Profil');
+  }
+
   log(`\n=== JS ERRORS (${errors.length}) ===`);
   errors.slice(0, 25).forEach((e) => log(e));
 
